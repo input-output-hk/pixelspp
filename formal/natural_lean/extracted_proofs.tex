@@ -1,0 +1,604 @@
+% ============================================================================
+% Machine-Checked Proofs Extracted 1:1 from Natural Lean (PixelProofs/*.lean)
+% Generator: extract_latex_proofs.py (deterministic, zero sorry, standard axioms)
+% ============================================================================
+% Required LaTeX packages: amsmath, amssymb, amsthm, enumitem
+% Theorem environments expected: theorem, lemma, corollary, proposition, proof
+% ============================================================================
+
+\section*{Machine-Checked Proofs (Extracted 1:1 from Natural Lean)}
+
+\noindent Every theorem, lemma, corollary, and proof below is extracted deterministically
+1:1 from the verified Natural Lean modules \texttt{PixelProofs/PixelPlus.lean},
+\texttt{PixelProofs/PixelPP.lean}, and \texttt{PixelProofs/RepairedPixelPP.lean}
+(Lean~\texttt{v4.37.0-rc1}, zero \texttt{sorry}, standard Lean axioms only).
+Each environment carries a \texttt{\% Source:} traceability header citing its exact
+file, line number, and Lean identifier.
+
+\paragraph{Notation Glossary.}
+$\mathbb{F}_K$ denotes the scalar field of a bundled pairing field $K$;
+$\mathrm{bw}_0(n) = \lceil \log_2 n \rceil$ and $\mathrm{bw}_1(n) = \lfloor \log_2 n \rfloor + 1$
+denote 0-based and 1-based unsigned bit widths;
+$\mathsf{BF.Update}_H(T, m)$ and $\mathsf{BF.Check}_H(T, m)$ denote Bloom-filter
+puncturing and membership testing with hash family $H$;
+$\#_0(T)$ and $\#_1(T)$ count false and true entries of table $T \in \{0,1\}^{\ell}$;
+$\mathrm{TV}(P, Q) = \tfrac{1}{2}\|P - Q\|_1$ denotes total variation distance;
+$\delta_{\mathrm{raw}}$ and $\delta$ denote the unsimplified and simplified
+Appendix~A statistical-distance bounds with slack $\Delta_{\delta}(p, Q_{\mathrm{pk}}) = (Q_{\mathrm{pk}}+2)/(p(p-1))$.
+
+% ----------------------------------------------------------------------------
+% Module: PixelProofs/PixelPlus.lean
+% ----------------------------------------------------------------------------
+\section{Pixel+ Cryptanalysis and Shamir Root Extraction}
+
+% Source: PixelProofs/PixelPlus.lean:566 [bezout_of_coprime]
+\begin{lemma}[B\'ezout's Identity for Coprime Natural Numbers]\label{nl:bezout_of_coprime}
+Let $a, b \in \mathbb{N}$. Assume that $\gcd(a, b) = 1$. Then there exist $\gamma, \beta \in \mathbb{Z}$ such that $\gamma \cdot a + \beta \cdot b = 1$.
+\end{lemma}
+\begin{proof}
+Let $\gamma = \mathrm{bezout}_1(a, b)$ and let $\beta = \mathrm{bezout}_2(a, b)$. We know that $\gamma \cdot a + \beta \cdot b = \gcd(a, b)$. Since $\gcd(a, b) = 1$, it follows that $\gamma \cdot a + \beta \cdot b = 1$. Therefore there exist $\gamma, \beta \in \mathbb{Z}$ such that $\gamma \cdot a + \beta \cdot b = 1$.
+\end{proof}
+
+% Source: PixelProofs/PixelPlus.lean:577 [coprime_of_prime_not_dvd]
+\begin{lemma}[Coprimality Below a Prime Exponent]\label{nl:coprime_of_prime_not_dvd}
+Let $r, e \in \mathbb{N}$. Assume that $e$ is prime. Assume that $e \nmid r$. Then $\gcd(r, e) = 1$.
+\end{lemma}
+\begin{proof}
+Let $d = \gcd(r, e)$. We know that $d \mid e$. Also we know that $d \mid r$. Since $e$ is prime and $d \mid e$, either $d = 1$ or $d = e$. If $d = e$ then $e \mid r$, which is a contradiction. Hence $d \neq e$, so $d = 1$. Therefore $\gcd(r, e) = 1$.
+\end{proof}
+
+% Source: PixelProofs/PixelPlus.lean:592 [pixelplus_challenge_coprime]
+\begin{lemma}[Pixel+ Challenge Coprimality]\label{nl:pixelplus_challenge_coprime}
+Let $\lambda, r, e \in \mathbb{N}$. Assume that $e$ is prime. Assume that $0 < r$. Assume that $r < 2^{\lambda}$. Assume that $2^{\lambda} \le e$. Then $\gcd(r, e) = 1$.
+\end{lemma}
+\begin{proof}
+We see that $r < e$. If $e \mid r$ then $e \le r$, which is a contradiction. Hence $e \nmid r$. Therefore $\gcd(r, e) = 1$ by Lemma~\ref{nl:coprime_of_prime_not_dvd}.
+\end{proof}
+
+% Source: PixelProofs/PixelPlus.lean:606 [bezout_requires_negative_exponent]
+\begin{lemma}[Necessity of Negative B\'ezout Exponents]\label{nl:bezout_requires_negative_exponent}
+Let $r, e \in \mathbb{N}$. Let $\gamma, \beta \in \mathbb{Z}$. Assume that $2 \le r$. Assume that $2 \le e$. Assume that $\gamma \cdot r + \beta \cdot e = 1$. Then $\gamma < 0$ or $\beta < 0$.
+\end{lemma}
+\begin{proof}
+\noindent\textbf{Case 1:} $\gamma < 0$.
+
+Then $\gamma < 0$ or $\beta < 0$.
+
+\noindent\textbf{Case 2:} $\gamma = 0$.
+
+Then $\beta \cdot e = 1$. Suppose that $\beta \ge 0$. Then $\beta \cdot e = 0$ or $2 \le \beta \cdot e$, which is a contradiction. Hence $\beta < 0$, so $\gamma < 0$ or $\beta < 0$.
+
+\noindent\textbf{Case 3:} $\gamma \ge 1$.
+
+Then $2 \le \gamma \cdot r$. Suppose that $\beta \ge 0$. Then $0 \le \beta \cdot e$. Hence $2 \le \gamma \cdot r + \beta \cdot e$, which is a contradiction. Thus $\beta < 0$, so $\gamma < 0$ or $\beta < 0$. In all cases $\gamma < 0$ or $\beta < 0$.
+\end{proof}
+
+% Source: PixelProofs/PixelPlus.lean:630 [unit_of_verify_eq]
+\begin{lemma}[Unit Closure of Pixel+ Verification Modulo $N$]\label{nl:unit_of_verify_eq}
+Let $N, s, \mathrm{apk}, e, r \in \mathbb{N}$. Assume that $1 \le e$. Assume that $\gcd(\mathrm{apk}, N) = 1$. Assume that $(s^{e}) \bmod N = (\mathrm{apk}^{r}) \bmod N$. Then $\gcd(s, N) = 1$.
+\end{lemma}
+\begin{proof}
+Let $d = \gcd(s, N)$. We know that $d \mid s$. Also we know that $d \mid N$. Since $1 \le e$ and $d \mid s$, we deduce that $d \mid (s^{e})$. Because $(s^{e}) \bmod N = (\mathrm{apk}^{r}) \bmod N$ and $d \mid N$, it follows that $d \mid (\mathrm{apk}^{r})$. Since $\gcd(\mathrm{apk}, N) = 1$, we have $\gcd(\mathrm{apk}^{r}, N) = 1$. Because $d \mid (\mathrm{apk}^{r})$ and $d \mid N$, we deduce that $d \mid \gcd(\mathrm{apk}^{r}, N)$. Hence $d \mid 1$, so $d = 1$. Therefore $\gcd(s, N) = 1$.
+\end{proof}
+
+% Source: PixelProofs/PixelPlus.lean:654 [shamir_root_extraction]
+\begin{theorem}[Shamir's Trick Root Extraction]\label{nl:shamir_root_extraction}
+Let $\sigma, \mathrm{apk} \in G$. Let $r, e \in \mathbb{N}$. Let $\gamma, \beta \in \mathbb{Z}$. Assume that $\sigma^{e} = \mathrm{apk}^{r}$. Assume that $\gamma \cdot r + \beta \cdot e = 1$. Then $(\sigma^{\gamma} \cdot \mathrm{apk}^{\beta})^{e} = \mathrm{apk}$.
+\end{theorem}
+\begin{proof}
+Note that
+\begin{align*}
+  (\sigma^{\gamma} \cdot \mathrm{apk}^{\beta})^{e} &= (\sigma^{\gamma})^{e} \cdot (\mathrm{apk}^{\beta})^{e} && \text{(distributivity of exponentiation)} \\
+  &= (\sigma^{e})^{\gamma} \cdot \mathrm{apk}^{\beta \cdot e} && \text{(commutativity of integer and natural powers, exponent multiplication)} \\
+  &= (\mathrm{apk}^{r})^{\gamma} \cdot \mathrm{apk}^{\beta \cdot e} && \text{(by hypothesis)} \\
+  &= \mathrm{apk}^{\gamma \cdot r} \cdot \mathrm{apk}^{\beta \cdot e} && \text{(exponent composition)} \\
+  &= \mathrm{apk}^{\gamma \cdot r + \beta \cdot e} && \text{(additive exponent law)} \\
+  &= \mathrm{apk} && \text{(by hypothesis, the B\'ezout identity)}.
+\end{align*}
+
+Therefore $(\sigma^{\gamma} \cdot \mathrm{apk}^{\beta})^{e} = \mathrm{apk}$.
+\end{proof}
+
+% Source: PixelProofs/PixelPlus.lean:673 [multisig_verify_correctness]
+\begin{lemma}[Multi-Signer Pixel+ Aggregate Verification]\label{nl:multisig_verify_correctness}
+Let $e, r \in \mathbb{N}$. Let $\mathrm{signers} \in \mathsf{SignerList}(G)$. Assume that $\mathsf{ValidRoots}(e, \mathrm{signers})$ holds. Then $(\mathsf{AggSig}(r, \mathrm{signers}))^{e} = (\mathsf{AggPK}(\mathrm{signers}))^{r}$.
+\end{lemma}
+\begin{proof}
+We deduce that $(\mathsf{AggSig}(r, \mathrm{signers}))^{e} = (\mathsf{AggPK}(\mathrm{signers}))^{r}$.
+\end{proof}
+
+% Source: PixelProofs/PixelPlus.lean:682 [forgery_validity]
+\begin{theorem}[Pixel+ Single-Signer and Arbitrary-Committee Forgery Validity]\label{nl:forgery_validity}
+Let $\sigma, \mathrm{apk} \in G$. Let $r, e, r' \in \mathbb{N}$. Assume that $\sigma^{e} = \mathrm{apk}^{r}$. Assume that $\gcd(r, e) = 1$. Then there exists $w \in G$ such that $w^{e} = \mathrm{apk}$ and $(w^{r'})^{e} = \mathrm{apk}^{r'}$.
+\end{theorem}
+\begin{proof}
+Since $\gcd(r, e) = 1$, by Lemma~\ref{nl:bezout_of_coprime} there exist $\gamma, \beta \in \mathbb{Z}$ such that $\gamma \cdot r + \beta \cdot e = 1$. By Theorem~\ref{nl:shamir_root_extraction} we deduce that $(\sigma^{\gamma} \cdot \mathrm{apk}^{\beta})^{e} = \mathrm{apk}$.
+
+Then
+\begin{align*}
+  ((\sigma^{\gamma} \cdot \mathrm{apk}^{\beta})^{r'})^{e} &= ((\sigma^{\gamma} \cdot \mathrm{apk}^{\beta})^{e})^{r'} && \text{(commutativity of exponentiation)} \\
+  &= \mathrm{apk}^{r'} && \text{(by hypothesis)}.
+\end{align*}
+
+Therefore there exists $w \in G$ such that $w^{e} = \mathrm{apk}$ and $(w^{r'})^{e} = \mathrm{apk}^{r'}$.
+\end{proof}
+
+% Source: PixelProofs/PixelPlus.lean:698 [deterministic_prob_one_forgery]
+\begin{theorem}[Deterministic Probability-1 Pixel+ Forgery (Standard Model)]\label{nl:deterministic_prob_one_forgery}
+Let $\mathrm{apk} \in G$. Let $e, r, r' \in \mathbb{N}$. Assume that $e$ is prime. Then either $(\mathrm{apk}^{r / e})^{e} = \mathrm{apk}^{r}$, or for every $\sigma \in G$, $\sigma^{e} = \mathrm{apk}^{r}$ implies there exists $\sigma' \in G$ such that $\sigma'^{e} = \mathrm{apk}^{r'}$.
+\end{theorem}
+\begin{proof}
+\noindent\textbf{Case 1:} $e \mid r$.
+
+Then $(r / e) \cdot e = r$.
+
+Hence
+\begin{align*}
+  (\mathrm{apk}^{r / e})^{e} &= \mathrm{apk}^{(r / e) \cdot e} && \text{(exponent multiplication)} \\
+  &= \mathrm{apk}^{r} && \text{(by hypothesis)}.
+\end{align*}
+
+\noindent\textbf{Case 2:} $e \nmid r$.
+
+Since $e$ is prime and $e \nmid r$, it follows by Lemma~\ref{nl:coprime_of_prime_not_dvd} that $\gcd(r, e) = 1$. Then for every $\sigma \in G$, $\sigma^{e} = \mathrm{apk}^{r}$ implies there exists $\sigma' \in G$ such that $\sigma'^{e} = \mathrm{apk}^{r'}$. In all cases either $(\mathrm{apk}^{r / e})^{e} = \mathrm{apk}^{r}$, or for every $\sigma \in G$, $\sigma^{e} = \mathrm{apk}^{r}$ implies there exists $\sigma' \in G$ such that $\sigma'^{e} = \mathrm{apk}^{r'}$.
+\end{proof}
+
+% Source: PixelProofs/PixelPlus.lean:716 [individual_period_key_recovery]
+\begin{theorem}[Period-Key Recovery from an Individual Signature]\label{nl:individual_period_key_recovery}
+Let $u, \mathrm{pk}, \sigma \in G$. Let $e, r, a \in \mathbb{N}$. Assume that $e$ is prime. Assume that $e \nmid r$. Assume that $e \nmid a$. Assume that $u^{e} = \mathrm{pk}$. Assume that $\sigma = u^{r \cdot a}$. Then $\gcd(r \cdot a, e) = 1$ and there exist $\gamma, \beta \in \mathbb{Z}$ such that $\sigma^{\gamma} \cdot \mathrm{pk}^{\beta} = u$.
+\end{theorem}
+\begin{proof}
+Since $e$ is prime and $e \nmid r$ and $e \nmid a$, we deduce that $e \nmid (r \cdot a)$. Hence by Lemma~\ref{nl:coprime_of_prime_not_dvd} we have $\gcd(r \cdot a, e) = 1$. By Lemma~\ref{nl:bezout_of_coprime} there exist $\gamma, \beta \in \mathbb{Z}$ such that $\gamma \cdot (r \cdot a) + \beta \cdot e = 1$.
+
+Observe that
+\begin{align*}
+  \sigma^{\gamma} \cdot \mathrm{pk}^{\beta} &= (u^{r \cdot a})^{\gamma} \cdot (u^{e})^{\beta} && \text{(by hypothesis)} \\
+  &= u^{\gamma \cdot (r \cdot a)} \cdot u^{\beta \cdot e} && \text{(exponent composition)} \\
+  &= u^{\gamma \cdot (r \cdot a) + \beta \cdot e} && \text{(additive exponent law)} \\
+  &= u && \text{(by hypothesis, the B\'ezout identity)}.
+\end{align*}
+
+Therefore $\gcd(r \cdot a, e) = 1$ and there exist $\gamma, \beta \in \mathbb{Z}$ such that $\sigma^{\gamma} \cdot \mathrm{pk}^{\beta} = u$.
+\end{proof}
+
+% Source: PixelProofs/PixelPlus.lean:738 [cross_committee_forgery]
+\begin{corollary}[Cross-Committee Forgery from a Recovered Period Key]\label{nl:cross_committee_forgery}
+Let $u, \mathrm{pk} \in G$. Let $e, r', a' \in \mathbb{N}$. Assume that $u^{e} = \mathrm{pk}$. Then $(u^{r' \cdot a'})^{e} = \mathrm{pk}^{r' \cdot a'}$.
+\end{corollary}
+\begin{proof}
+Note that
+\begin{align*}
+  (u^{r' \cdot a'})^{e} &= (u^{e})^{r' \cdot a'} && \text{(commutativity of exponentiation)} \\
+  &= \mathrm{pk}^{r' \cdot a'} && \text{(by hypothesis)}.
+\end{align*}
+\end{proof}
+
+% Source: PixelProofs/PixelPlus.lean:750 [wei_thm1_unblinded_gq_equivalence]
+\begin{theorem}[Failure of Wei et al. Theorem 1 (Unblinded GQ Signing Equivalence)]\label{nl:wei_thm1_unblinded_gq_equivalence}
+Let $\mathrm{pk} \in G$. Let $r, e \in \mathbb{N}$. Assume that $\gcd(r, e) = 1$. Then $\mathsf{HasUnblindedSig}(\mathrm{pk}, (r, e))$ holds if and only if $\mathsf{HasRSARoot}(\mathrm{pk}, e)$ holds.
+\end{theorem}
+\begin{proof}
+Assume that $\mathsf{HasUnblindedSig}(\mathrm{pk}, (r, e))$ holds. Then there exists $\sigma \in G$ such that $\sigma^{e} = 1 \cdot \mathrm{pk}^{r}$. Hence $\sigma^{e} = \mathrm{pk}^{r}$. Since $\gcd(r, e) = 1$, by Lemma~\ref{nl:bezout_of_coprime} there exist $\gamma, \beta \in \mathbb{Z}$ such that $\gamma \cdot r + \beta \cdot e = 1$. By Theorem~\ref{nl:shamir_root_extraction} we deduce that $(\sigma^{\gamma} \cdot \mathrm{pk}^{\beta})^{e} = \mathrm{pk}$. Therefore $\mathsf{HasRSARoot}(\mathrm{pk}, e)$ holds.
+
+Conversely, assume that $\mathsf{HasRSARoot}(\mathrm{pk}, e)$ holds. Then there exists $w \in G$ such that $w^{e} = \mathrm{pk}$.
+
+Note that
+\begin{align*}
+  (w^{r})^{e} &= (w^{e})^{r} && \text{(commutativity of exponentiation)} \\
+  &= \mathrm{pk}^{r} && \text{(by hypothesis)} \\
+  &= 1 \cdot \mathrm{pk}^{r} && \text{(identity law)}.
+\end{align*}
+
+Therefore $\mathsf{HasUnblindedSig}(\mathrm{pk}, (r, e))$ holds.
+\end{proof}
+
+% Source: PixelProofs/PixelPlus.lean:781 [pixelplus_zmod_forgery_end_to_end]
+\begin{theorem}[End-to-End Pixel+ Forgery in the Unit Group $(\mathbb{Z}/(N+2)\mathbb{Z})^*$]\label{nl:pixelplus_zmod_forgery_end_to_end}
+Let $N \in \mathbb{N}$. Let $\sigma, \mathrm{apk} \in (\mathbb{Z}/(N+2)\mathbb{Z})^*$. Let $\lambda, r, e, r' \in \mathbb{N}$. Assume that $e$ is prime. Assume that $0 < r$. Assume that $r < 2^{\lambda}$. Assume that $2^{\lambda} \le e$. Assume that $\sigma^{e} = \mathrm{apk}^{r}$. Then there exists $w \in (\mathbb{Z}/(N+2)\mathbb{Z})^*$ such that $w^{e} = \mathrm{apk}$ and $(w^{r'})^{e} = \mathrm{apk}^{r'}$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{nl:pixelplus_challenge_coprime} we deduce that $\gcd(r, e) = 1$. Then by Theorem~\ref{nl:forgery_validity} there exists $w \in (\mathbb{Z}/(N+2)\mathbb{Z})^*$ such that $w^{e} = \mathrm{apk}$ and $(w^{r'})^{e} = \mathrm{apk}^{r'}$.
+\end{proof}
+
+% Source: PixelProofs/PixelPlus.lean:800 [six_not_unit_mod_15]
+\begin{lemma}[Non-Invertibility of 6 Modulo 15]\label{nl:six_not_unit_mod_15}
+Let $y \in \mathbb{N}$. Then $(6 \cdot y) \bmod 15 \neq 1$.
+\end{lemma}
+\begin{proof}
+Suppose that $(6 \cdot y) \bmod 15 = 1$. Observe that $((6 \cdot y) \bmod 15) \bmod 3 = 0$ by modular reduction modulo $3$. Also $((6 \cdot y) \bmod 15) \bmod 3 = 1 \bmod 3$, which is a contradiction.
+\end{proof}
+
+% Source: PixelProofs/PixelPlus.lean:809 [counterexample_non_unit_mod_15]
+\begin{theorem}[Counterexample: Non-Unit Public Key in $\mathbb{Z}/15\mathbb{Z}$ Breaks Modular Inversion]\label{nl:counterexample_non_unit_mod_15}
+$(6^{5}) \bmod 15 = (6^{3}) \bmod 15$ and $\gcd(3, 5) = 1$ and $(-1) \cdot 5 + 2 \cdot 3 = 1$ and for all $y \in \mathbb{N}$, $(6 \cdot y) \bmod 15 \neq 1$.
+\end{theorem}
+\begin{proof}
+First, $(6^{5}) \bmod 15 = (6^{3}) \bmod 15$. Second, $\gcd(3, 5) = 1$. Also $(-1) \cdot 5 + 2 \cdot 3 = 1$. By Lemma~\ref{nl:six_not_unit_mod_15} we know that $(6 \cdot y) \bmod 15 \neq 1$ for all $y \in \mathbb{N}$. Therefore $(6^{5}) \bmod 15 = (6^{3}) \bmod 15$ and $\gcd(3, 5) = 1$ and $(-1) \cdot 5 + 2 \cdot 3 = 1$ and for all $y \in \mathbb{N}$, $(6 \cdot y) \bmod 15 \neq 1$.
+\end{proof}
+
+% ----------------------------------------------------------------------------
+% Module: PixelProofs/PixelPP.lean
+% ----------------------------------------------------------------------------
+\section{Original Pixel++ Cryptanalysis and Synchronization Failure}
+
+% Source: PixelProofs/PixelPP.lean:642 [bf_check_after_update]
+\begin{lemma}[Bloom-Filter Completeness After Puncturing]\label{nl:bf_check_after_update}
+Let $l, k \in \mathbb{N}$. Let $M$ be a type. Let $H \in \mathrm{Fin}(k) \times M \to \mathrm{Fin}(l)$. Let $T \in \{0,1\}^{l}$. Let $m \in M$. Then $\mathsf{BF.Check}_{H}(\mathsf{BF.Update}_{H}(T, m), m) = \mathsf{true}$.
+\end{lemma}
+\begin{proof}
+We know that $\mathsf{BF.Update}_{H}(T, m)[H(j, m)] = \mathsf{true}$ for all $j \in \mathrm{Fin}(k)$. Therefore $\mathsf{BF.Check}_{H}(\mathsf{BF.Update}_{H}(T, m), m) = \mathsf{true}$.
+\end{proof}
+
+% Source: PixelProofs/PixelPP.lean:654 [bf_update_monotone]
+\begin{lemma}[Bloom-Filter Monotonicity]\label{nl:bf_update_monotone}
+Let $l, k \in \mathbb{N}$. Let $M$ be a type. Let $H \in \mathrm{Fin}(k) \times M \to \mathrm{Fin}(l)$. Let $T \in \{0,1\}^{l}$. Let $m \in M$. Let $\mathrm{pos} \in \mathrm{Fin}(l)$. Assume that $T[\mathrm{pos}] = \mathsf{true}$. Then $\mathsf{BF.Update}_{H}(T, m)[\mathrm{pos}] = \mathsf{true}$.
+\end{lemma}
+\begin{proof}
+We deduce that $\mathsf{BF.Update}_{H}(T, m)[\mathrm{pos}] = \mathsf{true}$.
+\end{proof}
+
+% Source: PixelProofs/PixelPP.lean:667 [bf_update_comm, bf_update_idem]
+\begin{lemma}[Bloom-Filter Commutativity and Idempotence]
+Let $l, k \in \mathbb{N}$. Let $M$ be a type. Let $H \in \mathrm{Fin}(k) \times M \to \mathrm{Fin}(l)$. Let $T \in \{0,1\}^{l}$. Let $m_1, m_2 \in M$.
+\begin{enumerate}[label=(\alph*)]
+  \item \label{nl:bf_update_comm}$\mathsf{BF.Update}_{H}(\mathsf{BF.Update}_{H}(T, m_1), m_2) = \mathsf{BF.Update}_{H}(\mathsf{BF.Update}_{H}(T, m_2), m_1)$.
+  \item \label{nl:bf_update_idem}$\mathsf{BF.Update}_{H}(\mathsf{BF.Update}_{H}(T, m_1), m_1) = \mathsf{BF.Update}_{H}(T, m_1)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\begin{enumerate}[label=(\alph*)]
+  \item We deduce that $\mathsf{BF.Update}_{H}(\mathsf{BF.Update}_{H}(T, m_1), m_2) = \mathsf{BF.Update}_{H}(\mathsf{BF.Update}_{H}(T, m_2), m_1)$.
+  \item We deduce that $\mathsf{BF.Update}_{H}(\mathsf{BF.Update}_{H}(T, m_1), m_1) = \mathsf{BF.Update}_{H}(T, m_1)$.
+\end{enumerate}
+\end{proof}
+
+% Source: PixelProofs/PixelPP.lean:681 [bf_pigeonhole_survival]
+\begin{theorem}[Quantitative Pigeonhole Survival After Single Puncture]\label{nl:bf_pigeonhole_survival}
+Let $l, k \in \mathbb{N}$. Let $M$ be a type. Let $H \in \mathrm{Fin}(k) \times M \to \mathrm{Fin}(l)$. Let $m^* \in M$. Assume that $k < l$. Then $l - k \le \#_0(\mathsf{BF.Update}_{H}(0^{l}, m^*))$ and there exists $l' \in \mathrm{Fin}(l)$ such that $\mathsf{BF.Update}_{H}(0^{l}, m^*)[l'] = \mathsf{false}$.
+\end{theorem}
+\begin{proof}
+Observe that $\#_0(\mathsf{BF.Update}_{H}(0^{l}, m^*)) + \#_1(\mathsf{BF.Update}_{H}(0^{l}, m^*)) = l$. Also $\#_1(\mathsf{BF.Update}_{H}(0^{l}, m^*)) \le k$. Hence $l - k \le \#_0(\mathsf{BF.Update}_{H}(0^{l}, m^*))$. Since $k < l$, we see that $1 \le \#_0(\mathsf{BF.Update}_{H}(0^{l}, m^*))$. Therefore there exists $l' \in \mathrm{Fin}(l)$ such that $\mathsf{BF.Update}_{H}(0^{l}, m^*)[l'] = \mathsf{false}$. Thus $l - k \le \#_0(\mathsf{BF.Update}_{H}(0^{l}, m^*))$ and there exists $l' \in \mathrm{Fin}(l)$ such that $\mathsf{BF.Update}_{H}(0^{l}, m^*)[l'] = \mathsf{false}$.
+\end{proof}
+
+% Source: PixelProofs/PixelPP.lean:697 [bf_surviving_not_in_positions]
+\begin{lemma}[Surviving Indices Lie Strictly Outside the Punctured Set $J(m^*)$]\label{nl:bf_surviving_not_in_positions}
+Let $l, k \in \mathbb{N}$. Let $M$ be a type. Let $H \in \mathrm{Fin}(k) \times M \to \mathrm{Fin}(l)$. Let $T \in \{0,1\}^{l}$. Let $m^* \in M$. Let $l' \in \mathrm{Fin}(l)$. Let $j \in \mathrm{Fin}(k)$. Assume that $\mathsf{BF.Update}_{H}(T, m^*)[l'] = \mathsf{false}$. Then $H(j, m^*) \neq l'$.
+\end{lemma}
+\begin{proof}
+Suppose that $H(j, m^*) = l'$. We know that $\mathsf{BF.Update}_{H}(T, m^*)[H(j, m^*)] = \mathsf{true}$. Hence $\mathsf{BF.Update}_{H}(T, m^*)[H(j, m^*)] = \mathsf{false}$, which is a contradiction.
+\end{proof}
+
+% Source: PixelProofs/PixelPP.lean:713 [pixelpp_membership_blocks_forgery]
+\begin{corollary}[Membership Check Blocks Every Surviving Index]\label{nl:pixelpp_membership_blocks_forgery}
+Let $l, k \in \mathbb{N}$. Let $M$ be a type. Let $H \in \mathrm{Fin}(k) \times M \to \mathrm{Fin}(l)$. Let $T \in \{0,1\}^{l}$. Let $m^* \in M$. Let $l' \in \mathrm{Fin}(l)$. Assume that $\mathsf{BF.Update}_{H}(T, m^*)[l'] = \mathsf{false}$. Then there exists no $j \in \mathrm{Fin}(k)$ such that $H(j, m^*) = l'$.
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{nl:bf_surviving_not_in_positions} we know that $H(j, m^*) \neq l'$ for all $j \in \mathrm{Fin}(k)$. Therefore there exists no $j \in \mathrm{Fin}(k)$ such that $H(j, m^*) = l'$.
+\end{proof}
+
+% Source: PixelProofs/PixelPP.lean:727 [wei_thm2_index_disjointness]
+\begin{theorem}[Refutation of Wei et al. Theorem 2 Reduction]\label{nl:wei_thm2_index_disjointness}
+Let $l \in \mathbb{N}$. Let $T \in \{0,1\}^{l}$. Let $l^*, l' \in \mathrm{Fin}(l)$. Assume that $T[l^*] = \mathsf{true}$. Assume that $T[l'] = \mathsf{false}$. Then $l^* \neq l'$.
+\end{theorem}
+\begin{proof}
+Suppose that $l^* = l'$. Then $T[l'] = \mathsf{true}$, which is a contradiction.
+\end{proof}
+
+% Source: PixelProofs/PixelPP.lean:739 [pixelpp_keyverify_valid]
+\begin{lemma}[Original Pixel++ Proof-of-Possession Verification]\label{nl:pixelpp_keyverify_valid}
+Let $K \in \mathsf{PairingField}$. Let $l \in \mathbb{N}$. Let $M$ be a type. Let $\mathrm{pp} \in \mathsf{PixelPPParams}(K, (l, M))$. Let $x \in \mathbb{F}_{K}$. Then $\mathsf{honestKeyVerify}(\mathrm{pp}, x)$ holds.
+\end{lemma}
+\begin{proof}
+We deduce that $\mathsf{honestKeyVerify}(\mathrm{pp}, x)$ holds.
+\end{proof}
+
+% Source: PixelProofs/PixelPP.lean:750 [pixelpp_forgery_and_thm2_refutation]
+\begin{theorem}[Original Pixel++ Probability-1 Forgery Validity and Wei et al. Theorem 2 Refutation]\label{nl:pixelpp_forgery_and_thm2_refutation}
+Let $K \in \mathsf{PairingField}$. Let $l, k \in \mathbb{N}$. Let $M$ be a type. Let $\mathrm{pp} \in \mathsf{PixelPPParams}(K, (l, M))$. Let $H \in \mathrm{Fin}(k) \times M \to \mathrm{Fin}(l)$. Let $x, r' \in \mathbb{F}_{K}$. Let $r \in \mathrm{Fin}(l) \to \mathbb{F}_{K}$. Let $m^* \in M$. Assume that $k < l$. Then $\mathsf{BF.Check}_{H}(\mathsf{BF.Update}_{H}(0^{l}, m^*), m^*) = \mathsf{true}$ and there exists $l' \in \mathrm{Fin}(l)$ such that $\mathsf{ValidSkipForgeryAt}((\mathrm{pp}, H), ((x, (r, r')), (m^*, l')))$ holds.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{nl:bf_check_after_update} we know that $\mathsf{BF.Check}_{H}(\mathsf{BF.Update}_{H}(0^{l}, m^*), m^*) = \mathsf{true}$. Since $k < l$, by Theorem~\ref{nl:bf_pigeonhole_survival} there exists $l' \in \mathrm{Fin}(l)$ such that $\mathsf{BF.Update}_{H}(0^{l}, m^*)[l'] = \mathsf{false}$. By Lemma~\ref{nl:bf_surviving_not_in_positions} we deduce that $H(j, m^*) \neq l'$ for all $j \in \mathrm{Fin}(k)$. By Theorem~\ref{nl:wei_thm2_index_disjointness} we deduce that $\mathsf{BF.Update}_{H}(0^{l}, m^*)[l^*] = \mathsf{true}$ implies $l^* \neq l'$ for all $l^* \in \mathrm{Fin}(l)$. Also $\mathsf{signSkipVerifies}(\mathrm{pp}, ((x, (r(l'), r')), (l', m^*)))$ holds. Therefore $\mathsf{ValidSkipForgeryAt}((\mathrm{pp}, H), ((x, (r, r')), (m^*, l')))$ holds. Hence $\mathsf{BF.Check}_{H}(\mathsf{BF.Update}_{H}(0^{l}, m^*), m^*) = \mathsf{true}$ and there exists $l' \in \mathrm{Fin}(l)$ such that $\mathsf{ValidSkipForgeryAt}((\mathrm{pp}, H), ((x, (r, r')), (m^*, l')))$ holds.
+\end{proof}
+
+% Source: PixelProofs/PixelPP.lean:771 [pixelpp_multisig_correctness]
+\begin{theorem}[Honest Multi-Signer Correctness of Original Pixel++ Under Common Index]\label{nl:pixelpp_multisig_correctness}
+Let $K \in \mathsf{PairingField}$. Let $l \in \mathbb{N}$. Let $M$ be a type. Let $\mathrm{pp} \in \mathsf{PixelPPParams}(K, (l, M))$. Let $\mathrm{pos} \in \mathrm{Fin}(l)$. Let $m \in M$. Let $\mathrm{signers} \in \mathsf{SignerList}(K)$. Then $\mathsf{multisigVerifies}(\mathrm{pp}, ((\mathrm{pos}, m), \mathrm{signers}))$ holds.
+\end{theorem}
+\begin{proof}
+We deduce that $\mathsf{multisigVerifies}(\mathrm{pp}, ((\mathrm{pos}, m), \mathrm{signers}))$ holds.
+\end{proof}
+
+% Source: PixelProofs/PixelPP.lean:784 [pixelpp_mismatched_index_fails_verify]
+\begin{theorem}[Naive Aggregation Across Mismatched Indices Fails Verification]\label{nl:pixelpp_mismatched_index_fails_verify}
+Let $K \in \mathsf{PairingField}$. Let $l \in \mathbb{N}$. Let $M$ be a type. Let $\mathrm{pp} \in \mathsf{PixelPPParams}(K, (l, M))$. Let $x_1, r_1, r_1', x_2, r_2, r_2' \in \mathbb{F}_{K}$. Let $l_1, l_2 \in \mathrm{Fin}(l)$. Let $m \in M$. Assume that $H_1(\mathrm{pp}, l_1) \neq H_1(\mathrm{pp}, l_2)$. Assume that $\mathsf{h1IsNonUnit}(\mathrm{pp})$ holds. Assume that $r_2 + r_2' \neq 0$. Then $\mathsf{naiveMismatchedAggVerifies}(\mathrm{pp}, (((x_1, (r_1, r_1')), (x_2, (r_2, r_2'))), ((l_1, l_2), m)))$ does not hold.
+\end{theorem}
+\begin{proof}
+We deduce that $\mathsf{naiveMismatchedAggVerifies}(\mathrm{pp}, (((x_1, (r_1, r_1')), (x_2, (r_2, r_2'))), ((l_1, l_2), m)))$ does not hold.
+\end{proof}
+
+% Source: PixelProofs/PixelPP.lean:800 [pixelpp_sync_agg_none_witness]
+\begin{theorem}[Concrete Two-Signer Aggregation Failure Under Independent Bloom-Filter Hashes]\label{nl:pixelpp_sync_agg_none_witness}
+Let $K \in \mathsf{PairingField}$. Let $M$ be a type. Let $\mathrm{pp} \in \mathsf{PixelPPParams}(K, (2, M))$. Let $x_1, r_1, r_1', x_2, r_2, r_2' \in \mathbb{F}_{K}$. Let $m \in M$. Then $\mathsf{syncSigAggFails}(\mathrm{pp}, (((x_1, (r_1, r_1')), (x_2, (r_2, r_2'))), m))$ holds.
+\end{theorem}
+\begin{proof}
+We deduce that $\mathsf{syncSigAggFails}(\mathrm{pp}, (((x_1, (r_1, r_1')), (x_2, (r_2, r_2'))), m))$ holds.
+\end{proof}
+
+% Source: PixelProofs/PixelPP.lean:811 [pixelpp_sync_failure_witness]
+\begin{theorem}[Concrete Synchronization Failure Witness in Original Pixel++ ($\ell = 2, k = 1$)]\label{nl:pixelpp_sync_failure_witness}
+$\mathsf{BF.Check}_{H^{(1)}}(T_1, 1) = \mathsf{false}$ and $\mathsf{BF.Check}_{H^{(2)}}(T_2, 1) = \mathsf{false}$ and $\mathsf{MinSurv}(T_1) = \mathsf{some}(1)$ and $\mathsf{MinSurv}(T_2) = \mathsf{some}(0)$ and $1 \neq 0$.
+\end{theorem}
+\begin{proof}
+First, $\mathsf{BF.Check}_{H^{(1)}}(T_1, 1) = \mathsf{false}$. Second, $\mathsf{BF.Check}_{H^{(2)}}(T_2, 1) = \mathsf{false}$. Observe that $\mathsf{MinSurv}(T_1) = \mathsf{some}(1)$. Also $\mathsf{MinSurv}(T_2) = \mathsf{some}(0)$. Also $1 \neq 0$. Therefore $\mathsf{BF.Check}_{H^{(1)}}(T_1, 1) = \mathsf{false}$ and $\mathsf{BF.Check}_{H^{(2)}}(T_2, 1) = \mathsf{false}$ and $\mathsf{MinSurv}(T_1) = \mathsf{some}(1)$ and $\mathsf{MinSurv}(T_2) = \mathsf{some}(0)$ and $1 \neq 0$.
+\end{proof}
+
+% ----------------------------------------------------------------------------
+% Module: PixelProofs/RepairedPixelPP.lean
+% ----------------------------------------------------------------------------
+\section{Repaired Pixel++ Correctness, Hardened Reduction, and Compression}
+
+\subsection{Odd-Prime Precondition ($p \ge 3$)}
+
+% Source: PixelProofs/RepairedPixelPP.lean:1682 [red_p_eq_2_sampling_empty]
+\begin{lemma}[Sampling Failure at Prime Order $p = 2$]\label{nl:red_p_eq_2_sampling_empty}
+$2$ is prime and there exists no $x \in \mathrm{Fin}(2)$ such that $x \neq 0_{\mathrm{Fin}(2)}$ and $x \neq 1_{\mathrm{Fin}(2)}$.
+\end{lemma}
+\begin{proof}
+First, $2$ is prime. Suppose that there exists $x \in \mathrm{Fin}(2)$ such that $x \neq 0_{\mathrm{Fin}(2)}$ and $x \neq 1_{\mathrm{Fin}(2)}$. Then $\mathrm{val}(x) < 2$ and $\mathrm{val}(x) \neq 0$ and $\mathrm{val}(x) \neq 1$, which is a contradiction. Therefore $2$ is prime and there exists no $x \in \mathrm{Fin}(2)$ such that $x \neq 0_{\mathrm{Fin}(2)}$ and $x \neq 1_{\mathrm{Fin}(2)}$.
+\end{proof}
+
+% Source: PixelProofs/RepairedPixelPP.lean:1691 [red_p_ge_3_sampling_nonempty]
+\begin{theorem}[Odd-Prime Precondition Guarantees Non-Empty RO Sampling Set ($p \ge 3$)]\label{nl:red_p_ge_3_sampling_nonempty}
+Let $p \in \mathbb{N}$. Let $b^* \in \mathrm{Fin}(p)$. Assume that $3 \le p$. Then there exists $x \in \mathrm{Fin}(p)$ such that $\mathrm{val}(x) \neq 0$ and $x \neq b^*$.
+\end{theorem}
+\begin{proof}
+If $\mathrm{val}(b^*) = 1$ then there exists $x \in \mathrm{Fin}(p)$ such that $\mathrm{val}(x) \neq 0$ and $x \neq b^*$. Otherwise $\mathrm{val}(b^*) \neq 1$, so there exists $x \in \mathrm{Fin}(p)$ such that $\mathrm{val}(x) \neq 0$ and $x \neq b^*$. In either case there exists $x \in \mathrm{Fin}(p)$ such that $\mathrm{val}(x) \neq 0$ and $x \neq b^*$.
+\end{proof}
+
+\subsection{Fixed Correctness, Post-Puncture Refusal \& Synchronization}
+
+% Source: PixelProofs/RepairedPixelPP.lean:1704 [repaired_post_puncture_refusal]
+\begin{lemma}[Post-Puncture Signing Refusal in Repaired Pixel++]\label{nl:repaired_post_puncture_refusal}
+Let $l, k \in \mathbb{N}$. Let $M$ be a type. Let $H \in \mathrm{Fin}(k) \times M \to \mathrm{Fin}(l)$. Let $T \in \{0,1\}^{l}$. Let $m \in M$. Then $\mathsf{BF.Check}_{H}(\mathsf{BF.Update}_{H}(T, m), m) = \mathsf{true}$ and $\mathsf{Select}\omega_{H}(\mathsf{BF.Update}_{H}(T, m), m) = \bot$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{nl:bf_check_after_update} we know that $\mathsf{BF.Check}_{H}(\mathsf{BF.Update}_{H}(T, m), m) = \mathsf{true}$. Hence $\mathsf{Select}\omega_{H}(\mathsf{BF.Update}_{H}(T, m), m) = \bot$. Therefore $\mathsf{BF.Check}_{H}(\mathsf{BF.Update}_{H}(T, m), m) = \mathsf{true}$ and $\mathsf{Select}\omega_{H}(\mathsf{BF.Update}_{H}(T, m), m) = \bot$.
+\end{proof}
+
+% Source: PixelProofs/RepairedPixelPP.lean:1717 [repaired_select_valid_omega]
+\begin{lemma}[Surviving Position Selection and History-Order Synchronization]\label{nl:repaired_select_valid_omega}
+Let $l, k \in \mathbb{N}$. Let $M$ be a type. Let $H \in \mathrm{Fin}(k) \times M \to \mathrm{Fin}(l)$. Let $T \in \{0,1\}^{l}$. Let $m \in M$. Assume that $\mathsf{BF.Check}_{H}(T, m) = \mathsf{false}$. Then there exists $\omega \in \mathrm{Fin}(k)$ such that $\mathsf{Select}\omega_{H}(T, m) = \mathsf{some}(\omega)$ and $T[H(\omega, m)] = \mathsf{false}$.
+\end{lemma}
+\begin{proof}
+We deduce that there exists $\omega \in \mathrm{Fin}(k)$ such that $\mathsf{Select}\omega_{H}(T, m) = \mathsf{some}(\omega)$ and $T[H(\omega, m)] = \mathsf{false}$.
+\end{proof}
+
+% Source: PixelProofs/RepairedPixelPP.lean:1729 [repaired_multisig_correctness]
+\begin{theorem}[Fixed Multi-Signer Correctness of Repaired Pixel++]\label{nl:repaired_multisig_correctness}
+Let $K \in \mathsf{PairingField}$. Let $l, k \in \mathbb{N}$. Let $M$ be a type. Let $\mathrm{rp} \in \mathsf{RepairedParams}(K, ((l, k), M))$. Let $\omega \in \mathrm{Fin}(k)$. Let $m \in M$. Let $\mathrm{signers} \in \mathsf{Committee}(K)$. Assume that $\mathsf{ValidCommittee}(\mathrm{signers})$ holds. Then $\mathsf{FixedCorrectnessHolds}(\mathrm{rp}, ((\omega, m), \mathrm{signers}))$ holds.
+\end{theorem}
+\begin{proof}
+First, $\mathsf{hardenedKeyAggAccepts}(\mathrm{rp}, \mathrm{signers})$ holds. Second, $\mathsf{repairedAggAndVerifyAccepts}(\mathrm{rp}, ((\omega, m), \mathrm{signers}))$ holds. Therefore $\mathsf{FixedCorrectnessHolds}(\mathrm{rp}, ((\omega, m), \mathrm{signers}))$ holds.
+\end{proof}
+
+% Source: PixelProofs/RepairedPixelPP.lean:1745 [repaired_sigagg_rejects_mismatch]
+\begin{lemma}[Repaired \textsf{SigAgg} Rejects Mismatched Hash Indices]\label{nl:repaired_sigagg_rejects_mismatch}
+Let $K \in \mathsf{PairingField}$. Let $l, k \in \mathbb{N}$. Let $M$ be a type. Let $\mathrm{rp} \in \mathsf{RepairedParams}(K, ((l, k), M))$. Let $x_1, r_1, r_1', x_2, r_2, r_2' \in \mathbb{F}_{K}$. Let $\omega_1, \omega_2 \in \mathrm{Fin}(k)$. Let $m \in M$. Assume that $\omega_1 \neq \omega_2$. Then $\mathsf{MismatchSigAggRejected}(\mathrm{rp}, (((x_1, (r_1, r_1')), (x_2, (r_2, r_2'))), ((\omega_1, \omega_2), m)))$ holds.
+\end{lemma}
+\begin{proof}
+We deduce that $\mathsf{MismatchSigAggRejected}(\mathrm{rp}, (((x_1, (r_1, r_1')), (x_2, (r_2, r_2'))), ((\omega_1, \omega_2), m)))$ holds.
+\end{proof}
+
+\subsection{Appendix A Reduction, Duplicate-Key Counterexample \& Fixed Extraction}
+
+% Source: PixelProofs/RepairedPixelPP.lean:1761 [repaired_sync_agreement]
+\begin{lemma}[Synchronized Bloom-Filter Agreement Under Shared Hashes]\label{nl:repaired_sync_agreement}
+Let $l, k \in \mathbb{N}$. Let $M$ be a type. Let $H \in \mathrm{Fin}(k) \times M \to \mathrm{Fin}(l)$. Let $T \in \{0,1\}^{l}$. Let $m_1, m_2, m \in M$. Let $\mathrm{rest} \in \mathrm{List}(M)$. Then $\mathsf{BF.Update}^*_{H}(T, (m_1 \,::\, (m_2 \,::\, \mathrm{rest}))) = \mathsf{BF.Update}^*_{H}(T, (m_2 \,::\, (m_1 \,::\, \mathrm{rest})))$ and $\mathsf{Select}\omega_{H}(\mathsf{BF.Update}^*_{H}(T, (m_1 \,::\, (m_2 \,::\, \mathrm{rest}))), m) = \mathsf{Select}\omega_{H}(\mathsf{BF.Update}^*_{H}(T, (m_2 \,::\, (m_1 \,::\, \mathrm{rest}))), m)$.
+\end{lemma}
+\begin{proof}
+Observe that $\mathsf{BF.Update}^*_{H}(T, (m_1 \,::\, (m_2 \,::\, \mathrm{rest}))) = \mathsf{BF.Update}^*_{H}(T, (m_2 \,::\, (m_1 \,::\, \mathrm{rest})))$. Hence $\mathsf{Select}\omega_{H}(\mathsf{BF.Update}^*_{H}(T, (m_1 \,::\, (m_2 \,::\, \mathrm{rest}))), m) = \mathsf{Select}\omega_{H}(\mathsf{BF.Update}^*_{H}(T, (m_2 \,::\, (m_1 \,::\, \mathrm{rest}))), m)$. Therefore $\mathsf{BF.Update}^*_{H}(T, (m_1 \,::\, (m_2 \,::\, \mathrm{rest}))) = \mathsf{BF.Update}^*_{H}(T, (m_2 \,::\, (m_1 \,::\, \mathrm{rest})))$ and $\mathsf{Select}\omega_{H}(\mathsf{BF.Update}^*_{H}(T, (m_1 \,::\, (m_2 \,::\, \mathrm{rest}))), m) = \mathsf{Select}\omega_{H}(\mathsf{BF.Update}^*_{H}(T, (m_2 \,::\, (m_1 \,::\, \mathrm{rest}))), m)$.
+\end{proof}
+
+% Source: PixelProofs/RepairedPixelPP.lean:1775 [red_setup_bijection]
+\begin{lemma}[Appendix A Setup Distribution Bijection]\label{nl:red_setup_bijection}
+Let $K \in \mathsf{PairingField}$. Let $\alpha, b^*, c^*, \nu, \nu_0, \nu_1, \nu_2 \in \mathbb{F}_{K}$. Then $\mathsf{SetupBijectionHolds}((\alpha, (b^*, c^*)), (\nu, (\nu_0, (\nu_1, \nu_2))))$ holds.
+\end{lemma}
+\begin{proof}
+We deduce that $\mathsf{SetupBijectionHolds}((\alpha, (b^*, c^*)), (\nu, (\nu_0, (\nu_1, \nu_2))))$ holds.
+\end{proof}
+
+% Source: PixelProofs/RepairedPixelPP.lean:1783 [red_key_identities]
+\begin{lemma}[Appendix A Reduction Key Identities for $F$ and $h^x$]\label{nl:red_key_identities}
+Let $K \in \mathsf{PairingField}$. Let $S \in \mathsf{RedSetup}(K)$. Let $b, c \in \mathbb{F}_{K}$. Then $\mathsf{KeyIdentitiesHold}(S, (b, c))$ holds.
+\end{lemma}
+\begin{proof}
+We deduce that $\mathsf{KeyIdentitiesHold}(S, (b, c))$ holds.
+\end{proof}
+
+% Source: PixelProofs/RepairedPixelPP.lean:1792 [red_pop_extraction]
+\begin{lemma}[Proof-of-Possession Extraction of $h^{x_i}$]\label{nl:red_pop_extraction}
+Let $K \in \mathsf{PairingField}$. Let $S \in \mathsf{RedSetup}(K)$. Then $\mathsf{PoPExtractionHolds}(S)$ holds.
+\end{lemma}
+\begin{proof}
+We deduce that $\mathsf{PoPExtractionHolds}(S)$ holds.
+\end{proof}
+
+% Source: PixelProofs/RepairedPixelPP.lean:1800 [red_forged_sigma1_structure]
+\begin{lemma}[Algebraic Structure of a Forged $\sigma_1$ at the Target Position]\label{nl:red_forged_sigma1_structure}
+Let $K \in \mathsf{PairingField}$. Let $S \in \mathsf{RedSetup}(K)$. Then $\mathsf{ForgedSigma1StructureHolds}(S)$ holds.
+\end{lemma}
+\begin{proof}
+We deduce that $\mathsf{ForgedSigma1StructureHolds}(S)$ holds.
+\end{proof}
+
+% Source: PixelProofs/RepairedPixelPP.lean:1808 [red_sim_key_components_correct]
+\begin{theorem}[Exact $\alpha^3$ Cancellation in Simulated Key Components]\label{nl:red_sim_key_components_correct}
+Let $K \in \mathsf{PairingField}$. Let $S \in \mathsf{RedSetup}(K)$. Let $a_l, \tilde{r} \in \mathbb{F}_{K}$. Assume that $a_l - b^* \neq 0$. Then $\mathsf{SimKeyCorrect}(S, (a_l, \tilde{r}))$ holds.
+\end{theorem}
+\begin{proof}
+We deduce that $\mathsf{SimKeyCorrect}(S, (a_l, \tilde{r}))$ holds.
+\end{proof}
+
+% Source: PixelProofs/RepairedPixelPP.lean:1818 [red_sim_sign_at_lstar_correct]
+\begin{theorem}[Exact $\alpha^3$ Cancellation in Simulated Target Signing]\label{nl:red_sim_sign_at_lstar_correct}
+Let $K \in \mathsf{PairingField}$. Let $S \in \mathsf{RedSetup}(K)$. Let $c, \tilde{s} \in \mathbb{F}_{K}$. Assume that $c - c^* \neq 0$. Then $\mathsf{SimSignCorrect}(S, (c, \tilde{s}))$ holds.
+\end{theorem}
+\begin{proof}
+We deduce that $\mathsf{SimSignCorrect}(S, (c, \tilde{s}))$ holds.
+\end{proof}
+
+% Source: PixelProofs/RepairedPixelPP.lean:1828 [red_duplicate_pkstar_breaks_literal_extraction]
+\begin{theorem}[Counterexample: Duplicate Target Public Key Breaks Unpatched Extraction]\label{nl:red_duplicate_pkstar_breaks_literal_extraction}
+Let $K \in \mathsf{PairingField}$. Let $S \in \mathsf{RedSetup}(K)$. Let $\sigma_1 \in \mathbb{G}_1(S)$. Let $R \in \mathbb{F}_{K}$. Assume that $\gamma\alpha(\alpha^2 + \nu) \neq 0$. Assume that $\mathsf{Verify}_{\mathrm{target}}(\sigma_1, X = \alpha + \alpha, R = R)$ holds. Then $\mathsf{Ext}_{\mathrm{lit}}(\sigma_1, R, \emptyset) = e(g_1, g_2)^{(2\gamma\alpha^3 + \gamma\alpha\nu)}$ and $\mathsf{Ext}_{\mathrm{lit}}(\sigma_1, R, \emptyset) \neq e(g_1, g_2)^{\gamma \alpha^3}$.
+\end{theorem}
+\begin{proof}
+Observe that $\sigma_1 = h^{\alpha + \alpha} \cdot g_1^{\kappa^* R}$. Hence $\mathsf{Ext}_{\mathrm{lit}}(\sigma_1, R, \emptyset) = e(g_1, g_2)^{(2\gamma\alpha^3 + \gamma\alpha\nu)}$. Also we know that $(2\gamma\alpha^3 + \gamma\alpha\nu) \neq \gamma\alpha^3$. Suppose that $\mathsf{Ext}_{\mathrm{lit}}(\sigma_1, R, \emptyset) = e(g_1, g_2)^{\gamma \alpha^3}$. Then $(2\gamma\alpha^3 + \gamma\alpha\nu) = \gamma\alpha^3$, which is a contradiction. Therefore $\mathsf{Ext}_{\mathrm{lit}}(\sigma_1, R, \emptyset) = e(g_1, g_2)^{(2\gamma\alpha^3 + \gamma\alpha\nu)}$ and $\mathsf{Ext}_{\mathrm{lit}}(\sigma_1, R, \emptyset) \neq e(g_1, g_2)^{\gamma \alpha^3}$.
+\end{proof}
+
+% Source: PixelProofs/RepairedPixelPP.lean:1845 [red_duplicate_pkstar_concrete_Z5]
+\begin{corollary}[Concrete Duplicate-Key Extraction Failure Witness in $\mathbb{Z}_5$]\label{nl:red_duplicate_pkstar_concrete_Z5}
+$\mathsf{DupKeyConcreteZ5}$ holds.
+\end{corollary}
+\begin{proof}
+We deduce that $\mathsf{DupKeyConcreteZ5}$ holds.
+\end{proof}
+
+% Source: PixelProofs/RepairedPixelPP.lean:1851 [distinct_keyagg_multiplicity_one]
+\begin{lemma}[Pairwise-Distinct \textsf{KeyAgg} Enforces Target Key Multiplicity One]\label{nl:distinct_keyagg_multiplicity_one}
+Let $D \in \mathsf{EqDomain}$. Let $\mathsf{PK} \in \mathrm{List}(\mathrm{Elem}(D))$. Let $\mathrm{pk}^* \in \mathrm{Elem}(D)$. Assume that $\mathsf{Nodup}(\mathsf{PK})$ holds. Assume that $\mathrm{pk}^* \in \mathsf{PK}$ holds. Then $\mathrm{mult}(\mathrm{pk}^*, \mathsf{PK}) = 1$.
+\end{lemma}
+\begin{proof}
+We deduce that $\mathrm{mult}(\mathrm{pk}^*, \mathsf{PK}) = 1$.
+\end{proof}
+
+% Source: PixelProofs/RepairedPixelPP.lean:1862 [red_fixed_target_extraction]
+\begin{theorem}[Fixed Target Extraction Under Pairwise-Distinct \textsf{KeyAgg} ($p \ge 3$)]\label{nl:red_fixed_target_extraction}
+Let $K \in \mathsf{PairingField}$. Let $S \in \mathsf{RedSetup}(K)$. Let $\sigma_1 \in \mathbb{G}_1(S)$. Let $R \in \mathbb{F}_{K}$. Let $\mathrm{others} \in \mathrm{List}(\mathsf{OtherParty}(S))$. Assume that $\mathsf{AllOtherTausNonZero}(\mathrm{others})$ holds. Assume that $\mathsf{AllOtherPoPsValid}(\mathrm{others})$ holds. Assume that $\mathsf{Verify}_{\mathrm{target}}(\sigma_1, X = \alpha + \Sigma_x(\mathrm{others}), R = R)$ holds. Then $\mathsf{Ext}_{\mathrm{lit}}(\sigma_1, R, \mathrm{others}) = e(g_1, g_2)^{\gamma \alpha^3}$.
+\end{theorem}
+\begin{proof}
+Observe that $\sigma_1 = h^{\alpha + \Sigma_x(\mathrm{others})} \cdot g_1^{\kappa^* R}$. Also we know that $\mathsf{OtherFactor}(\mathrm{others}) = e(g_1, g_2)^{(-\gamma(\alpha^2 + \nu)\Sigma_x(\mathrm{others}))}$. Therefore $\mathsf{Ext}_{\mathrm{lit}}(\sigma_1, R, \mathrm{others}) = e(g_1, g_2)^{\gamma \alpha^3}$.
+\end{proof}
+
+% Source: PixelProofs/RepairedPixelPP.lean:1878 [red_generalized_multiplicity_extraction]
+\begin{theorem}[Generalized Multiplicity-$m$ Target Extraction Repair]\label{nl:red_generalized_multiplicity_extraction}
+Let $K \in \mathsf{PairingField}$. Let $S \in \mathsf{RedSetup}(K)$. Let $m \in \mathbb{F}_{K}$. Let $\sigma_1 \in \mathbb{G}_1(S)$. Let $R \in \mathbb{F}_{K}$. Let $\mathrm{others} \in \mathrm{List}(\mathsf{OtherParty}(S))$. Assume that $m \neq 0$. Assume that $\mathsf{AllOtherTausNonZero}(\mathrm{others})$ holds. Assume that $\mathsf{AllOtherPoPsValid}(\mathrm{others})$ holds. Assume that $\mathsf{Verify}_{\mathrm{target}}(\sigma_1, X = m \cdot \alpha + \Sigma_x(\mathrm{others}), R = R)$ holds. Then $\mathsf{Ext}_{m}(\sigma_1, R, \mathrm{others}) = e(g_1, g_2)^{\gamma \alpha^3}$.
+\end{theorem}
+\begin{proof}
+Observe that $\sigma_1 = h^{m \cdot \alpha + \Sigma_x(\mathrm{others})} \cdot g_1^{\kappa^* R}$. Also we know that $\mathsf{OtherFactor}(\mathrm{others}) = e(g_1, g_2)^{(-\gamma(\alpha^2 + \nu)\Sigma_x(\mathrm{others}))}$. Therefore $\mathsf{Ext}_{m}(\sigma_1, R, \mathrm{others}) = e(g_1, g_2)^{\gamma \alpha^3}$.
+\end{proof}
+
+\subsection{Fixed Hybrid Game Chain ($\mathsf{Game}_0 \to \mathsf{Game}_1 \to \mathsf{Game}_{1.5} \to \mathsf{Game}_2 \to \mathcal{B}$)}
+
+% Source: PixelProofs/RepairedPixelPP.lean:1898 [tv_conditioning_identity]
+\begin{theorem}[Total-Variation Conditioning Identity]\label{nl:tv_conditioning_identity}
+Let $n \in \mathbb{N}$. Let $P \in \Delta(\mathrm{Fin}(n))$. Let $E \in \mathrm{Fin}(n) \to \{0,1\}$. Assume that $\Pr_{P}[E] < 1$. Then $\mathrm{TV}(P, P(\cdot \mid \neg E)) = \Pr_{P}[E]$.
+\end{theorem}
+\begin{proof}
+Observe that $2 \cdot \mathrm{TV}(P, P(\cdot \mid \neg E)) = L_1^{\mathrm{on}}(P, E) + L_1^{\mathrm{off}}(P, E)$. Note that $L_1^{\mathrm{on}}(P, E) = \Pr_{P}[E]$. Also we know that $L_1^{\mathrm{off}}(P, E) = \Pr_{P}[E]$. Hence $2 \cdot \mathrm{TV}(P, P(\cdot \mid \neg E)) = \Pr_{P}[E] + \Pr_{P}[E]$. Therefore $\mathrm{TV}(P, P(\cdot \mid \neg E)) = \Pr_{P}[E]$.
+\end{proof}
+
+% Source: PixelProofs/RepairedPixelPP.lean:1912 [tv_product_subadditivity]
+\begin{theorem}[Product-Measure Total-Variation Subadditivity (Block Independence)]\label{nl:tv_product_subadditivity}
+Let $n, m \in \mathbb{N}$. Let $P_1, Q_1 \in \Delta(\mathrm{Fin}(n))$. Let $P_2, Q_2 \in \Delta(\mathrm{Fin}(m))$. Then $\mathrm{TV}(P_1 \otimes P_2, Q_1 \otimes Q_2) \le \mathrm{TV}(P_1, Q_1) + \mathrm{TV}(P_2, Q_2)$.
+\end{theorem}
+\begin{proof}
+Observe that $\|P_1 \otimes P_2 - Q_1 \otimes Q_2\|_1 \le \|P_1 - Q_1\|_1 + \|P_2 - Q_2\|_1$. Also we know that $\mathrm{TV}(P_1 \otimes P_2, Q_1 \otimes Q_2) = \|P_1 \otimes P_2 - Q_1 \otimes Q_2\|_1 / 2$. Note that $\mathrm{TV}(P_1, Q_1) = \|P_1 - Q_1\|_1 / 2$ and $\mathrm{TV}(P_2, Q_2) = \|P_2 - Q_2\|_1 / 2$. Therefore $\mathrm{TV}(P_1 \otimes P_2, Q_1 \otimes Q_2) \le \mathrm{TV}(P_1, Q_1) + \mathrm{TV}(P_2, Q_2)$.
+\end{proof}
+
+% Source: PixelProofs/RepairedPixelPP.lean:1924 [tv_five_block_bound]
+\begin{corollary}[Five-Block Independence Decomposition for Appendix A]\label{nl:tv_five_block_bound}
+Let $n_1, n_2, n_3, n_4, n_5 \in \mathbb{N}$. Let $P_1, Q_1 \in \Delta(\mathrm{Fin}(n_1))$. Let $P_2, Q_2 \in \Delta(\mathrm{Fin}(n_2))$. Let $P_3, Q_3 \in \Delta(\mathrm{Fin}(n_3))$. Let $P_4, Q_4 \in \Delta(\mathrm{Fin}(n_4))$. Let $P_5, Q_5 \in \Delta(\mathrm{Fin}(n_5))$. Then $\mathrm{TV}\!\left(\bigotimes_{i=1}^{5} P_i,\; \bigotimes_{i=1}^{5} Q_i\right) \le \mathrm{TV}(P_1, Q_1) + \mathrm{TV}(P_2, Q_2) + \mathrm{TV}(P_3, Q_3) + \mathrm{TV}(P_4, Q_4) + \mathrm{TV}(P_5, Q_5)$.
+\end{corollary}
+\begin{proof}
+We deduce that $\mathrm{TV}\!\left(\bigotimes_{i=1}^{5} P_i,\; \bigotimes_{i=1}^{5} Q_i\right) \le \mathrm{TV}(P_1, Q_1) + \mathrm{TV}(P_2, Q_2) + \mathrm{TV}(P_3, Q_3) + \mathrm{TV}(P_4, Q_4) + \mathrm{TV}(P_5, Q_5)$.
+\end{proof}
+
+% Source: PixelProofs/RepairedPixelPP.lean:1936 [item4_conditional_tv_bound]
+\begin{lemma}[Conditional Item-4 Bound for $H_2$ Output Shift]\label{nl:item4_conditional_tv_bound}
+Let $p, Q_{\mathrm{pk}} \in \mathbb{N}$. Assume that $2 \le p$. Then $\mathrm{Item4}_{\mathrm{cond}}(p, Q_{\mathrm{pk}}) \le \mathrm{Item4}_{\mathrm{ub}}(p, Q_{\mathrm{pk}})$.
+\end{lemma}
+\begin{proof}
+Observe that $\mathrm{Item4}_{\mathrm{ub}}(p, Q_{\mathrm{pk}}) - \mathrm{Item4}_{\mathrm{cond}}(p, Q_{\mathrm{pk}}) = Q_{\mathrm{pk}} / (p \cdot p)$ and $0 \le Q_{\mathrm{pk}} / (p \cdot p)$. Therefore $\mathrm{Item4}_{\mathrm{cond}}(p, Q_{\mathrm{pk}}) \le \mathrm{Item4}_{\mathrm{ub}}(p, Q_{\mathrm{pk}})$.
+\end{proof}
+
+% Source: PixelProofs/RepairedPixelPP.lean:1945 [sign_set_ignores_bot, sign_set_records_some]
+\begin{lemma}[Non-$\bot$ Signing Set $S$ Excludes Failed Signing Queries]
+Let $M$ and $\mathrm{Sig}$ be types. Let $S \in \mathrm{List}(M)$. Let $m \in M$. Let $\sigma \in \mathrm{Sig}$.
+\begin{enumerate}[label=(\alph*)]
+  \item \label{nl:sign_set_ignores_bot}$\mathsf{RecordSig}((S, m), \bot) = S$.
+  \item \label{nl:sign_set_records_some}$\mathsf{RecordSig}((S, m), \mathsf{some}(\sigma)) = (m \,::\, S)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\begin{enumerate}[label=(\alph*)]
+  \item We deduce that $\mathsf{RecordSig}((S, m), \bot) = S$.
+  \item We deduce that $\mathsf{RecordSig}((S, m), \mathsf{some}(\sigma)) = (m \,::\, S)$.
+\end{enumerate}
+\end{proof}
+
+% Source: PixelProofs/RepairedPixelPP.lean:1958 [game1_to_game15_coupling]
+\begin{lemma}[$\mathsf{Game}_1$ to $\mathsf{Game}_{1.5}$ Coupling Preserves Winning Probability]\label{nl:game1_to_game15_coupling}
+Let $n \in \mathbb{N}$. Let $P \in \Delta(\mathrm{Fin}(n))$. Let $W, \mathsf{Abort} \in \mathrm{Fin}(n) \to \{0,1\}$. Assume that $W(x) = \mathsf{true}$ implies $\mathsf{Abort}(x) = \mathsf{false}$ for all $x \in \mathrm{Fin}(n)$. Then $\Pr_{P}[(W \land \neg \mathsf{Abort})] = \Pr_{P}[W]$.
+\end{lemma}
+\begin{proof}
+We deduce that $\Pr_{P}[(W \land \neg \mathsf{Abort})] = \Pr_{P}[W]$.
+\end{proof}
+
+% Source: PixelProofs/RepairedPixelPP.lean:1968 [appendixA_delta_bound]
+\begin{theorem}[Strict Appendix A Statistical-Distance Inequality ($\delta$ Bound)]\label{nl:appendixA_delta_bound}
+Let $p, l, Q_m, Q_{\mathrm{pk}} \in \mathbb{N}$. Assume that $2 \le p$. Then $\delta(p, l, Q_m, Q_{\mathrm{pk}}) - \delta_{\mathrm{raw}}(p, l, Q_m, Q_{\mathrm{pk}}) = \Delta_{\delta}(p, Q_{\mathrm{pk}})$ and $\delta_{\mathrm{raw}}(p, l, Q_m, Q_{\mathrm{pk}}) < \delta(p, l, Q_m, Q_{\mathrm{pk}})$.
+\end{theorem}
+\begin{proof}
+Observe that $\delta(p, l, Q_m, Q_{\mathrm{pk}}) - \delta_{\mathrm{raw}}(p, l, Q_m, Q_{\mathrm{pk}}) = \Delta_{\delta}(p, Q_{\mathrm{pk}})$. Also we know that $0 < \Delta_{\delta}(p, Q_{\mathrm{pk}})$. Hence $\delta_{\mathrm{raw}}(p, l, Q_m, Q_{\mathrm{pk}}) < \delta(p, l, Q_m, Q_{\mathrm{pk}})$. Therefore $\delta(p, l, Q_m, Q_{\mathrm{pk}}) - \delta_{\mathrm{raw}}(p, l, Q_m, Q_{\mathrm{pk}}) = \Delta_{\delta}(p, Q_{\mathrm{pk}})$ and $\delta_{\mathrm{raw}}(p, l, Q_m, Q_{\mathrm{pk}}) < \delta(p, l, Q_m, Q_{\mathrm{pk}})$.
+\end{proof}
+
+% Source: PixelProofs/RepairedPixelPP.lean:1979 [thm_pixelpp_repair_advantage]
+\begin{theorem}[Fixed Repaired Pixel++ Advantage Bound (Theorem 1)]\label{nl:thm_pixelpp_repair_advantage}
+Let $p, l, k, Q_m, Q_{\mathrm{pk}} \in \mathbb{N}$. Let $\varepsilon_{\mathcal{A}}, \varepsilon_{\mathcal{B}}, p_1, p_{1.5}, p_2 \in \mathbb{Q}$. Assume that $3 \le p$. Assume that $p_1 = \varepsilon_{\mathcal{A}} / (k \cdot Q_m)$. Assume that $p_{1.5} = p_1$. Assume that $p_{1.5} - \delta_{\mathrm{raw}}(p, l, Q_m, Q_{\mathrm{pk}}) \le p_2$. Assume that $p_2 \le \varepsilon_{\mathcal{B}}$. Then $\varepsilon_{\mathcal{A}} / (k \cdot Q_m) - \delta(p, l, Q_m, Q_{\mathrm{pk}}) \le \varepsilon_{\mathcal{B}}$.
+\end{theorem}
+\begin{proof}
+Since $3 \le p$, we have $2 \le p$. By Theorem~\ref{nl:appendixA_delta_bound} we deduce that $\delta_{\mathrm{raw}}(p, l, Q_m, Q_{\mathrm{pk}}) < \delta(p, l, Q_m, Q_{\mathrm{pk}})$. Hence $p_1 - \delta(p, l, Q_m, Q_{\mathrm{pk}}) \le p_2$. Therefore $\varepsilon_{\mathcal{A}} / (k \cdot Q_m) - \delta(p, l, Q_m, Q_{\mathrm{pk}}) \le \varepsilon_{\mathcal{B}}$.
+\end{proof}
+
+\subsection{Signature Compression Theorem (Table 3)}
+
+% Source: PixelProofs/RepairedPixelPP.lean:1997 [bitWidth0_spec, bitWidth1_spec]
+\begin{lemma}[Bit-Width Specification for 0-Based and 1-Based Encodings]
+Let $n \in \mathbb{N}$.
+\begin{enumerate}[label=(\alph*)]
+  \item \label{nl:bitWidth0_spec}If $2 \le n$ then $2^{\mathrm{bw}_0(n) - 1} < n$ and $n \le 2^{\mathrm{bw}_0(n)}$.
+  \item \label{nl:bitWidth1_spec}If $1 \le n$ then $2^{\mathrm{bw}_1(n) - 1} \le n$ and $n < 2^{\mathrm{bw}_1(n)}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\begin{enumerate}[label=(\alph*)]
+  \item Suppose that $2 \le n$. We deduce that $2^{\mathrm{bw}_0(n) - 1} < n$ and $n \le 2^{\mathrm{bw}_0(n)}$.
+  \item Suppose that $1 \le n$. We deduce that $2^{\mathrm{bw}_1(n) - 1} \le n$ and $n < 2^{\mathrm{bw}_1(n)}$.
+\end{enumerate}
+\end{proof}
+
+% Source: PixelProofs/RepairedPixelPP.lean:2007 [table3_signature_compression_savings]
+\begin{theorem}[Table 3 Signature Compression Bit-Width Savings]\label{nl:table3_signature_compression_savings}
+$\mathsf{InRange}(\mathsf{Savings}_0^{\mathrm{Tab3}}, (7, 14)) = \mathsf{true}$ and $\mathsf{InRange}(\mathsf{Savings}_1^{\mathrm{Tab3}}, (6, 14)) = \mathsf{true}$ and $\mathrm{bw}_0(14380) = 14$ and $\mathrm{bw}_0(10) = 4$ and $\mathrm{bw}_0(4) = 2$ and $\mathrm{bw}_1(4) = 3$.
+\end{theorem}
+\begin{proof}
+First, $\mathsf{InRange}(\mathsf{Savings}_0^{\mathrm{Tab3}}, (7, 14)) = \mathsf{true}$. Second, $\mathsf{InRange}(\mathsf{Savings}_1^{\mathrm{Tab3}}, (6, 14)) = \mathsf{true}$. Observe that $\mathrm{bw}_0(14380) = 14$ and $\mathrm{bw}_0(10) = 4$. Also $\mathrm{bw}_0(4) = 2$ and $\mathrm{bw}_1(4) = 3$. Therefore $\mathsf{InRange}(\mathsf{Savings}_0^{\mathrm{Tab3}}, (7, 14)) = \mathsf{true}$ and $\mathsf{InRange}(\mathsf{Savings}_1^{\mathrm{Tab3}}, (6, 14)) = \mathsf{true}$ and $\mathrm{bw}_0(14380) = 14$ and $\mathrm{bw}_0(10) = 4$ and $\mathrm{bw}_0(4) = 2$ and $\mathrm{bw}_1(4) = 3$.
+\end{proof}
+
+\subsection{Slot-Tag Puncturing Anti-Equivocation Lemma}
+
+% Source: PixelProofs/RepairedPixelPP.lean:2019 [slot_tag_puncturing_anti_equivocation]
+\begin{theorem}[Slot-Tag Puncturing Prevents Same-Slot Equivocation]\label{nl:slot_tag_puncturing_anti_equivocation}
+Let $l, k \in \mathbb{N}$. Let $S$ and $B$ be types. Let $H_{\mathrm{slot}} \in \mathrm{Fin}(k) \times S \to \mathrm{Fin}(l)$. Let $T \in \{0,1\}^{l}$. Let $t \in S$. Let $b_1, b_2 \in B$. Then $\mathsf{BF.Check}_{\widehat{H_{\mathrm{slot}}}}(\mathsf{BF.Update}_{\widehat{H_{\mathrm{slot}}}}(T, (t, b_1)), (t, b_2)) = \mathsf{true}$ and $\mathsf{Select}\omega_{\widehat{H_{\mathrm{slot}}}}(\mathsf{BF.Update}_{\widehat{H_{\mathrm{slot}}}}(T, (t, b_1)), (t, b_2)) = \bot$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{nl:bf_check_after_update} we know that $\mathsf{BF.Check}_{H_{\mathrm{slot}}}(\mathsf{BF.Update}_{H_{\mathrm{slot}}}(T, t), t) = \mathsf{true}$. Observe that $\mathsf{BF.Update}_{\widehat{H_{\mathrm{slot}}}}(T, (t, b_1)) = \mathsf{BF.Update}_{H_{\mathrm{slot}}}(T, t)$. Also $\mathsf{BF.Check}_{\widehat{H_{\mathrm{slot}}}}(\mathsf{BF.Update}_{\widehat{H_{\mathrm{slot}}}}(T, (t, b_1)), (t, b_2)) = \mathsf{BF.Check}_{H_{\mathrm{slot}}}(\mathsf{BF.Update}_{H_{\mathrm{slot}}}(T, t), t)$. Hence $\mathsf{BF.Check}_{\widehat{H_{\mathrm{slot}}}}(\mathsf{BF.Update}_{\widehat{H_{\mathrm{slot}}}}(T, (t, b_1)), (t, b_2)) = \mathsf{true}$. Therefore $\mathsf{Select}\omega_{\widehat{H_{\mathrm{slot}}}}(\mathsf{BF.Update}_{\widehat{H_{\mathrm{slot}}}}(T, (t, b_1)), (t, b_2)) = \bot$. Thus $\mathsf{BF.Check}_{\widehat{H_{\mathrm{slot}}}}(\mathsf{BF.Update}_{\widehat{H_{\mathrm{slot}}}}(T, (t, b_1)), (t, b_2)) = \mathsf{true}$ and $\mathsf{Select}\omega_{\widehat{H_{\mathrm{slot}}}}(\mathsf{BF.Update}_{\widehat{H_{\mathrm{slot}}}}(T, (t, b_1)), (t, b_2)) = \bot$.
+\end{proof}
+
+% Source: PixelProofs/RepairedPixelPP.lean:2036 [full_message_puncturing_allows_equivocation]
+\begin{theorem}[Counterexample: Full-Message Puncturing Allows Conflicting-Block Equivocation]\label{nl:full_message_puncturing_allows_equivocation}
+$\mathsf{BF.Check}_{H_{\mathrm{full}}}(T_{\mathrm{full}}^{(b_1)}, (0, 0)) = \mathsf{true}$ and $\mathsf{BF.Check}_{H_{\mathrm{full}}}(T_{\mathrm{full}}^{(b_1)}, (0, 1)) = \mathsf{false}$ and $\mathsf{Select}\omega_{H_{\mathrm{full}}}(T_{\mathrm{full}}^{(b_1)}, (0, 1)) = \mathsf{some}(\omega_0)$.
+\end{theorem}
+\begin{proof}
+First, $\mathsf{BF.Check}_{H_{\mathrm{full}}}(T_{\mathrm{full}}^{(b_1)}, (0, 0)) = \mathsf{true}$. Second, $\mathsf{BF.Check}_{H_{\mathrm{full}}}(T_{\mathrm{full}}^{(b_1)}, (0, 1)) = \mathsf{false}$. Also $\mathsf{Select}\omega_{H_{\mathrm{full}}}(T_{\mathrm{full}}^{(b_1)}, (0, 1)) = \mathsf{some}(\omega_0)$. Therefore $\mathsf{BF.Check}_{H_{\mathrm{full}}}(T_{\mathrm{full}}^{(b_1)}, (0, 0)) = \mathsf{true}$ and $\mathsf{BF.Check}_{H_{\mathrm{full}}}(T_{\mathrm{full}}^{(b_1)}, (0, 1)) = \mathsf{false}$ and $\mathsf{Select}\omega_{H_{\mathrm{full}}}(T_{\mathrm{full}}^{(b_1)}, (0, 1)) = \mathsf{some}(\omega_0)$.
+\end{proof}

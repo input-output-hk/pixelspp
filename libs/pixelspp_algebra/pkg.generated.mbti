@@ -1,0 +1,663 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "hoskinson/pixelspp_algebra"
+
+import {
+  "moonbitlang/core/bigint",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub const DOMAIN_H_BF : String = "PXP-V1-H_BF"
+
+pub const DST_H1 : String = "PXP-V1-H1-BLS12381FR-XMD:SHA-256"
+
+pub const DST_H3 : String = "PXP-V1-H3-BLS12381FR-XMD:SHA-256"
+
+pub const PIXELSPP_ELL_LARGE : UInt32 = 76704
+
+pub const PIXELSPP_ELL_MEDIUM : UInt32 = 14380
+
+pub const PIXELSPP_ELL_SMALL : UInt32 = 480
+
+pub const TOY_BLS_H1 : Int32 = 3
+
+pub const TOY_BLS_H2 : Int32 = 237
+
+pub const TOY_BLS_P : Int32 = 67
+
+pub const TOY_BLS_R : Int32 = 19
+
+pub const TOY_FIELD_N : Int32 = 67
+
+pub const TOY_FIELD_P : Int32 = 79
+
+pub fn algebra_cross_target_parity_digest() -> String
+
+pub fn bloom_pos_setmap(Bytes, UInt32, Int32, Bytes) -> Result[BloomPos, AlgebraError]
+
+pub fn bls12_381_g1_cofactor() -> @bigint.BigInt
+
+pub fn bls12_381_q() -> @bigint.BigInt
+
+pub fn bls12_381_r() -> @bigint.BigInt
+
+pub fn can_q_mod_r_setmap(FqBaseElem) -> FrScalarElem
+
+pub fn counterfactual_duplicate_key_multiset() -> CommDiagram
+
+pub fn counterfactual_duplicate_key_multiset_smc() -> StringDiagram
+
+pub fn counterfactual_illegal_category_promotion_can_mod() -> CommDiagram
+
+pub fn counterfactual_illegal_category_promotion_h_bf() -> CommDiagram
+
+pub fn counterfactual_illegal_linear_copy() -> StringDiagram
+
+pub fn counterfactual_missing_subgroup_equalizer() -> CommDiagram
+
+pub fn counterfactual_missing_subgroup_equalizer_smc() -> StringDiagram
+
+pub fn counterfactual_non_identity_section_face() -> CommDiagram
+
+pub fn counterfactual_release_before_anchor_commit() -> StringDiagram
+
+pub fn counterfactual_release_before_self_verify() -> StringDiagram
+
+pub fn counterfactual_release_before_wipe_slot() -> StringDiagram
+
+pub fn hash_to_fr_setmap(String, Bytes) -> FrScalarElem
+
+pub fn multiset_keyagg_counterexample(IndividualPubKey) -> (AggregatedPubKey, AggregatedPubKey)
+
+pub fn normalize_first_index(LiveSelectorChoice) -> LiveSelectorChoice
+
+pub fn normalize_min_position(LiveSelectorChoice) -> LiveSelectorChoice
+
+pub fn pixelspp_carriers_and_equalizers() -> CommDiagram
+
+pub fn pixelspp_keyagg_and_selector_section() -> CommDiagram
+
+pub fn pixelspp_smc_custody() -> StringDiagram
+
+pub fn pos_bloom_via_slot_projection(Bytes, UInt32, Int32, (SlotTag, BlockPayload)) -> Result[BloomPos, AlgebraError]
+
+pub fn quotient_proj_q(LiveSelectorChoice) -> SelectorQuotient
+
+pub fn raw_g1_add(RawG1Point, RawG1Point) -> RawG1Point
+
+pub fn raw_g1_cofactor_torsion() -> RawG1Point
+
+pub fn raw_g1_generator() -> RawG1Point
+
+pub fn raw_g1_neg(RawG1Point) -> RawG1Point
+
+pub fn raw_g1_on_curve(RawG1Point) -> Bool
+
+pub fn raw_g1_scalar_mul(Int32, RawG1Point) -> RawG1Point
+
+pub fn raw_g2_add(RawG2Point, RawG2Point) -> RawG2Point
+
+pub fn raw_g2_cofactor_torsion() -> RawG2Point
+
+pub fn raw_g2_generator() -> RawG2Point
+
+pub fn raw_g2_neg(RawG2Point) -> RawG2Point
+
+pub fn raw_g2_on_curve(RawG2Point) -> Bool
+
+pub fn raw_g2_scalar_mul(Int32, RawG2Point) -> RawG2Point
+
+pub fn select_first_index(SelectorQuotient) -> LiveSelectorChoice
+
+pub fn select_min_position(SelectorQuotient) -> LiveSelectorChoice
+
+pub fn sha256_digest(Bytes) -> Bytes
+
+pub fn slot_projection_pi((SlotTag, BlockPayload)) -> SlotTag
+
+pub fn validate_comm_diagram(CommDiagram) -> Result[ValidatedCommDiagram, CatValidationError]
+
+pub fn validate_smc_diagram(StringDiagram) -> Result[ValidatedSmcDiagram, CatValidationError]
+
+pub fn witness_bloom_pos_non_hom(Bytes, UInt32) -> Result[NonHomomorphismWitness, AlgebraError]
+
+pub fn witness_can_mod_non_hom_toy() -> NonHomomorphismWitness
+
+pub fn witness_can_q_mod_r_non_hom_bls12_381() -> NonHomomorphismWitness
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub struct AggregatedPubKey {
+  // private fields
+}
+pub fn AggregatedPubKey::as_g2(Self) -> G2PrimeEqualizer
+pub fn AggregatedPubKey::combine(Self, Self) -> Self
+pub fn AggregatedPubKey::from_g2(G2PrimeEqualizer) -> Self
+pub fn AggregatedPubKey::identity() -> Self
+pub fn AggregatedPubKey::is_identity(Self) -> Bool
+
+#derive(Eq, @debug.Debug)
+pub(all) enum AlgebraError {
+  OutOfFieldRange
+  ZeroScalarRejected
+  InvalidBloomSize
+  BloomPositionOutOfRange
+  BloomDrawExhausted
+  OffCurvePoint
+  NonSubgroupTorsion
+  IdentityIndividualKey
+  EmptyKeySet
+  DuplicateKey
+  EmptySelectorSet
+  InvalidSelectorIndex
+  IllegalLinearCopy
+  IllegalLinearReuse
+  IllegalResurrection
+  RailOrderViolation
+  MalformedInput
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ArrowKind {
+  Morphism
+  Identity
+  Homomorphism
+  Monomorphism
+  Epimorphism
+  Isomorphism
+  BilinearMap
+  SetMap
+  EqualizerInclusion
+  QuotientProjection
+  Section
+  EffectMap
+}
+pub fn ArrowKind::label(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub struct BlockPayload {
+  // private fields
+}
+pub fn BlockPayload::as_bytes(Self) -> Bytes
+pub fn BlockPayload::length(Self) -> Int32
+pub fn BlockPayload::new(Bytes) -> Self
+
+#derive(Eq, @debug.Debug)
+pub struct BloomPos {
+  // private fields
+}
+pub fn BloomPos::compare(Self, Self) -> Int32
+pub fn BloomPos::ell(Self) -> UInt32
+pub fn BloomPos::index(Self) -> UInt32
+pub fn BloomPos::new(UInt32, UInt32) -> Result[Self, AlgebraError]
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CatValidationError {
+  IllegalLinearCopy(String, WireDiscipline)
+  EffectRailOrderViolation(String, String)
+  MissingSubgroupEqualizer(String, String)
+  DuplicateKeyMultiplicityViolation(String, String)
+  IllegalCategoryPromotion(String, CategoryKind, String)
+  InvalidBilinearDomain(String, TypeExpr)
+  IllegalLinearDiscard(String, WireDiscipline)
+  SecretLeakToPublic(String)
+  UnknownObject(String)
+  UnknownArrow(String)
+  DuplicateId(String)
+  DisconnectedPath(String, String)
+  FaceEndpointMismatch(String)
+  UniversalPropertyViolation(String, String)
+  InvalidEndpoint(String)
+  WireTypeMismatch(String)
+  WireDisciplineMismatch(String)
+  CycleDetected(String)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CategoryKind {
+  Set
+  Grp
+  Ab
+  Ring
+  Field
+  Mod(String)
+}
+pub fn CategoryKind::label(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Cell {
+  id : String
+  label : String
+  kind : CellKind
+  inputs : Array[Port]
+  outputs : Array[Port]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CellKind {
+  EffectStageBox(CustodyRailStage, String)
+  MorphismBox(String)
+  CopySpider
+  DiscardSpider
+  SubgroupCheckBox(String)
+  PairingCheckBox
+  KeyAggBox(Bool)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CommArrow {
+  id : String
+  source_id : String
+  target_id : String
+  label : String
+  kind : ArrowKind
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CommDiagram {
+  id : String
+  title : String
+  category : CategoryKind
+  objects : Array[CommObject]
+  arrows : Array[CommArrow]
+  faces : Array[CommFace]
+  universals : Array[UniversalProperty]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CommFace {
+  id : String
+  label : String
+  left_path : Array[String]
+  right_path : Array[String]
+  status : FaceStatus
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CommObject {
+  id : String
+  label : String
+  ty : TypeExpr
+}
+
+#derive(Eq, @debug.Debug)
+pub struct ConsumedReceipt {
+  // private fields
+}
+pub fn ConsumedReceipt::generation(Self) -> UInt64
+pub fn ConsumedReceipt::position(Self) -> BloomPos
+
+#derive(Eq, @debug.Debug)
+pub struct CustodyRailMachine {
+  // private fields
+}
+pub fn CustodyRailMachine::advance(Self, CustodyRailStage) -> Result[Unit, AlgebraError]
+pub fn CustodyRailMachine::is_released(Self) -> Bool
+pub fn CustodyRailMachine::new() -> Self
+pub fn CustodyRailMachine::trace(Self) -> Array[CustodyRailStage]
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CustodyRailStage {
+  Reserve
+  Sign
+  SelfVerifyQ4
+  WalCommit
+  AnchorCommit
+  WipeSlot
+  Release
+}
+pub fn CustodyRailStage::label(Self) -> String
+pub fn CustodyRailStage::ordinal(Self) -> Int32
+
+#derive(Eq, @debug.Debug)
+pub struct DistinctKeySet {
+  // private fields
+}
+pub fn DistinctKeySet::aggregate_key_agg(Self) -> AggregatedPubKey
+pub fn DistinctKeySet::aggregate_plain_sum(Self) -> AggregatedPubKey
+pub fn DistinctKeySet::aggregate_weighted_aux(Self) -> AggregatedPubKey
+pub fn DistinctKeySet::contains(Self, IndividualPubKey) -> Bool
+pub fn DistinctKeySet::from_list(Array[IndividualPubKey]) -> Result[Self, AlgebraError]
+pub fn DistinctKeySet::keys(Self) -> Array[IndividualPubKey]
+pub fn DistinctKeySet::len(Self) -> Int32
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Endpoint {
+  BoundaryIn(Int32)
+  BoundaryOut(Int32)
+  CellIn(String, Int32)
+  CellOut(String, Int32)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum FaceStatus {
+  Commutes(String)
+  WitnessedNonCommuting(String)
+  Unknown(String)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Fp2Elem {
+  c0 : Int32
+  c1 : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub struct FqBaseElem {
+  // private fields
+}
+pub fn FqBaseElem::add(Self, Self) -> Self
+pub fn FqBaseElem::from_bigint(@bigint.BigInt) -> Result[Self, AlgebraError]
+pub fn FqBaseElem::from_int(Int32) -> Result[Self, AlgebraError]
+pub fn FqBaseElem::mul(Self, Self) -> Self
+pub fn FqBaseElem::neg(Self) -> Self
+pub fn FqBaseElem::one() -> Self
+pub fn FqBaseElem::sub(Self, Self) -> Self
+pub fn FqBaseElem::to_bigint(Self) -> @bigint.BigInt
+pub fn FqBaseElem::zero() -> Self
+
+#derive(Eq)
+pub struct FrScalarElem {
+  // private fields
+}
+pub fn FrScalarElem::add(Self, Self) -> Self
+pub fn FrScalarElem::from_bigint(@bigint.BigInt) -> Result[Self, AlgebraError]
+pub fn FrScalarElem::from_int(Int32) -> Result[Self, AlgebraError]
+pub fn FrScalarElem::is_zero(Self) -> Bool
+pub fn FrScalarElem::mul(Self, Self) -> Self
+pub fn FrScalarElem::neg(Self) -> Self
+pub fn FrScalarElem::one() -> Self
+pub fn FrScalarElem::sub(Self, Self) -> Self
+pub fn FrScalarElem::to_bigint(Self) -> @bigint.BigInt
+pub fn FrScalarElem::zero() -> Self
+pub impl Show for FrScalarElem
+pub impl @debug.Debug for FrScalarElem
+
+#derive(Eq, @debug.Debug)
+pub struct G1PrimeEqualizer {
+  // private fields
+}
+pub fn G1PrimeEqualizer::add(Self, Self) -> Self
+pub fn G1PrimeEqualizer::from_raw(RawG1Point) -> Result[Self, AlgebraError]
+pub fn G1PrimeEqualizer::generator() -> Self
+pub fn G1PrimeEqualizer::identity() -> Self
+pub fn G1PrimeEqualizer::is_identity(Self) -> Bool
+pub fn G1PrimeEqualizer::neg(Self) -> Self
+pub fn G1PrimeEqualizer::scalar_mul(Self, Int32) -> Self
+pub fn G1PrimeEqualizer::to_raw(Self) -> RawG1Point
+
+#derive(Eq, @debug.Debug)
+pub struct G2PrimeEqualizer {
+  // private fields
+}
+pub fn G2PrimeEqualizer::add(Self, Self) -> Self
+pub fn G2PrimeEqualizer::canonical_bytes(Self) -> Bytes
+pub fn G2PrimeEqualizer::compare(Self, Self) -> Int32
+pub fn G2PrimeEqualizer::from_raw(RawG2Point) -> Result[Self, AlgebraError]
+pub fn G2PrimeEqualizer::generator() -> Self
+pub fn G2PrimeEqualizer::identity() -> Self
+pub fn G2PrimeEqualizer::is_identity(Self) -> Bool
+pub fn G2PrimeEqualizer::neg(Self) -> Self
+pub fn G2PrimeEqualizer::scalar_mul(Self, Int32) -> Self
+pub fn G2PrimeEqualizer::to_raw(Self) -> RawG2Point
+
+#derive(Eq, @debug.Debug)
+pub struct IndividualPubKey {
+  // private fields
+}
+pub fn IndividualPubKey::as_g2(Self) -> G2PrimeEqualizer
+pub fn IndividualPubKey::canonical_bytes(Self) -> Bytes
+pub fn IndividualPubKey::compare(Self, Self) -> Int32
+pub fn IndividualPubKey::from_g2(G2PrimeEqualizer) -> Result[Self, AlgebraError]
+pub fn IndividualPubKey::from_raw(RawG2Point) -> Result[Self, AlgebraError]
+
+pub struct LinearPositionToken {
+  // private fields
+}
+pub fn LinearPositionToken::attempt_resurrect(Self) -> Result[Unit, AlgebraError]
+pub fn LinearPositionToken::consume_for_sign(Self) -> Result[ConsumedReceipt, AlgebraError]
+pub fn LinearPositionToken::generation(Self) -> UInt64
+pub fn LinearPositionToken::mint(BloomPos, UInt64) -> Self
+pub fn LinearPositionToken::position(Self) -> BloomPos
+pub fn LinearPositionToken::puncture_erase(Self) -> PunctureWitness
+pub fn LinearPositionToken::state(Self) -> TokenState
+pub fn LinearPositionToken::try_copy(Self) -> Result[Self, AlgebraError]
+pub fn LinearPositionToken::use_count(Self) -> Int32
+pub impl Show for LinearPositionToken
+pub impl @debug.Debug for LinearPositionToken
+
+#derive(Eq, @debug.Debug)
+pub struct LiveSelectorChoice {
+  // private fields
+}
+pub fn LiveSelectorChoice::chosen(Self) -> SelectorCandidate
+pub fn LiveSelectorChoice::make(ValidSelectorSet, Int32) -> Result[Self, AlgebraError]
+pub fn LiveSelectorChoice::valid_set(Self) -> ValidSelectorSet
+
+#derive(Eq, @debug.Debug)
+pub(all) struct NonHomomorphismWitness {
+  map_name : String
+  domain_label : String
+  codomain_label : String
+  lhs_input_a : String
+  lhs_input_b : String
+  map_of_sum : String
+  sum_of_maps : String
+  non_homomorphism_holds : Bool
+}
+
+#derive(Eq)
+pub struct NonZeroFrScalar {
+  // private fields
+}
+pub fn NonZeroFrScalar::from_bigint(@bigint.BigInt) -> Result[Self, AlgebraError]
+pub fn NonZeroFrScalar::from_fr(FrScalarElem) -> Result[Self, AlgebraError]
+pub fn NonZeroFrScalar::from_int(Int32) -> Result[Self, AlgebraError]
+pub fn NonZeroFrScalar::mul(Self, Self) -> Self
+pub fn NonZeroFrScalar::one() -> Self
+pub fn NonZeroFrScalar::to_bigint(Self) -> @bigint.BigInt
+pub fn NonZeroFrScalar::to_fr(Self) -> FrScalarElem
+pub impl Show for NonZeroFrScalar
+pub impl @debug.Debug for NonZeroFrScalar
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Port {
+  name : String
+  ty : TypeExpr
+  discipline : WireDiscipline
+  visibility : Visibility
+}
+
+#derive(Eq, @debug.Debug)
+pub struct PunctureWitness {
+  // private fields
+}
+pub fn PunctureWitness::from_state(Self) -> TokenState
+pub fn PunctureWitness::generation(Self) -> UInt64
+pub fn PunctureWitness::position(Self) -> BloomPos
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RawG1Point {
+  Infinity
+  Affine(Int32, Int32)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RawG2Point {
+  Infinity
+  Affine(Fp2Elem, Fp2Elem)
+}
+
+pub struct SecretScalarHandle {
+  // private fields
+}
+pub fn SecretScalarHandle::derive_public_key_toy(Self) -> Result[IndividualPubKey, AlgebraError]
+pub fn SecretScalarHandle::key_tag(Self) -> String
+pub fn SecretScalarHandle::seal(NonZeroFrScalar, String) -> Self
+pub impl Show for SecretScalarHandle
+pub impl @debug.Debug for SecretScalarHandle
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SelectorCandidate {
+  selector_index : Int32
+  position : BloomPos
+}
+
+#derive(Eq, @debug.Debug)
+pub struct SelectorQuotient {
+  // private fields
+}
+pub fn SelectorQuotient::from_valid_set(ValidSelectorSet) -> Self
+pub fn SelectorQuotient::valid_set(Self) -> ValidSelectorSet
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SignOutcome {
+  Signed(SignatureShareProduct)
+  RefusedPunctured
+  RefusedFenced
+  RefusedSelfVerifyFailed
+  RefusedAnchorError
+}
+pub fn[T] SignOutcome::elim(Self, (SignatureShareProduct) -> T, () -> T, () -> T, () -> T, () -> T) -> T
+pub fn SignOutcome::label(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub struct SignatureShareProduct {
+  // private fields
+}
+pub fn[Z] SignatureShareProduct::mediate(Z, (Z) -> G1PrimeEqualizer, (Z) -> G2PrimeEqualizer, (Z) -> Int32, (Z) -> BloomPos, (Z) -> Int32) -> Result[Self, AlgebraError]
+pub fn SignatureShareProduct::member_index(Self) -> Int32
+pub fn SignatureShareProduct::new(G1PrimeEqualizer, G2PrimeEqualizer, Int32, BloomPos, Int32) -> Result[Self, AlgebraError]
+pub fn SignatureShareProduct::position(Self) -> BloomPos
+pub fn SignatureShareProduct::s1(Self) -> G1PrimeEqualizer
+pub fn SignatureShareProduct::s2(Self) -> G2PrimeEqualizer
+pub fn SignatureShareProduct::selector(Self) -> Int32
+
+#derive(Eq, @debug.Debug)
+pub struct SlotTag {
+  // private fields
+}
+pub fn SlotTag::epoch(Self) -> UInt64
+pub fn SlotTag::new(UInt64, UInt64) -> Self
+pub fn SlotTag::slot(Self) -> UInt64
+pub fn SlotTag::to_bytes(Self) -> Bytes
+
+#derive(Eq, @debug.Debug)
+pub(all) struct StringDiagram {
+  id : String
+  title : String
+  inputs : Array[Port]
+  outputs : Array[Port]
+  cells : Array[Cell]
+  wires : Array[Wire]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TokenState {
+  Live
+  Consumed
+  Erased
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TypeExpr {
+  Atom(String)
+  FieldPrime(String)
+  FiniteIndex(String)
+  RawCurveGroup(String)
+  SubgroupEqualizer(String, String)
+  Product(Array[TypeExpr])
+  Tensor(Array[TypeExpr])
+  DistinctSet(TypeExpr)
+  Multiset(TypeExpr)
+  Quotient(TypeExpr, String)
+}
+pub fn TypeExpr::canonical_string(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) enum UniversalProperty {
+  Equalizer(String, String, String, String)
+  QuotientSection(String, String, String, String)
+  FreeSubset(String, String, String)
+}
+
+#derive(Eq, @debug.Debug)
+pub struct ValidSelectorSet {
+  // private fields
+}
+pub fn ValidSelectorSet::candidates(Self) -> Array[SelectorCandidate]
+pub fn ValidSelectorSet::contains_index(Self, Int32) -> Bool
+pub fn ValidSelectorSet::ell(Self) -> UInt32
+pub fn ValidSelectorSet::from_bitmap_and_positions(Array[Bool], Array[BloomPos]) -> Result[Self, AlgebraError]
+pub fn ValidSelectorSet::k(Self) -> Int32
+pub fn ValidSelectorSet::len(Self) -> Int32
+
+#derive(Eq, @debug.Debug)
+pub struct ValidatedCommDiagram {
+  // private fields
+}
+pub fn ValidatedCommDiagram::arrow_count(Self) -> Int32
+pub fn ValidatedCommDiagram::category(Self) -> CategoryKind
+pub fn ValidatedCommDiagram::face_count(Self) -> Int32
+pub fn ValidatedCommDiagram::id(Self) -> String
+pub fn ValidatedCommDiagram::object_count(Self) -> Int32
+pub fn ValidatedCommDiagram::semantic_digest(Self) -> String
+pub fn ValidatedCommDiagram::universal_count(Self) -> Int32
+
+#derive(Eq, @debug.Debug)
+pub struct ValidatedSmcDiagram {
+  // private fields
+}
+pub fn ValidatedSmcDiagram::cell_count(Self) -> Int32
+pub fn ValidatedSmcDiagram::id(Self) -> String
+pub fn ValidatedSmcDiagram::rail_stages(Self) -> Array[CustodyRailStage]
+pub fn ValidatedSmcDiagram::semantic_digest(Self) -> String
+pub fn ValidatedSmcDiagram::wire_count(Self) -> Int32
+
+#derive(Eq, @debug.Debug)
+pub(all) enum VerifyOutcome {
+  Verified
+  MalformedWire
+  NonSubgroupTorsion
+  IdentityIndividualKey
+  DuplicateKey
+  InvalidPoP
+  InvalidSelector
+  Punctured
+  PairingMismatch
+}
+pub fn[T] VerifyOutcome::elim(Self, () -> T, () -> T, () -> T, () -> T, () -> T, () -> T, () -> T, () -> T, () -> T) -> T
+pub fn VerifyOutcome::is_verified(Self) -> Bool
+pub fn VerifyOutcome::label(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Visibility {
+  Secret
+  Public
+}
+pub fn Visibility::label(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Wire {
+  id : String
+  source : Endpoint
+  sink : Endpoint
+  ty : TypeExpr
+  discipline : WireDiscipline
+  visibility : Visibility
+  label : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum WireDiscipline {
+  Linear
+  Affine
+  Cartesian
+}
+pub fn WireDiscipline::label(Self) -> String
+
+// Type aliases
+
+// Traits

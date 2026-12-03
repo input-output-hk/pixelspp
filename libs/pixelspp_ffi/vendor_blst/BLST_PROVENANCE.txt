@@ -1,0 +1,9 @@
+package=blst
+version=0.3.17
+source_dir=$CARGO_HOME/registry/src/index.crates.io-1949cf8c6b5b557f/blst-0.3.17/blst
+arch=x86_64
+compiler=gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+cflags=-O2 -fno-builtin -Wno-unused-function -ffunction-sections -fdata-sections -fPIC -fvisibility=default -mno-avx -D__ADX__
+source_tree_sha256=9cb42485a852ebe0ce3b4a04326ff8dcd0d0cd718551f6788d43b37d997f1f93
+blst_h_sha256=ea96fc2ae42c247e91c28a05da443fa70982696947db939506b197d18e0a60b4
+libblst_a_sha256=aa75468ed8f2370c18ec497deb65287e80ae6cad0ad464e3fbe2feb1c2f55a5e

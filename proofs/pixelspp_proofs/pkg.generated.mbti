@@ -1,0 +1,53 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "silverfire/pixelspp_proofs"
+
+// Values
+pub fn admit_bloom_capacity(Int32, Int32, Int32, Int32) -> Bool
+
+pub fn admit_bloom_tier_position(Int32, Int32) -> Bool
+
+pub fn admit_canonical_roster_step(Int32, Int32, Bool, Int32, Int32) -> (Bool, Int32, Int32)
+
+pub fn admit_nonempty_distinct_roster(Int32, Int32) -> Bool
+
+pub fn admit_publish_after_commit(Int64, Int64, Int64, Bool) -> Bool
+
+pub fn admit_recovery_anchor_guard(Int64, Int64, Int64, Int64) -> Bool
+
+pub fn admit_revoked_error_return(Bool, Int32, Int32) -> Bool
+
+pub fn admit_selector_in_range(Int32, Int32) -> Bool
+
+pub fn admit_slot_sign_guard(Int64, Int64, Int64, Int64, Bool, Int64, Int64) -> Bool
+
+pub fn admit_worker_reply_guard(Int64, Int64, Int32, Int32, Int32, Int32, Bool, Int32) -> Bool
+
+pub fn advance_batch_ticket(Int64) -> (Bool, Int64)
+
+pub fn checked_guarded_mapping_span(Int64, Int64) -> (Bool, Int64, Int64)
+
+pub fn checked_page_round_up(Int64, Int64) -> (Bool, Int64)
+
+pub fn checked_slot_stride_layout(Int64, Int64, Int64) -> (Bool, Int64, Int64, Int64)
+
+pub fn checked_tier_slot_bytes(Int64) -> (Bool, Int64)
+
+pub fn duplicate_roster_key_rejected(Int32, Int32, Int32) -> Bool
+
+pub fn preflight_memlock_budget(Int64, Int64, Int64, Int64, Int64) -> (Bool, Int64)
+
+pub fn same_slot_conflicting_payload_refused(Int64, Int64, Int64, Int64) -> Bool
+
+pub fn select_min_live_step(Bool, Int32, Int32, Bool, Int32, Int32, Int32, Int32) -> (Bool, Int32, Int32)
+
+pub fn selector_boundary_k_rejected(Int32) -> Bool
+
+pub fn stale_batch_ticket_permanently_fenced(Int64, Int64, Int32, Int32, Int32, Int32, Int32) -> Bool
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

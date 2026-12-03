@@ -1,0 +1,49 @@
+# Build outputs and caches
+_build/
+.mooncakes/
+target/
+*.o
+*.a
+*.so
+*.dylib
+*.exe
+*.out
+*.bc
+*.ll
+*.s
+
+# Compiled native C test/bench/worker binaries
+libs/pixelspp_ffi/csrc/test_*
+libs/pixelspp_ffi/csrc/bench_*
+libs/pixelspp_mt/csrc/pixelspp-mcw
+libs/pixelspp_mt/csrc/test_*
+libs/pixelspp_mt/csrc/bench_*
+tools/dudect/dudect_pixelspp
+tools/tribble/fuzz_*
+tools/tribble/corpus/
+
+# LaTeX and Lean build caches
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.synctex.gz
+.lake/
+
+# Scratch and editor files
+DONE
+*.swp
+*.tmp
+.DS_Store
+
+# Generated C11 / blst build artifacts
+libs/pixelspp_ffi/build/
+libs/pixelspp_ffi/vendor_blst/libblst.a
+libs/pixelspp_ffi/vendor_blst/obj/
+libs/pixelspp_ffi/vendor_blst/include/
+libs/pixelspp_mt/csrc/build/
+libs/pixelspp_mt/csrc/vendor_blst/
+libs/pixelspp_mt/cmd/pixelspp-mcw/pixelspp-mcw
+*.map

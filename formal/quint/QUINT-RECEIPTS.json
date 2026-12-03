@@ -1,0 +1,668 @@
+{
+  "tool": "quint",
+  "quint_version": "0.35.0",
+  "generated_at_utc": "2026-12-02T20:03:13Z",
+  "evidence_vocabulary": "Selune Sec 8 (proved|passed|failed|disproved|counterexample|timeout|unknown|unsupported|cancelled|tool-error)",
+  "specs": {
+    "pixelplus_audit": {
+      "path": "formal/quint/pixelplus_audit.qnt",
+      "sha256": "b69da2d87a76565028a5b20045b034523b6654706503ce2f8430c0d40e8a6916",
+      "lines": 864
+    },
+    "pixelpp_original_audit": {
+      "path": "formal/quint/pixelpp_original_audit.qnt",
+      "sha256": "fb1c2deaf2fc77df3040e2694b91f15b9cacf3ee0319f89d60a6bac08e1dd1c0",
+      "lines": 593
+    },
+    "repaired_pixelpp_audit": {
+      "path": "formal/quint/repaired_pixelpp_audit.qnt",
+      "sha256": "33ae652f73c912e0a4ffad9165731e059f7d4774d87da48fb19f65cc031b231e",
+      "lines": 947
+    }
+  },
+  "typechecks": [
+    {
+      "spec": "pixelplus_audit",
+      "command": "quint typecheck formal/quint/pixelplus_audit.qnt",
+      "exit_code": 0,
+      "duration_ms": 1074.2,
+      "evidence_status": "passed"
+    },
+    {
+      "spec": "pixelpp_original_audit",
+      "command": "quint typecheck formal/quint/pixelpp_original_audit.qnt",
+      "exit_code": 0,
+      "duration_ms": 908.1,
+      "evidence_status": "passed"
+    },
+    {
+      "spec": "repaired_pixelpp_audit",
+      "command": "quint typecheck formal/quint/repaired_pixelpp_audit.qnt",
+      "exit_code": 0,
+      "duration_ms": 1152.4,
+      "evidence_status": "passed"
+    }
+  ],
+  "tests": [
+    {
+      "label": "pixelplus_audit",
+      "module": "pixelplus_audit",
+      "command": "quint test formal/quint/pixelplus_audit.qnt --main=pixelplus_audit --seed=0x202601",
+      "seed": "0x202601",
+      "exit_code": 0,
+      "duration_ms": 1333.3,
+      "tests_passed": 7,
+      "tests_failed": 0,
+      "test_names": [
+        "singleSignerShamirForgeryTest",
+        "multiSignerPassiveShamirForgeryTest",
+        "oneTimeEphemeralVkBrokenTest",
+        "rogueKeyNonInvertibleCounterexampleTest",
+        "individualSigPeriodKeyRecoveryCrossCommitteeTest",
+        "zeroQueryDivisibleForgeryTest",
+        "weiThm1R1SimulationContradictionTest"
+      ],
+      "evidence_status": "passed"
+    },
+    {
+      "label": "pixelpp_original_audit",
+      "module": "pixelpp_original_audit",
+      "command": "quint test formal/quint/pixelpp_original_audit.qnt --main=pixelpp_original_audit --seed=0x202602",
+      "seed": "0x202602",
+      "exit_code": 0,
+      "duration_ms": 1139.1,
+      "tests_passed": 5,
+      "tests_failed": 0,
+      "test_names": [
+        "originalPixelppPostPunctureForgeryTest",
+        "multiPunctureAndMultiSignerForgeryTest",
+        "honestMultiSignerSyncFailureTest",
+        "lateJoinerSyncFailureTest",
+        "weiThm2ContradictionTest"
+      ],
+      "evidence_status": "passed"
+    },
+    {
+      "label": "repaired_pixelpp_audit (unpatched)",
+      "module": "repaired_pixelpp_audit",
+      "command": "quint test formal/quint/repaired_pixelpp_audit.qnt --main=repaired_pixelpp_audit --seed=0x202603",
+      "seed": "0x202603",
+      "exit_code": 0,
+      "duration_ms": 1433.2,
+      "tests_passed": 4,
+      "tests_failed": 0,
+      "test_names": [
+        "unpatchedDupEmptyIdentityKeyBugTest",
+        "unpatchedBotInSAndPrematureAbortTest",
+        "unpatchedCorrelatedHaltGrindingAndLateJoinerTest",
+        "unpatchedSameSlotEquivocationTest"
+      ],
+      "evidence_status": "passed"
+    },
+    {
+      "label": "repaired_pixelpp_fixed (fixed)",
+      "module": "repaired_pixelpp_fixed",
+      "command": "quint test formal/quint/repaired_pixelpp_audit.qnt --main=repaired_pixelpp_fixed --seed=0x202604",
+      "seed": "0x202604",
+      "exit_code": 0,
+      "duration_ms": 1551.7,
+      "tests_passed": 7,
+      "tests_failed": 0,
+      "test_names": [
+        "fixedKeyAggAndExtractionTest",
+        "fixedBotSignQueryCleanTest",
+        "fixedProposerGrindingBlockedTest",
+        "fixedUnsyncedLateJoinerBlockedTest",
+        "fixedSyncedLateJoinerHappyPathTest",
+        "fixedSameSlotEquivocationBlockedOmega1Test",
+        "fixedSameSlotEquivocationBlockedOmega2Test"
+      ],
+      "evidence_status": "passed"
+    }
+  ],
+  "counterexample_runs": [
+    {
+      "id": "PPLUS-CE-01",
+      "finding_ref": "Sec 3.2 (Fig. 1)",
+      "module": "pixelplus_audit",
+      "invariant": "inv_fucma_unforgeable",
+      "command": "quint run formal/quint/pixelplus_audit.qnt --main=pixelplus_audit --invariant=inv_fucma_unforgeable --max-samples=2000 --max-steps=20 --seed=0x2026a1 --verbosity=1",
+      "input_seed": "0x2026a1",
+      "repro_seed": "0x2026a1",
+      "replay_confirmed": true,
+      "max_samples": 2000,
+      "max_steps": 20,
+      "counterexample_steps": 8,
+      "exit_code": 1,
+      "duration_ms": 1217.4,
+      "evidence_status": "counterexample"
+    },
+    {
+      "id": "PPLUS-CE-02",
+      "finding_ref": "Sec 3.2.3",
+      "module": "pixelplus_audit",
+      "invariant": "inv_multisigner_passive_unforgeable",
+      "command": "quint run formal/quint/pixelplus_audit.qnt --main=pixelplus_audit --invariant=inv_multisigner_passive_unforgeable --max-samples=2000 --max-steps=20 --seed=0x2026a1 --verbosity=1",
+      "input_seed": "0x2026a1",
+      "repro_seed": "0x2029f6",
+      "replay_confirmed": true,
+      "max_samples": 2000,
+      "max_steps": 20,
+      "counterexample_steps": 11,
+      "exit_code": 1,
+      "duration_ms": 1205.0,
+      "evidence_status": "counterexample"
+    },
+    {
+      "id": "PPLUS-CE-03",
+      "finding_ref": "A02-F01",
+      "module": "pixelplus_audit",
+      "invariant": "inv_onetime_ephemeral_vk_unforgeable",
+      "command": "quint run formal/quint/pixelplus_audit.qnt --main=pixelplus_audit --invariant=inv_onetime_ephemeral_vk_unforgeable --max-samples=2000 --max-steps=20 --seed=0x2026a1 --verbosity=1",
+      "input_seed": "0x2026a1",
+      "repro_seed": "0x2098d6",
+      "replay_confirmed": true,
+      "max_samples": 2000,
+      "max_steps": 20,
+      "counterexample_steps": 13,
+      "exit_code": 1,
+      "duration_ms": 1505.2,
+      "evidence_status": "counterexample"
+    },
+    {
+      "id": "PPLUS-CE-04",
+      "finding_ref": "A02-F02",
+      "module": "pixelplus_audit",
+      "invariant": "inv_shamir_always_defined_for_valid_sig",
+      "command": "quint run formal/quint/pixelplus_audit.qnt --main=pixelplus_audit --invariant=inv_shamir_always_defined_for_valid_sig --max-samples=2000 --max-steps=20 --seed=0x2026a1 --verbosity=1",
+      "input_seed": "0x2026a1",
+      "repro_seed": "0x2026a1",
+      "replay_confirmed": true,
+      "max_samples": 2000,
+      "max_steps": 20,
+      "counterexample_steps": 8,
+      "exit_code": 1,
+      "duration_ms": 1462.2,
+      "evidence_status": "counterexample"
+    },
+    {
+      "id": "PPLUS-CE-05",
+      "finding_ref": "A02-F07",
+      "module": "pixelplus_audit",
+      "invariant": "inv_no_cross_committee_key_recovery",
+      "command": "quint run formal/quint/pixelplus_audit.qnt --main=pixelplus_audit --invariant=inv_no_cross_committee_key_recovery --max-samples=2000 --max-steps=20 --seed=0x2026a1 --verbosity=1",
+      "input_seed": "0x2026a1",
+      "repro_seed": "0x2027bc",
+      "replay_confirmed": true,
+      "max_samples": 2000,
+      "max_steps": 20,
+      "counterexample_steps": 2,
+      "exit_code": 1,
+      "duration_ms": 1433.6,
+      "evidence_status": "counterexample"
+    },
+    {
+      "id": "PPLUS-CE-06",
+      "finding_ref": "A02-F06 / A02-F05",
+      "module": "pixelplus_audit",
+      "invariant": "inv_no_zero_query_forgery",
+      "command": "quint run formal/quint/pixelplus_audit.qnt --main=pixelplus_audit --invariant=inv_no_zero_query_forgery --max-samples=2000 --max-steps=20 --seed=0x2026a1 --verbosity=1",
+      "input_seed": "0x2026a1",
+      "repro_seed": "0x2028db",
+      "replay_confirmed": true,
+      "max_samples": 2000,
+      "max_steps": 20,
+      "counterexample_steps": 2,
+      "exit_code": 1,
+      "duration_ms": 1250.6,
+      "evidence_status": "counterexample"
+    },
+    {
+      "id": "PPLUS-CE-07",
+      "finding_ref": "A02-F03 / IACR-01",
+      "module": "pixelplus_audit",
+      "invariant": "inv_wei_thm1_r1_simulation_possible",
+      "command": "quint run formal/quint/pixelplus_audit.qnt --main=pixelplus_audit --invariant=inv_wei_thm1_r1_simulation_possible --max-samples=2000 --max-steps=20 --seed=0x2026a1 --verbosity=1",
+      "input_seed": "0x2026a1",
+      "repro_seed": "0x2026a1",
+      "replay_confirmed": true,
+      "max_samples": 2000,
+      "max_steps": 20,
+      "counterexample_steps": 4,
+      "exit_code": 1,
+      "duration_ms": 1201.3,
+      "evidence_status": "counterexample"
+    },
+    {
+      "id": "PPP-ORIG-CE-01",
+      "finding_ref": "Sec 4.2 / A03-F08",
+      "module": "pixelpp_original_audit",
+      "invariant": "inv_fucma_pms_unforgeable",
+      "command": "quint run formal/quint/pixelpp_original_audit.qnt --main=pixelpp_original_audit --invariant=inv_fucma_pms_unforgeable --max-samples=2000 --max-steps=20 --seed=0x2026b1 --verbosity=1",
+      "input_seed": "0x2026b1",
+      "repro_seed": "0x2026b1",
+      "replay_confirmed": true,
+      "max_samples": 2000,
+      "max_steps": 20,
+      "counterexample_steps": 9,
+      "exit_code": 1,
+      "duration_ms": 953.8,
+      "evidence_status": "counterexample"
+    },
+    {
+      "id": "PPP-ORIG-CE-02",
+      "finding_ref": "A03-F01 / A03-F02",
+      "module": "pixelpp_original_audit",
+      "invariant": "inv_honest_aggregation_possible",
+      "command": "quint run formal/quint/pixelpp_original_audit.qnt --main=pixelpp_original_audit --invariant=inv_honest_aggregation_possible --max-samples=2000 --max-steps=20 --seed=0x2026b1 --verbosity=1",
+      "input_seed": "0x2026b1",
+      "repro_seed": "0x2026b1",
+      "replay_confirmed": true,
+      "max_samples": 2000,
+      "max_steps": 20,
+      "counterexample_steps": 10,
+      "exit_code": 1,
+      "duration_ms": 952.1,
+      "evidence_status": "counterexample"
+    },
+    {
+      "id": "PPP-ORIG-CE-03",
+      "finding_ref": "A03-F02 (Wei Sec 6.2)",
+      "module": "pixelpp_original_audit",
+      "invariant": "inv_late_joiner_aggregation_possible",
+      "command": "quint run formal/quint/pixelpp_original_audit.qnt --main=pixelpp_original_audit --invariant=inv_late_joiner_aggregation_possible --max-samples=2000 --max-steps=20 --seed=0x2026b1 --verbosity=1",
+      "input_seed": "0x2026b1",
+      "repro_seed": "0x202e75",
+      "replay_confirmed": true,
+      "max_samples": 2000,
+      "max_steps": 20,
+      "counterexample_steps": 15,
+      "exit_code": 1,
+      "duration_ms": 960.7,
+      "evidence_status": "counterexample"
+    },
+    {
+      "id": "PPP-REP-CE-01",
+      "finding_ref": "A01-F01 / A04-F01 / A05-F01",
+      "module": "repaired_pixelpp_audit",
+      "invariant": "inv_duplicate_pk_extraction_sound",
+      "command": "quint run formal/quint/repaired_pixelpp_audit.qnt --main=repaired_pixelpp_audit --invariant=inv_duplicate_pk_extraction_sound --max-samples=2000 --max-steps=20 --seed=0x2026c1 --verbosity=1",
+      "input_seed": "0x2026c1",
+      "repro_seed": "0x202801",
+      "replay_confirmed": true,
+      "max_samples": 2000,
+      "max_steps": 20,
+      "counterexample_steps": 12,
+      "exit_code": 1,
+      "duration_ms": 1204.0,
+      "evidence_status": "counterexample"
+    },
+    {
+      "id": "PPP-REP-CE-02",
+      "finding_ref": "A04-F01 (empty/identity)",
+      "module": "repaired_pixelpp_audit",
+      "invariant": "inv_no_empty_or_identity_key_forgery",
+      "command": "quint run formal/quint/repaired_pixelpp_audit.qnt --main=repaired_pixelpp_audit --invariant=inv_no_empty_or_identity_key_forgery --max-samples=2000 --max-steps=20 --seed=0x2026c1 --verbosity=1",
+      "input_seed": "0x2026c1",
+      "repro_seed": "0x202941",
+      "replay_confirmed": true,
+      "max_samples": 2000,
+      "max_steps": 20,
+      "counterexample_steps": 15,
+      "exit_code": 1,
+      "duration_ms": 1214.2,
+      "evidence_status": "counterexample"
+    },
+    {
+      "id": "PPP-REP-CE-03",
+      "finding_ref": "A01-F03",
+      "module": "repaired_pixelpp_audit",
+      "invariant": "inv_s_only_nonbot_and_no_spurious_abort",
+      "command": "quint run formal/quint/repaired_pixelpp_audit.qnt --main=repaired_pixelpp_audit --invariant=inv_s_only_nonbot_and_no_spurious_abort --max-samples=2000 --max-steps=20 --seed=0x2026c1 --verbosity=1",
+      "input_seed": "0x2026c1",
+      "repro_seed": "0x2026c1",
+      "replay_confirmed": true,
+      "max_samples": 2000,
+      "max_steps": 20,
+      "counterexample_steps": 6,
+      "exit_code": 1,
+      "duration_ms": 1240.8,
+      "evidence_status": "counterexample"
+    },
+    {
+      "id": "PPP-REP-CE-04",
+      "finding_ref": "A04-F02 (grinding + halt)",
+      "module": "repaired_pixelpp_audit",
+      "invariant": "inv_no_proposer_grinding_dos",
+      "command": "quint run formal/quint/repaired_pixelpp_audit.qnt --main=repaired_pixelpp_audit --invariant=inv_no_proposer_grinding_dos --max-samples=2000 --max-steps=20 --seed=0x2026c1 --verbosity=1",
+      "input_seed": "0x2026c1",
+      "repro_seed": "0x202941",
+      "replay_confirmed": true,
+      "max_samples": 2000,
+      "max_steps": 20,
+      "counterexample_steps": 8,
+      "exit_code": 1,
+      "duration_ms": 1209.9,
+      "evidence_status": "counterexample"
+    },
+    {
+      "id": "PPP-REP-CE-05",
+      "finding_ref": "A04-F02 (late joiner)",
+      "module": "repaired_pixelpp_audit",
+      "invariant": "inv_no_late_joiner_sync_desync",
+      "command": "quint run formal/quint/repaired_pixelpp_audit.qnt --main=repaired_pixelpp_audit --invariant=inv_no_late_joiner_sync_desync --max-samples=2000 --max-steps=20 --seed=0x2026c1 --verbosity=1",
+      "input_seed": "0x2026c1",
+      "repro_seed": "0x203701",
+      "replay_confirmed": true,
+      "max_samples": 2000,
+      "max_steps": 20,
+      "counterexample_steps": 6,
+      "exit_code": 1,
+      "duration_ms": 1210.4,
+      "evidence_status": "counterexample"
+    },
+    {
+      "id": "PPP-REP-CE-06",
+      "finding_ref": "A04-F03",
+      "module": "repaired_pixelpp_audit",
+      "invariant": "inv_no_same_slot_equivocation",
+      "command": "quint run formal/quint/repaired_pixelpp_audit.qnt --main=repaired_pixelpp_audit --invariant=inv_no_same_slot_equivocation --max-samples=2000 --max-steps=20 --seed=0x2026c1 --verbosity=1",
+      "input_seed": "0x2026c1",
+      "repro_seed": "0x203201",
+      "replay_confirmed": true,
+      "max_samples": 2000,
+      "max_steps": 20,
+      "counterexample_steps": 17,
+      "exit_code": 1,
+      "duration_ms": 1203.0,
+      "evidence_status": "counterexample"
+    }
+  ],
+  "positive_invariant_runs": [
+    {
+      "id": "PPLUS-POS-01",
+      "description": "Pixel+ positive algebraic & Wei Thm 1 range invariants",
+      "module": "pixelplus_audit",
+      "invariants": [
+        "inv_honest_rsaseq_root_consistency",
+        "inv_forgeries_actually_verify",
+        "inv_wei_thm1_no_nonzero_multiple_in_range",
+        "inv_recovered_keys_exact"
+      ],
+      "command": "quint run formal/quint/pixelplus_audit.qnt --main=pixelplus_audit --invariants inv_honest_rsaseq_root_consistency inv_forgeries_actually_verify inv_wei_thm1_no_nonzero_multiple_in_range inv_recovered_keys_exact --witnesses witness_single_signer_forgery witness_multi_signer_forgery witness_onetime_ephemeral_vk witness_cross_committee_recovery witness_rogue_non_invertible witness_wei_thm1_contradiction --max-samples=2000 --max-steps=20 --seed=0x2026a2 --verbosity=2",
+      "input_seed": "0x2026a2",
+      "repro_seed": "0x28cdf9",
+      "max_samples": 2000,
+      "max_steps": 20,
+      "exit_code": 0,
+      "duration_ms": 18511.3,
+      "witnesses": {
+        "witness_single_signer_forgery": {
+          "observed_traces": 906,
+          "explored_traces": 2000,
+          "pct": 45.3
+        },
+        "witness_multi_signer_forgery": {
+          "observed_traces": 820,
+          "explored_traces": 2000,
+          "pct": 41.0
+        },
+        "witness_onetime_ephemeral_vk": {
+          "observed_traces": 61,
+          "explored_traces": 2000,
+          "pct": 3.05
+        },
+        "witness_cross_committee_recovery": {
+          "observed_traces": 1589,
+          "explored_traces": 2000,
+          "pct": 79.45
+        },
+        "witness_rogue_non_invertible": {
+          "observed_traces": 1707,
+          "explored_traces": 2000,
+          "pct": 85.35
+        },
+        "witness_wei_thm1_contradiction": {
+          "observed_traces": 1768,
+          "explored_traces": 2000,
+          "pct": 88.4
+        }
+      },
+      "all_witnesses_nonzero": true,
+      "evidence_status": "passed"
+    },
+    {
+      "id": "PPP-ORIG-POS-01",
+      "description": "Original Pixel++ Wei Thm 2 impossibility & storage invariants",
+      "module": "pixelpp_original_audit",
+      "invariants": [
+        "inv_wei_thm2_contradiction",
+        "inv_storage_erasure_sync",
+        "inv_forgeries_verify_and_outside_bf"
+      ],
+      "command": "quint run formal/quint/pixelpp_original_audit.qnt --main=pixelpp_original_audit --invariants inv_wei_thm2_contradiction inv_storage_erasure_sync inv_forgeries_verify_and_outside_bf --witnesses witness_post_puncture_forgery witness_multi_signer_forgery witness_independent_bf_sync_failure witness_late_joiner_sync_failure --max-samples=2000 --max-steps=20 --seed=0x2026b2 --verbosity=2",
+      "input_seed": "0x2026b2",
+      "repro_seed": "0x47f03b",
+      "max_samples": 2000,
+      "max_steps": 20,
+      "exit_code": 0,
+      "duration_ms": 4687.0,
+      "witnesses": {
+        "witness_post_puncture_forgery": {
+          "observed_traces": 1231,
+          "explored_traces": 2000,
+          "pct": 61.55
+        },
+        "witness_multi_signer_forgery": {
+          "observed_traces": 789,
+          "explored_traces": 2000,
+          "pct": 39.45
+        },
+        "witness_independent_bf_sync_failure": {
+          "observed_traces": 251,
+          "explored_traces": 2000,
+          "pct": 12.55
+        },
+        "witness_late_joiner_sync_failure": {
+          "observed_traces": 633,
+          "explored_traces": 2000,
+          "pct": 31.65
+        }
+      },
+      "all_witnesses_nonzero": true,
+      "evidence_status": "passed"
+    },
+    {
+      "id": "PPP-FIXED-POS-01",
+      "description": "Fixed Repaired Pixel++ full safety suite (5,000 samples x 25 steps)",
+      "module": "repaired_pixelpp_fixed",
+      "invariants": [
+        "inv_keyagg_and_extraction_sound",
+        "inv_duplicate_pk_extraction_sound",
+        "inv_no_empty_or_identity_key_forgery",
+        "inv_s_only_nonbot_and_no_spurious_abort",
+        "inv_no_same_slot_equivocation",
+        "inv_no_proposer_grinding_dos",
+        "inv_no_late_joiner_sync_desync",
+        "inv_fixed_post_puncture_unforgeable"
+      ],
+      "command": "quint run formal/quint/repaired_pixelpp_audit.qnt --main=repaired_pixelpp_fixed --invariants inv_keyagg_and_extraction_sound inv_duplicate_pk_extraction_sound inv_no_empty_or_identity_key_forgery inv_s_only_nonbot_and_no_spurious_abort inv_no_same_slot_equivocation inv_no_proposer_grinding_dos inv_no_late_joiner_sync_desync inv_fixed_post_puncture_unforgeable --witnesses witness_valid_extraction_reached witness_dup_key_rejected_cleanly witness_bot_sign_query_after_punc witness_honest_committee_certifies witness_late_joiner_synced_and_signed witness_corrupted_after_punc --max-samples=5000 --max-steps=25 --seed=0x2026c2 --verbosity=2",
+      "input_seed": "0x2026c2",
+      "repro_seed": "0x3ea9b2",
+      "max_samples": 5000,
+      "max_steps": 25,
+      "exit_code": 0,
+      "duration_ms": 4076.4,
+      "witnesses": {
+        "witness_valid_extraction_reached": {
+          "observed_traces": 4146,
+          "explored_traces": 5000,
+          "pct": 82.92
+        },
+        "witness_dup_key_rejected_cleanly": {
+          "observed_traces": 4135,
+          "explored_traces": 5000,
+          "pct": 82.7
+        },
+        "witness_bot_sign_query_after_punc": {
+          "observed_traces": 5000,
+          "explored_traces": 5000,
+          "pct": 100.0
+        },
+        "witness_honest_committee_certifies": {
+          "observed_traces": 4320,
+          "explored_traces": 5000,
+          "pct": 86.4
+        },
+        "witness_late_joiner_synced_and_signed": {
+          "observed_traces": 3174,
+          "explored_traces": 5000,
+          "pct": 63.48
+        },
+        "witness_corrupted_after_punc": {
+          "observed_traces": 4993,
+          "explored_traces": 5000,
+          "pct": 99.86
+        }
+      },
+      "all_witnesses_nonzero": true,
+      "evidence_status": "passed"
+    }
+  ],
+  "mutant_runs": [
+    {
+      "id": "MUT-01",
+      "description": "Disable ENFORCE_DISTINCT_VALID_KEYS (dup pk*)",
+      "mutant_module": "mutant_no_distinct_valid_keys",
+      "killed_by_invariant": "inv_duplicate_pk_extraction_sound",
+      "command": "quint run formal/quint/repaired_pixelpp_audit.qnt --main=mutant_no_distinct_valid_keys --invariant=inv_duplicate_pk_extraction_sound --max-samples=2000 --max-steps=25 --seed=0x2026d1 --verbosity=1",
+      "input_seed": "0x2026d1",
+      "repro_seed": "0x202861",
+      "replay_confirmed": true,
+      "max_samples": 2000,
+      "max_steps": 25,
+      "counterexample_steps": 6,
+      "exit_code": 1,
+      "duration_ms": 1203.1,
+      "killed": true,
+      "evidence_status": "counterexample"
+    },
+    {
+      "id": "MUT-02",
+      "description": "Disable ENFORCE_DISTINCT_VALID_KEYS (empty/identity pk)",
+      "mutant_module": "mutant_no_distinct_valid_keys",
+      "killed_by_invariant": "inv_no_empty_or_identity_key_forgery",
+      "command": "quint run formal/quint/repaired_pixelpp_audit.qnt --main=mutant_no_distinct_valid_keys --invariant=inv_no_empty_or_identity_key_forgery --max-samples=2000 --max-steps=25 --seed=0x2026d1 --verbosity=1",
+      "input_seed": "0x2026d1",
+      "repro_seed": "0x202861",
+      "replay_confirmed": true,
+      "max_samples": 2000,
+      "max_steps": 25,
+      "counterexample_steps": 22,
+      "exit_code": 1,
+      "duration_ms": 1251.4,
+      "killed": true,
+      "evidence_status": "counterexample"
+    },
+    {
+      "id": "MUT-03",
+      "description": "Disable RECORD_ONLY_NONBOT_S (bot in S / premature abort)",
+      "mutant_module": "mutant_bot_in_S",
+      "killed_by_invariant": "inv_s_only_nonbot_and_no_spurious_abort",
+      "command": "quint run formal/quint/repaired_pixelpp_audit.qnt --main=mutant_bot_in_S --invariant=inv_s_only_nonbot_and_no_spurious_abort --max-samples=2000 --max-steps=25 --seed=0x2026d1 --verbosity=1",
+      "input_seed": "0x2026d1",
+      "repro_seed": "0x2026d1",
+      "replay_confirmed": true,
+      "max_samples": 2000,
+      "max_steps": 25,
+      "counterexample_steps": 11,
+      "exit_code": 1,
+      "duration_ms": 1218.6,
+      "killed": true,
+      "evidence_status": "counterexample"
+    },
+    {
+      "id": "MUT-04",
+      "description": "Disable USE_SLOT_TAG_PUNCTURING (same-slot equivocation)",
+      "mutant_module": "mutant_full_msg_puncture",
+      "killed_by_invariant": "inv_no_same_slot_equivocation",
+      "command": "quint run formal/quint/repaired_pixelpp_audit.qnt --main=mutant_full_msg_puncture --invariant=inv_no_same_slot_equivocation --max-samples=2000 --max-steps=25 --seed=0x2026d1 --verbosity=1",
+      "input_seed": "0x2026d1",
+      "repro_seed": "0x205101",
+      "replay_confirmed": true,
+      "max_samples": 2000,
+      "max_steps": 25,
+      "counterexample_steps": 9,
+      "exit_code": 1,
+      "duration_ms": 1239.4,
+      "killed": true,
+      "evidence_status": "counterexample"
+    },
+    {
+      "id": "MUT-05",
+      "description": "Disable USE_SLOT_TAG_PUNCTURING (proposer grinding DoS)",
+      "mutant_module": "mutant_full_msg_puncture",
+      "killed_by_invariant": "inv_no_proposer_grinding_dos",
+      "command": "quint run formal/quint/repaired_pixelpp_audit.qnt --main=mutant_full_msg_puncture --invariant=inv_no_proposer_grinding_dos --max-samples=2000 --max-steps=25 --seed=0x2026d1 --verbosity=1",
+      "input_seed": "0x2026d1",
+      "repro_seed": "0x203671",
+      "replay_confirmed": true,
+      "max_samples": 2000,
+      "max_steps": 25,
+      "counterexample_steps": 15,
+      "exit_code": 1,
+      "duration_ms": 1277.1,
+      "killed": true,
+      "evidence_status": "counterexample"
+    },
+    {
+      "id": "MUT-06",
+      "description": "Disable REQUIRE_STATE_SYNC_FOR_AGG (late-joiner desync)",
+      "mutant_module": "mutant_no_sync_gate",
+      "killed_by_invariant": "inv_no_late_joiner_sync_desync",
+      "command": "quint run formal/quint/repaired_pixelpp_audit.qnt --main=mutant_no_sync_gate --invariant=inv_no_late_joiner_sync_desync --max-samples=2000 --max-steps=25 --seed=0x2026d1 --verbosity=1",
+      "input_seed": "0x2026d1",
+      "repro_seed": "0x2029f1",
+      "replay_confirmed": true,
+      "max_samples": 2000,
+      "max_steps": 25,
+      "counterexample_steps": 2,
+      "exit_code": 1,
+      "duration_ms": 1217.4,
+      "killed": true,
+      "evidence_status": "counterexample"
+    },
+    {
+      "id": "MUT-07",
+      "description": "Disable ENFORCE_L_EQUALS_H_OMEGA (core repair l'=H_omega)",
+      "mutant_module": "mutant_unpatched_verify_skip_l_check",
+      "killed_by_invariant": "inv_fixed_post_puncture_unforgeable",
+      "command": "quint run formal/quint/repaired_pixelpp_audit.qnt --main=mutant_unpatched_verify_skip_l_check --invariant=inv_fixed_post_puncture_unforgeable --max-samples=2000 --max-steps=25 --seed=0x2026d1 --verbosity=1",
+      "input_seed": "0x2026d1",
+      "repro_seed": "0x202861",
+      "replay_confirmed": true,
+      "max_samples": 2000,
+      "max_steps": 25,
+      "counterexample_steps": 16,
+      "exit_code": 1,
+      "duration_ms": 1211.1,
+      "killed": true,
+      "evidence_status": "counterexample"
+    }
+  ],
+  "summary": {
+    "specs_typechecked_passed": 3,
+    "specs_total": 3,
+    "deterministic_test_suites_passed": 4,
+    "deterministic_tests_passed": 23,
+    "deterministic_tests_failed": 0,
+    "bug_counterexamples_reproduced": 16,
+    "bug_counterexamples_total": 16,
+    "positive_invariant_suites_passed": 3,
+    "fixed_protocol_invariants_verified": 8,
+    "total_positive_invariants_verified": 15,
+    "mutants_killed": 7,
+    "mutants_total": 7,
+    "distinct_mutant_modules_killed": 5
+  }
+}

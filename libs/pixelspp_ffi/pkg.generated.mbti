@@ -1,0 +1,127 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "hoskinson/pixelspp_ffi"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub const PXP_ARENA_FLAG_DONTDUMP : UInt64 = 8
+
+pub const PXP_ARENA_FLAG_DONTFORK : UInt64 = 4
+
+pub const PXP_ARENA_FLAG_GUARD_PAGES : UInt64 = 2
+
+pub const PXP_ARENA_FLAG_MLOCKED : UInt64 = 16
+
+pub const PXP_ARENA_FLAG_PAGE_ALIGNED : UInt64 = 1
+
+pub const PXP_ARENA_FLAG_STACK_GUARD : UInt64 = 32
+
+pub const PXP_CERT_FIXED_LEN : Int32 = 183
+
+pub const PXP_CRYPTO_FAULT : Int32 = 10
+
+pub const PXP_ENTROPY : Int32 = 7
+
+pub const PXP_FENCED : Int32 = 9
+
+pub const PXP_HASH_FAILURE : Int32 = 11
+
+pub const PXP_INVALID : Int32 = 1
+
+pub const PXP_LIMIT : Int32 = 3
+
+pub const PXP_NOT_READY : Int32 = 4
+
+pub const PXP_OK : Int32 = 0
+
+pub const PXP_PARAMS_LEN : Int32 = 126
+
+pub const PXP_PK_LEN : Int32 = 96
+
+pub const PXP_POLICY : Int32 = 5
+
+pub const PXP_PUNCTURED : Int32 = 2
+
+pub const PXP_REG_LEN : Int32 = 144
+
+pub const PXP_RESOURCE : Int32 = 6
+
+pub const PXP_SHARE_LEN : Int32 = 183
+
+pub const PXP_STORAGE : Int32 = 8
+
+pub fn compute_membership_digest(Bytes) -> Bytes raise PixelsppError
+
+pub fn decode_g1_check(Bytes) -> Bool
+
+pub fn decode_g2_check(Bytes) -> Bool
+
+pub fn memlock_preflight(UInt64) -> Bool
+
+pub fn sha256(Bytes) -> Bytes
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub suberror PixelsppError {
+  StatusError(code~ : Int32)
+}
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub struct BatchVerifyResult {
+  verdicts : Bytes
+  first_invalid : UInt32
+  digest : Bytes
+}
+
+pub struct CustodyHandle {
+  // private fields
+}
+pub fn CustodyHandle::activate(Self, Bytes, Bytes, Int32, allow_profile? : Bool) -> Unit raise PixelsppError
+pub fn CustodyHandle::close(Self) -> Unit
+pub fn CustodyHandle::is_fenced(Self) -> Bool
+pub fn CustodyHandle::is_punctured(Self, Bytes) -> Bool raise PixelsppError
+pub fn CustodyHandle::open_sealed(Bytes, Bytes, Int32, Bytes, Bytes, Bytes, allow_profile? : Bool) -> Self raise PixelsppError
+pub fn CustodyHandle::provision(Bytes, Int32, allow_profile? : Bool) -> (Self, Bytes) raise PixelsppError
+pub fn CustodyHandle::punc_tag(Self, Bytes) -> Unit raise PixelsppError
+pub fn CustodyHandle::puncture_commit(Self, Bytes) -> Unit raise PixelsppError
+pub fn CustodyHandle::retire(Self) -> Unit raise PixelsppError
+pub fn CustodyHandle::seal_survivors(Self, Bytes, Bytes) -> Bytes raise PixelsppError
+pub fn CustodyHandle::sign(Self, Bytes) -> Bytes raise PixelsppError
+pub fn CustodyHandle::sign_candidate(Self, Bytes) -> Bytes raise PixelsppError
+pub fn CustodyHandle::stats(Self) -> CustodyStats raise PixelsppError
+
+#derive(Eq, @debug.Debug)
+pub struct CustodyStats {
+  ell : UInt64
+  slots_locked_bytes : UInt64
+  total_locked_bytes : UInt64
+  policy_flags : UInt64
+  burn_count : UInt64
+  occupied_count : UInt64
+  live_count : UInt64
+  active : UInt64
+  fenced : Bool
+}
+
+pub struct PublicContext {
+  // private fields
+}
+pub fn PublicContext::close(Self) -> Unit
+pub fn PublicContext::key_agg(Self, Bytes) -> Bytes raise PixelsppError
+pub fn PublicContext::key_verify(Self, Bytes) -> Unit raise PixelsppError
+pub fn PublicContext::open(Bytes, Bytes) -> Self raise PixelsppError
+pub fn PublicContext::open_profile(Bytes, Bytes) -> Self raise PixelsppError
+pub fn PublicContext::ppid(Self) -> Bytes raise PixelsppError
+pub fn PublicContext::roster_digest(Self) -> Bytes raise PixelsppError
+pub fn PublicContext::sig_agg(Self, Bytes, Bytes) -> Bytes raise PixelsppError
+pub fn PublicContext::verify(Self, Bytes, Bytes) -> Unit raise PixelsppError
+pub fn PublicContext::verify_batch(Self, Array[Bytes], Array[Bytes]) -> BatchVerifyResult raise PixelsppError
+pub fn PublicContext::verify_batch_randomized(Self, Array[Bytes], Array[Bytes]) -> BatchVerifyResult raise PixelsppError
+pub fn PublicContext::verify_share(Self, Bytes, Bytes) -> Unit raise PixelsppError
+
+// Type aliases
+
+// Traits

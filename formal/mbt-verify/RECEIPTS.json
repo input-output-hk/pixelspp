@@ -1,0 +1,93 @@
+{
+  "schema": "selune-mbt-verify-receipt.v1",
+  "run_id": "pixel-iacr-review-moon-prove",
+  "timestamp_utc": "2026-12-02T21:49:33Z",
+  "package": {
+    "name": "pixel_audit/mbt_verify",
+    "version": "0.1.0",
+    "root": "formal/mbt-verify",
+    "proof_enabled": true,
+    "proof_axiomatized_count": 0,
+    "python_files_count": 0,
+    "kernel_count": 27,
+    "oracle_test_count": 5
+  },
+  "toolchain": {
+    "moon": "moon 0.1.20261126 (ccd306a 2026-11-26)",
+    "why3": "bundled ($HOME/.moon/lib/why3, strategy MoonBit_Auto)",
+    "z3": "Z3 version 5.3.3 - 64 bit - build hashcode 430d19e697e2ec9bad79ff210d41b4a7a5fcfa3e",
+    "cvc5": "cvc5 1.4.2 [git 282d5e0 on branch HEAD]"
+  },
+  "commands": [
+    {
+      "id": "moon_check",
+      "command": "systemd-run --user --scope -p MemoryMax=12G -p MemorySwapMax=2G -- moon check --deny-warn",
+      "exit_code": 0,
+      "verdict": "passed",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "id": "moon_test_native",
+      "command": "systemd-run --user --scope -p MemoryMax=12G -p MemorySwapMax=2G -- moon test --target native --deny-warn -v",
+      "exit_code": 0,
+      "verdict": "passed",
+      "tests_passed": 5,
+      "tests_failed": 0,
+      "tests_total": 5
+    },
+    {
+      "id": "moon_prove_default_prelude",
+      "command": "systemd-run --user --scope -p MemoryMax=12G -p MemorySwapMax=2G -- moon prove --deny-warn -v",
+      "prelude": "prelude_proof",
+      "exit_code": 0,
+      "verdict": "proved",
+      "goals_proved": 162,
+      "goals_total": 162,
+      "goals_invalid": 0,
+      "goals_timeout": 0,
+      "goals_unknown": 0
+    },
+    {
+      "id": "moon_prove_machine_int_prelude",
+      "command": "MOON_PROVE_PRELUDE_OVERRIDE=$HOME/.moon/lib/prelude_proof_machine_int systemd-run --user --scope -p MemoryMax=12G -p MemorySwapMax=2G -- moon prove --deny-warn -v",
+      "prelude": "prelude_proof_machine_int",
+      "exit_code": 0,
+      "verdict": "proved",
+      "goals_proved": 232,
+      "goals_total": 232,
+      "goals_invalid": 0,
+      "goals_timeout": 0,
+      "goals_unknown": 0
+    }
+  ],
+  "source_digests_sha256": {
+    "moon.mod": "1dfa3a49b7ef9a3894c67ee6d7ab877e9968cd448c393a4c1c3d145c0ae46938",
+    "moon.pkg": "4c101234ff3b8c290853b7332e06fba85c21443c3c8f8d6877fbcc1a23ee640a",
+    "pixel_kernels.mbt": "e818f9475620409db09190ac3b3fe7d5bafa328e0287bbb92b2dafc187b2cc0b",
+    "pixel_oracles_wbtest.mbt": "34632851ba272b719b6a353c2cafbd81587fd6baa1a33742d57bc9abf2144384"
+  },
+  "verified_findings_coverage": [
+    "A01-F01",
+    "A01-F03",
+    "A01-F04",
+    "A01-F05",
+    "A01-F08",
+    "A01-F09",
+    "A02-noninvertible-pk2",
+    "A03-F01",
+    "A03-F02",
+    "A03-F06",
+    "A03-F07",
+    "A03-F08",
+    "A04-F01",
+    "A04-F03",
+    "A04-F04",
+    "A04-F08",
+    "A04-F09",
+    "A05-F01",
+    "A05-F02",
+    "A05-F03",
+    "A05-F07"
+  ]
+}

@@ -1,0 +1,65 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "pixel_audit/mbt_verify"
+
+// Values
+pub fn appendix_a_delta_bound_scaled(Int64, Int64, Int64, Int64) -> (Int64, Int64, Int64, Int64)
+
+pub fn appendix_a_duplicate_residual_nonzero_mod_p(Int64, Int64, Int64, Int64, Int64, Int64, Int64) -> Int64
+
+pub fn appendix_a_extraction_exact_algebra(Int64, Int64, Int64, Int64, Int64, Int64, Int64) -> (Int64, Int64, Int64)
+
+pub fn appendix_a_multiset_c_inv_recovery(Int64, Int64, Int64, Int64) -> Int64
+
+pub fn appendix_a_unpatched_residual_nonzero_mod_p(Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64) -> Int64
+
+pub fn bf_puncture_guarantees_unpunctured_slot(Int32, FixedArray[Int32]) -> (FixedArray[Int32], Int32, Int32)
+
+pub fn bit_length_1based_exact(Int32) -> (Int32, Int32)
+
+pub fn ceil_log2_exact(Int32) -> (Int32, Int32)
+
+pub fn count_pk_star_distinct_equals_one(FixedArray[Int64], Int64, Int32) -> Int32
+
+pub fn count_pk_star_duplicate_ge_two(FixedArray[Int64], Int64, Int32, Int32) -> Int32
+
+pub fn full_message_punc_allows_conflicting_block(Int32, FixedArray[Int32], FixedArray[Int32], Int32) -> (Int32, Int32)
+
+pub fn game_hop_tv_triangle_chain_scaled(Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64) -> Int64
+
+pub fn keyagg_validate_distinct_nonempty(FixedArray[Int64], Int64) -> Bool
+
+pub fn mod_mul_unit_nonzero(Int64, Int64, Int64, Int64) -> Int64
+
+pub fn pixelpp_disjoint_surviving_implies_sync_failure(FixedArray[Int32], FixedArray[Int32], Int32) -> Bool
+
+pub fn pixelpp_find_common_surviving_slot(FixedArray[Int32], FixedArray[Int32], Int32) -> Int32
+
+pub fn pixelpp_sign_skip_scan_bound(Int32, FixedArray[Int32]) -> (FixedArray[Int32], Int32)
+
+pub fn pow2_one_based_off_by_one(Int32) -> (Int32, Int32)
+
+pub fn repaired_select_omega_index(FixedArray[Int32], Int32, FixedArray[Int32]) -> (Int32, Int32)
+
+pub fn repaired_synced_signers_agree(FixedArray[Int32], FixedArray[Int32], Int32, FixedArray[Int32]) -> Bool
+
+pub fn rsa_noninvertible_apk_blocks_shamir(Int64, Int64, Int64, Int64) -> Bool
+
+pub fn rsaseq_t1_zero_bound_contradiction(Int64) -> (Int32, Int64, Int64)
+
+pub fn sign_oracle_record_fixed(FixedArray[Int64], Int64, Bool, Int64) -> FixedArray[Int64]
+
+pub fn sign_oracle_unconditional_violates_invariant(FixedArray[Int64], Int64) -> FixedArray[Int64]
+
+pub fn slot_tag_puncture_forbids_equivocation(FixedArray[Int32], Int32, FixedArray[Int32]) -> (FixedArray[Int32], Int32, Int32)
+
+pub fn table3_row_bit_savings(Int32) -> (Int32, Int32, Int32, Int32)
+
+pub fn wei_thm2_impossibility(FixedArray[Int32], Int32, Int32, Int32) -> Bool
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

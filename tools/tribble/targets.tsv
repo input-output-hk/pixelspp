@@ -1,0 +1,6 @@
+id	tier	engine	harness	seed_dir	max_len	smoke_runs	campaign_runs	campaign_shards
+c_pxp_pub_wire	1	libfuzzer	tools/tribble/c/fuzz_pxp_pub_wire.c	tools/tribble/seeds/c_pxp_pub_wire	2048	2000	700000	2
+c_pxp_custody_stateful	1	libfuzzer	tools/tribble/c/fuzz_pxp_custody_stateful.c	tools/tribble/seeds/c_pxp_custody_stateful	512	1000	120000	4
+c_pxmt_frame_verify	1	libfuzzer	tools/tribble/c/fuzz_pxmt_frame_verify.c	tools/tribble/seeds/c_pxmt_frame_verify	2048	4000	800000	2
+c_pxp_custody_wal_wire	1	libfuzzer	tools/tribble/c/fuzz_pxp_custody_wal_wire.c	tools/tribble/seeds/c_pxp_custody_wal_wire	2048	5000	1000000	1
+mbt_pixelspp_codecs	1	moonbit	tools/tribble/mbt/main.mbt	tools/tribble/seeds/mbt_pixelspp_codecs	4096	10000	500000	1

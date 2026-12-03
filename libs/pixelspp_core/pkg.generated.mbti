@@ -1,0 +1,623 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "hoskinson/pixelspp_core"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub const ARENA_BLST_P1_AFFINE_SIZE : UInt64 = 96
+
+pub const ARENA_BLST_P1_SIZE : UInt64 = 144
+
+pub const ARENA_BLST_P2_SIZE : UInt64 = 288
+
+pub const ARENA_CUSTODY_STACK_BYTES : UInt64 = 1048576
+
+pub const ARENA_MIN_SCRATCH_BYTES : UInt64 = 8192
+
+pub const ARENA_OFFSET_D0 : UInt64 = 0
+
+pub const ARENA_OFFSET_D1 : UInt64 = 288
+
+pub const ARENA_OFFSET_D2 : UInt64 = 432
+
+pub const ARENA_SLOT_STRIDE : UInt64 = 576
+
+pub const BLOOM_MAX_DRAWS : Int32 = 128
+
+pub const BYTES32_LEN : Int32 = 32
+
+pub const CERT_FIXED_OVERHEAD : Int32 = 183
+
+pub const DOMAIN_BATCH : String = "PXP-BATCH-v1"
+
+pub const DOMAIN_BLOOM_SALT : String = "PXP-BLOOM-SALT-v1"
+
+pub const DOMAIN_CUSTODY_ID : String = "PXP-CUSTODY-ID-v1"
+
+pub const DOMAIN_HISTORY : String = "PXP-HISTORY-v1"
+
+pub const DOMAIN_H_BF : String = "PXP-V1-H_BF"
+
+pub const DOMAIN_MEMBERS : String = "PXP-MEMBERS-v1"
+
+pub const DOMAIN_PP : String = "PXP-PP-v1"
+
+pub const DOMAIN_ROSTER : String = "PXP-ROSTER-v1"
+
+pub const DOMAIN_SLOT_SEAL : String = "PXP-SLOT-SEAL-v1"
+
+pub const DST_BASE_0 : String = "PXP-V1-BASE-0-BLS12381G1_XMD:SHA-256_SSWU_RO_"
+
+pub const DST_BASE_1 : String = "PXP-V1-BASE-1-BLS12381G1_XMD:SHA-256_SSWU_RO_"
+
+pub const DST_BASE_2 : String = "PXP-V1-BASE-2-BLS12381G1_XMD:SHA-256_SSWU_RO_"
+
+pub const DST_BASE_3 : String = "PXP-V1-BASE-3-BLS12381G1_XMD:SHA-256_SSWU_RO_"
+
+pub const DST_H1 : String = "PXP-V1-H1-BLS12381FR-XMD:SHA-256"
+
+pub const DST_H2 : String = "PXP-V1-H2-BLS12381G1_XMD:SHA-256_SSWU_RO_"
+
+pub const DST_H3 : String = "PXP-V1-H3-BLS12381FR-XMD:SHA-256"
+
+pub const ELL_LARGE : UInt32 = 76704
+
+pub const ELL_MEDIUM : UInt32 = 14380
+
+pub const ELL_SMALL : UInt32 = 480
+
+pub const FINALIZED_LOG_VERSION : UInt32 = 1
+
+pub const FRAMED_MESSAGE_HEADER_LEN : Int32 = 76
+
+pub const G1_COMPRESSED_LEN : Int32 = 48
+
+pub const G2_COMPRESSED_LEN : Int32 = 96
+
+pub const KEY_REGISTRATION_LEN : Int32 = 144
+
+pub const MANIFEST_VERSION : UInt32 = 1
+
+pub const MAX_BLOOM_K : Int32 = 16
+
+pub const MAX_PAYLOAD_LEN : Int32 = 1048576
+
+pub const MAX_ROSTER_LEN : Int32 = 1024
+
+pub const MEMBERSHIP_ENTRY_LEN : Int32 = 40
+
+pub const MIN_BLOOM_K : Int32 = 1
+
+pub const MIN_PAYLOAD_LEN : Int32 = 1
+
+pub const PARAMS_WIRE_LEN : Int32 = 126
+
+pub const POS_SLOT_TAG_LEN : Int32 = 16
+
+pub const ROSTER_ENTRY_LEN : Int32 = 184
+
+pub const SHARE_WIRE_LEN : Int32 = 183
+
+pub fn base_dst(Int32) -> Result[String, CoreError]
+
+pub fn batch_verdict_digest(Bytes, UInt32) -> Bytes32
+
+pub fn bloom_position_for_selector(Params, Selector, PunctureTag) -> Result[BloomPosition, CoreError]
+
+pub fn bloom_positions(Params, PunctureTag) -> Result[Array[BloomPosition], CoreError]
+
+pub fn bytes_to_hex(Bytes) -> String
+
+pub fn chain_history_head(Bytes32, Bytes32) -> Bytes32
+
+pub fn checked_add_u64(UInt64, UInt64) -> Result[UInt64, CoreError]
+
+pub fn checked_add_uint(UInt32, UInt32) -> Result[UInt32, CoreError]
+
+pub fn checked_mul_u64(UInt64, UInt64) -> Result[UInt64, CoreError]
+
+pub fn checked_mul_uint(UInt32, UInt32) -> Result[UInt32, CoreError]
+
+pub fn checked_round_up_page(UInt64, UInt64) -> Result[UInt64, CoreError]
+
+pub fn custody_identity(Bytes32, Bytes32) -> Bytes32
+
+pub fn expand_message_xmd_sha256(Bytes, Bytes, Int32) -> Result[Bytes, CoreError]
+
+pub fn h1_input(Bytes32, BloomPosition) -> Bytes
+
+pub fn h2_input(Bytes32, PubKey) -> Bytes
+
+pub fn hash_h1_scalar(Bytes32, BloomPosition) -> Result[Scalar32, CoreError]
+
+pub fn hash_h3_scalar(FramedMessage) -> Result[Scalar32, CoreError]
+
+pub fn hex_to_bytes(String) -> Result[Bytes, CoreError]
+
+pub fn initial_history_head(Bytes32) -> Bytes32
+
+pub fn preflight_pos_schedule(Params) -> Result[PreflightReport, CoreError]
+
+pub fn public_codec_parity_digest() -> Bytes32
+
+pub fn reduce_be_bytes_mod_r(Bytes) -> Scalar32
+
+pub fn sha256(Bytes) -> Bytes32
+
+pub fn sha256_bytes(Bytes) -> Bytes
+
+pub fn slot_seal_aad(Bytes32, Bytes32, UInt64, BloomPosition, Bytes32) -> Bytes
+
+pub fn verify_certificate_envelope(Params, Roster, FramedMessage, AggregateSignature) -> Result[VerifiedEnvelope, CoreError]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub struct AggregateSignature {
+  // private fields
+}
+pub fn AggregateSignature::decode(Params, Roster, Bytes) -> Result[Self, CoreError]
+pub fn AggregateSignature::encode(Self) -> Bytes
+pub fn AggregateSignature::new(Params, Roster, RosterSelection, G1Point, G2Point, Selector) -> Result[Self, CoreError]
+pub fn AggregateSignature::ppid(Self) -> Bytes32
+pub fn AggregateSignature::s1(Self) -> G1Point
+pub fn AggregateSignature::s2(Self) -> G2Point
+pub fn AggregateSignature::selection(Self) -> RosterSelection
+pub fn AggregateSignature::selector(Self) -> Selector
+
+#derive(Eq, @debug.Debug)
+pub struct ArenaGeometry {
+  // private fields
+}
+pub fn ArenaGeometry::compute(ArenaTier, UInt64, UInt64) -> Result[Self, CoreError]
+pub fn ArenaGeometry::page_size(Self) -> UInt64
+pub fn ArenaGeometry::scratch_interior_bytes(Self) -> UInt64
+pub fn ArenaGeometry::slot_interior_bytes(Self) -> UInt64
+pub fn ArenaGeometry::slot_triple_bytes(Self) -> UInt64
+pub fn ArenaGeometry::stack_interior_bytes(Self) -> UInt64
+pub fn ArenaGeometry::tier(Self) -> ArenaTier
+pub fn ArenaGeometry::total_mlock_bytes(Self) -> UInt64
+pub fn ArenaGeometry::total_mmap_bytes(Self) -> UInt64
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ArenaTier {
+  Small
+  Medium
+  Large
+}
+pub fn ArenaTier::bitmap_bytes(Self) -> Int32
+pub fn ArenaTier::ell(Self) -> UInt32
+pub fn ArenaTier::from_ell(UInt32) -> Result[Self, CoreError]
+pub fn ArenaTier::g1_affine_ref_bytes(Self) -> UInt64
+pub fn ArenaTier::triple_bytes(Self) -> UInt64
+
+#derive(@debug.Debug)
+pub struct BloomBitset {
+  // private fields
+}
+pub fn BloomBitset::burn_tag_checked(Self, Params, PunctureTag) -> Result[(UInt32, Bool), CoreError]
+pub fn BloomBitset::check_tag(Self, Params, PunctureTag) -> Result[Bool, CoreError]
+pub fn BloomBitset::copy(Self) -> Self
+pub fn BloomBitset::count_new_bits(Self, Array[BloomPosition]) -> UInt32
+pub fn BloomBitset::decode(Params, Bytes) -> Result[Self, CoreError]
+pub fn BloomBitset::ell(Self) -> UInt32
+pub fn BloomBitset::empty(Params) -> Self
+pub fn BloomBitset::encode(Self) -> Bytes
+pub fn BloomBitset::is_marked(Self, BloomPosition) -> Bool
+pub fn BloomBitset::live_count(Self) -> UInt32
+pub fn BloomBitset::mark_positions(Self, Array[BloomPosition]) -> UInt32
+pub fn BloomBitset::occupied_count(Self) -> UInt32
+pub fn BloomBitset::select_min_live(Self, Params, PunctureTag) -> Result[SelectedPosition, CoreError]
+pub fn BloomBitset::select_min_live_from_positions(Self, Params, Array[BloomPosition]) -> Result[SelectedPosition, CoreError]
+
+#derive(Eq, @debug.Debug)
+pub struct BloomPosition {
+  // private fields
+}
+pub fn BloomPosition::new(Params, UInt32) -> Result[Self, CoreError]
+pub fn BloomPosition::value(Self) -> UInt32
+
+#derive(Eq, @debug.Debug)
+pub struct Bytes32 {
+  // private fields
+}
+pub fn Bytes32::as_bytes(Self) -> Bytes
+pub fn Bytes32::compare(Self, Self) -> Int32
+pub fn Bytes32::from_bytes(Bytes) -> Result[Self, CoreError]
+pub fn Bytes32::from_hex(String) -> Result[Self, CoreError]
+pub fn Bytes32::to_hex(Self) -> String
+pub fn Bytes32::zero() -> Self
+
+#derive(Eq, @debug.Debug)
+pub struct CertificateId {
+  // private fields
+}
+pub fn CertificateId::compute(Params, Roster, FramedMessage, RosterSelection) -> Result[Self, CoreError]
+pub fn CertificateId::digest(Self) -> Bytes32
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CoreError {
+  InvalidLength
+  TrailingBytes
+  BadMagic
+  BadVersion
+  BadHex
+  UnsupportedMode
+  UnsupportedEll
+  InvalidK
+  InvalidCapacity
+  InvalidFirstSlot
+  ScheduleOverflow
+  OverlappingSchedule
+  NonMonotonicEpoch
+  NetworkMismatch
+  SelectorOutOfRange
+  PositionOutOfRange
+  EmptyRoster
+  RosterTooLarge
+  ZeroWeight
+  WeightOverflow
+  UnsortedMemberIds
+  DuplicateMemberId
+  DuplicatePublicKey
+  ReusedKeyAcrossEpochs
+  InvalidMemberIndex
+  UnsortedMemberIndices
+  DuplicateMemberIndex
+  EmptyPayload
+  PayloadTooLarge
+  InvalidSlotForMode
+  InvalidPointEncoding
+  IdentityPoint
+  ScalarOutOfRange
+  InvalidBaseIndex
+  NonZeroBitsetPadding
+  ContextMismatch
+  SelectorMismatch
+  MessageMismatch
+  MembershipDigestMismatch
+  RosterDigestMismatch
+  HashFailure
+  Punctured
+  LimitExceeded
+  NotReady
+  SchedulePreflightFailed
+  FencedHistoryGap
+  FencedHistoryConflict
+  FencedStaleView
+  Fenced
+  UnregisteredMember
+  InvalidPageSize
+  ArithmeticOverflow
+}
+pub fn CoreError::to_status(Self) -> Status
+
+#derive(@debug.Debug)
+pub struct EpochRegistry {
+  // private fields
+}
+pub fn EpochRegistry::active_manifest(Self) -> Manifest?
+pub fn EpochRegistry::admit_epoch(Self, Manifest) -> Result[Unit, CoreError]
+pub fn EpochRegistry::epoch_count(Self) -> Int32
+pub fn EpochRegistry::manifest_for_epoch(Self, UInt64) -> Manifest?
+pub fn EpochRegistry::manifest_for_ppid(Self, Bytes32) -> Manifest?
+pub fn EpochRegistry::new(Bytes32) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum FinalizedEvent {
+  SlotClosure(UInt64, UInt64, Bool, Bytes32)
+  MessagePuncture(UInt64, FramedMessage)
+}
+pub fn FinalizedEvent::digest(Self, Manifest) -> Result[Bytes32, CoreError]
+pub fn FinalizedEvent::seq(Self) -> UInt64
+
+#derive(Eq, @debug.Debug)
+pub struct FinalizedLog {
+  // private fields
+}
+pub fn FinalizedLog::decode(Manifest, Bytes) -> Result[Self, CoreError]
+pub fn FinalizedLog::encode(Self) -> Bytes
+pub fn FinalizedLog::event_at(Self, Int32) -> FinalizedEvent?
+pub fn FinalizedLog::history_head(Self) -> Bytes32
+pub fn FinalizedLog::len(Self) -> Int32
+pub fn FinalizedLog::new(Manifest, Array[FinalizedEvent]) -> Result[Self, CoreError]
+pub fn FinalizedLog::ppid(Self) -> Bytes32
+
+#derive(Eq, @debug.Debug)
+pub struct FramedMessage {
+  // private fields
+}
+pub fn FramedMessage::decode(Params, Bytes32, Bytes) -> Result[Self, CoreError]
+pub fn FramedMessage::encode(Self) -> Bytes
+pub fn FramedMessage::new(Params, Bytes32, UInt64, Bytes) -> Result[Self, CoreError]
+pub fn FramedMessage::payload(Self) -> Bytes
+pub fn FramedMessage::ppid(Self) -> Bytes32
+pub fn FramedMessage::roster_digest(Self) -> Bytes32
+pub fn FramedMessage::slot(Self) -> UInt64
+pub fn FramedMessage::statement_digest(Self) -> Bytes32
+
+#derive(Eq, @debug.Debug)
+pub struct G1Point {
+  // private fields
+}
+pub fn G1Point::as_bytes(Self) -> Bytes
+pub fn G1Point::from_bytes(Bytes) -> Result[Self, CoreError]
+pub fn G1Point::to_hex(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub struct G2Point {
+  // private fields
+}
+pub fn G2Point::as_bytes(Self) -> Bytes
+pub fn G2Point::from_bytes(Bytes) -> Result[Self, CoreError]
+pub fn G2Point::to_hex(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub struct KeyRegistration {
+  // private fields
+}
+pub fn KeyRegistration::decode(Bytes) -> Result[Self, CoreError]
+pub fn KeyRegistration::encode(Self) -> Bytes
+pub fn KeyRegistration::new(PubKey, PoP) -> Self
+pub fn KeyRegistration::pk(Self) -> PubKey
+pub fn KeyRegistration::pop(Self) -> PoP
+
+#derive(Eq, @debug.Debug)
+pub struct Manifest {
+  // private fields
+}
+pub fn Manifest::decode(Bytes) -> Result[Self, CoreError]
+pub fn Manifest::encode(Self) -> Bytes
+pub fn Manifest::manifest_digest(Self) -> Bytes32
+pub fn Manifest::new(Params, Roster) -> Result[Self, CoreError]
+pub fn Manifest::params(Self) -> Params
+pub fn Manifest::preflight(Self) -> PreflightReport?
+pub fn Manifest::roster(Self) -> Roster
+
+#derive(Eq, @debug.Debug)
+pub struct MemberEntry {
+  // private fields
+}
+pub fn MemberEntry::member_id(Self) -> Bytes32
+pub fn MemberEntry::new(Bytes32, UInt64) -> Result[Self, CoreError]
+pub fn MemberEntry::weight(Self) -> UInt64
+
+#derive(Eq, @debug.Debug)
+pub struct Membership {
+  // private fields
+}
+pub fn Membership::decode(Bytes) -> Result[Self, CoreError]
+pub fn Membership::digest(Self) -> Bytes32
+pub fn Membership::encode(Self) -> Bytes
+pub fn Membership::entry(Self, Int32) -> MemberEntry?
+pub fn Membership::len(Self) -> Int32
+pub fn Membership::new(Array[MemberEntry]) -> Result[Self, CoreError]
+pub fn Membership::total_weight(Self) -> UInt64
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Mode {
+  Message
+  SlotTag
+}
+pub fn Mode::from_wire_byte(Int32) -> Result[Self, CoreError]
+pub fn Mode::wire_byte(Self) -> Int32
+
+#derive(Eq, @debug.Debug)
+pub struct Params {
+  // private fields
+}
+pub fn Params::beacon(Self) -> Bytes32
+pub fn Params::capacity(Self) -> UInt32
+pub fn Params::decode(Bytes) -> Result[Self, CoreError]
+pub fn Params::ell(Self) -> UInt32
+pub fn Params::encode(Self) -> Bytes
+pub fn Params::epoch(Self) -> UInt64
+pub fn Params::first_slot(Self) -> UInt64
+pub fn Params::is_valid_slot(Self, UInt64) -> Bool
+pub fn Params::k(Self) -> Int32
+pub fn Params::last_slot(Self) -> UInt64
+pub fn Params::max_occupied_positions(Self) -> UInt32
+pub fn Params::membership_digest(Self) -> Bytes32
+pub fn Params::mode(Self) -> Mode
+pub fn Params::network_id(Self) -> Bytes32
+pub fn Params::new(Mode, Bytes32, UInt64, UInt32, Int32, UInt32, UInt64, Bytes32, Bytes32) -> Result[Self, CoreError]
+pub fn Params::ppid(Self) -> Bytes32
+pub fn Params::salt(Self) -> Bytes32
+pub fn Params::schedules_overlap(Self, Self) -> Bool
+pub fn Params::tier(Self) -> ArenaTier
+
+#derive(Eq, @debug.Debug)
+pub struct PoP {
+  // private fields
+}
+pub fn PoP::as_bytes(Self) -> Bytes
+pub fn PoP::from_bytes(Bytes) -> Result[Self, CoreError]
+pub fn PoP::point(Self) -> G1Point
+pub fn PoP::to_hex(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub struct PreflightReport {
+  // private fields
+}
+pub fn PreflightReport::final_occupied_positions(Self) -> UInt32
+pub fn PreflightReport::max_occupied_positions(Self) -> UInt32
+pub fn PreflightReport::slots_checked(Self) -> UInt32
+
+#derive(Eq, @debug.Debug)
+pub struct PubKey {
+  // private fields
+}
+pub fn PubKey::as_bytes(Self) -> Bytes
+pub fn PubKey::from_bytes(Bytes) -> Result[Self, CoreError]
+pub fn PubKey::point(Self) -> G2Point
+pub fn PubKey::to_hex(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub struct PunctureTag {
+  // private fields
+}
+pub fn PunctureTag::as_bytes(Self) -> Bytes
+pub fn PunctureTag::for_pos_slot(Params, UInt64) -> Result[Self, CoreError]
+pub fn PunctureTag::from_message(Params, FramedMessage) -> Result[Self, CoreError]
+pub fn PunctureTag::mode(Self) -> Mode
+
+#derive(Eq, @debug.Debug)
+pub struct Roster {
+  // private fields
+}
+pub fn Roster::check_disjoint_keys(Self, Self) -> Result[Unit, CoreError]
+pub fn Roster::decode(Params, Bytes) -> Result[Self, CoreError]
+pub fn Roster::encode(Self) -> Bytes
+pub fn Roster::entry(Self, Int32) -> RosterEntry?
+pub fn Roster::index_of_member(Self, Bytes32) -> Int32?
+pub fn Roster::len(Self) -> Int32
+pub fn Roster::membership_digest(Self) -> Bytes32
+pub fn Roster::new(Params, Array[RosterEntry]) -> Result[Self, CoreError]
+pub fn Roster::ppid(Self) -> Bytes32
+pub fn Roster::roster_digest(Self) -> Bytes32
+pub fn Roster::total_weight(Self) -> UInt64
+
+#derive(Eq, @debug.Debug)
+pub struct RosterEntry {
+  // private fields
+}
+pub fn RosterEntry::member_id(Self) -> Bytes32
+pub fn RosterEntry::new(Bytes32, UInt64, PubKey, PoP) -> Result[Self, CoreError]
+pub fn RosterEntry::pk(Self) -> PubKey
+pub fn RosterEntry::pop(Self) -> PoP
+pub fn RosterEntry::registration(Self) -> KeyRegistration
+pub fn RosterEntry::weight(Self) -> UInt64
+
+#derive(Eq, @debug.Debug)
+pub struct RosterSelection {
+  // private fields
+}
+pub fn RosterSelection::decode(Roster, Bytes) -> Result[Self, CoreError]
+pub fn RosterSelection::encode(Self) -> Bytes
+pub fn RosterSelection::index_at(Self, Int32) -> Int32?
+pub fn RosterSelection::len(Self) -> Int32
+pub fn RosterSelection::new(Roster, Array[Int32]) -> Result[Self, CoreError]
+pub fn RosterSelection::selected_keys(Self, Roster) -> Result[Array[PubKey], CoreError]
+pub fn RosterSelection::total_weight(Self, Roster) -> Result[UInt64, CoreError]
+
+#derive(Eq, @debug.Debug)
+pub struct Scalar32 {
+  // private fields
+}
+pub fn Scalar32::as_bytes(Self) -> Bytes
+pub fn Scalar32::from_bytes(Bytes) -> Result[Self, CoreError]
+pub fn Scalar32::to_hex(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub struct SelectedPosition {
+  // private fields
+}
+pub fn SelectedPosition::position(Self) -> BloomPosition
+pub fn SelectedPosition::selector(Self) -> Selector
+
+#derive(Eq, @debug.Debug)
+pub struct Selector {
+  // private fields
+}
+pub fn Selector::new(Params, Int32) -> Result[Self, CoreError]
+pub fn Selector::value(Self) -> Int32
+pub fn Selector::wire_byte(Self) -> Byte
+
+#derive(Eq, @debug.Debug)
+pub struct ShareBatch {
+  // private fields
+}
+pub fn ShareBatch::decode(Params, Roster, Bytes) -> Result[Self, CoreError]
+pub fn ShareBatch::encode(Self) -> Bytes
+pub fn ShareBatch::len(Self) -> Int32
+pub fn ShareBatch::new(Params, Roster, Array[Signature]) -> Result[Self, CoreError]
+pub fn ShareBatch::ppid(Self) -> Bytes32
+pub fn ShareBatch::selection(Self) -> RosterSelection
+pub fn ShareBatch::selector(Self) -> Selector
+pub fn ShareBatch::share_at(Self, Int32) -> Signature?
+
+#derive(Eq, @debug.Debug)
+pub struct Signature {
+  // private fields
+}
+pub fn Signature::decode(Params, Roster, Bytes) -> Result[Self, CoreError]
+pub fn Signature::encode(Self) -> Bytes
+pub fn Signature::member_index(Self) -> Int32
+pub fn Signature::new(Params, Roster, Int32, G1Point, G2Point, Selector) -> Result[Self, CoreError]
+pub fn Signature::ppid(Self) -> Bytes32
+pub fn Signature::s1(Self) -> G1Point
+pub fn Signature::s2(Self) -> G2Point
+pub fn Signature::selector(Self) -> Selector
+
+#derive(@debug.Debug)
+pub struct SignerSyncState {
+  // private fields
+}
+pub fn SignerSyncState::admit_and_burn_sign(Self, FramedMessage) -> Result[SelectedPosition, CoreError]
+pub fn SignerSyncState::apply_explicit_puncture(Self, FramedMessage) -> Result[UInt32, CoreError]
+pub fn SignerSyncState::apply_finalized_event(Self, FinalizedEvent) -> Result[Unit, CoreError]
+pub fn SignerSyncState::bitset_snapshot(Self) -> BloomBitset
+pub fn SignerSyncState::burn_count(Self) -> UInt32
+pub fn SignerSyncState::closed_slots(Self) -> UInt32
+pub fn SignerSyncState::history_head(Self) -> Bytes32
+pub fn SignerSyncState::is_exhausted(Self) -> Bool
+pub fn SignerSyncState::is_fenced(Self) -> Bool
+pub fn SignerSyncState::is_ready(Self) -> Bool
+pub fn SignerSyncState::join(Manifest, Bytes32) -> Result[Self, CoreError]
+pub fn SignerSyncState::local_burn_pending(Self) -> Bool
+pub fn SignerSyncState::member_index(Self) -> Int32
+pub fn SignerSyncState::next_eligible_slot(Self) -> UInt64?
+pub fn SignerSyncState::occupied_positions(Self) -> UInt32
+pub fn SignerSyncState::reconcile_log(Self, FinalizedLog, UInt32, Bytes32) -> Result[Unit, CoreError]
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Status {
+  Ok
+  Invalid
+  Punctured
+  Limit
+  NotReady
+  Policy
+  Resource
+  Entropy
+  Storage
+  Fenced
+  CryptoFault
+  HashFailure
+}
+pub fn Status::code(Self) -> Int32
+pub fn Status::from_code(Int32) -> Self?
+
+#derive(Eq, @debug.Debug)
+pub struct VerifiedEnvelope {
+  // private fields
+}
+pub fn VerifiedEnvelope::certificate_id(Self) -> CertificateId
+pub fn VerifiedEnvelope::h1_scalar(Self) -> Scalar32
+pub fn VerifiedEnvelope::h3_scalar(Self) -> Scalar32
+pub fn VerifiedEnvelope::position(Self) -> BloomPosition
+pub fn VerifiedEnvelope::total_weight(Self) -> UInt64
+
+#derive(Eq, @debug.Debug)
+pub struct VoteId {
+  // private fields
+}
+pub fn VoteId::compute(Params, Roster, FramedMessage, Int32) -> Result[Self, CoreError]
+pub fn VoteId::digest(Self) -> Bytes32
+
+#derive(@debug.Debug)
+pub struct VoteTally {
+  // private fields
+}
+pub fn VoteTally::counted_members(Self) -> Int32
+pub fn VoteTally::new(Params, Roster, FramedMessage) -> Result[Self, CoreError]
+pub fn VoteTally::record_member_vote(Self, Int32) -> Result[(VoteId, Bool), CoreError]
+pub fn VoteTally::record_selection(Self, RosterSelection) -> Result[(CertificateId, Int32), CoreError]
+pub fn VoteTally::total_weight(Self) -> UInt64
+
+// Type aliases
+
+// Traits

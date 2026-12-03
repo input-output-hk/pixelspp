@@ -1,0 +1,380 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "hoskinson/pixelspp_custody"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn build_anchor_prefix(Bytes32, UInt64, UInt64, Bytes32, Bytes32) -> Bytes
+
+pub fn build_slot_seal_aad(Bytes32, Bytes32, UInt64, UInt32, Bytes32) -> Bytes
+
+pub fn build_slot_seal_nonce(UInt32) -> Bytes
+
+pub fn derive_custody_identity(Bytes32, Bytes32) -> Bytes32
+
+pub fn derive_history_init(Bytes32) -> Bytes32
+
+pub fn derive_history_step(Bytes32, Bytes32) -> Bytes32
+
+pub fn eval_all_positions(EpochParams, Bytes) -> Result[Array[UInt32], CustodyStatus]
+
+pub fn eval_h_bf(Bytes32, UInt32, Byte, Bytes) -> Result[UInt32, CustodyStatus]
+
+pub fn frame_message(EpochParams, Bytes32, UInt64, Bytes) -> Result[Bytes, CustodyStatus]
+
+pub fn is_valid_ell(UInt32) -> Bool
+
+pub fn parse_wal_intents(Bytes) -> (Array[WalIntentRecord], Bool)
+
+pub fn preflight_pos_schedule(EpochParams) -> Result[UInt32, CustodyStatus]
+
+pub let pxp_anchor_prefix_len : Int32
+
+pub let pxp_max_attestation_len : Int32
+
+pub let pxp_share_wire_len : Int32
+
+pub let pxp_slot_plaintext_len : Int32
+
+pub let pxp_slot_record_len : Int32
+
+pub let pxp_slot_tag_len : Int32
+
+pub let pxp_wal_record_len : Int32
+
+pub fn slot_tag_bytes(UInt64, UInt64) -> Bytes
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct AnchorRecord {
+  identity : Bytes32
+  epoch : UInt64
+  generation : UInt64
+  previous_anchor_digest : Bytes32
+  snapshot_digest : Bytes32
+  attestation : Bytes
+}
+pub fn AnchorRecord::decode(Bytes) -> Result[Self, CustodyStatus]
+pub fn AnchorRecord::digest(Self) -> Bytes32
+pub fn AnchorRecord::encode(Self) -> Result[Bytes, CustodyStatus]
+pub fn AnchorRecord::prefix_bytes(Self) -> Bytes
+
+#derive(Eq, @debug.Debug)
+pub(all) enum BarrierWriteOutcome {
+  Committed
+  DefinitePreBarrier
+  AmbiguousPostBarrier
+}
+
+#derive(Eq, @debug.Debug)
+pub struct Bytes32 {
+  // private fields
+}
+pub fn Bytes32::ct_eq(Self, Self) -> Bool
+pub fn Bytes32::from_bytes(Bytes) -> Self?
+pub fn Bytes32::is_zero(Self) -> Bool
+pub fn Bytes32::to_bytes(Self) -> Bytes
+pub fn Bytes32::to_hex(Self) -> String
+pub fn Bytes32::zero() -> Self
+
+pub struct CustodyController[P, C] {
+  // private fields
+}
+pub fn[P : ProviderAdapter, C : SlotCryptoExecutor] CustodyController::activate(Self[P, C], EpochActivation) -> Result[Unit, CustodyStatus]
+pub fn[P : ProviderAdapter, C : SlotCryptoExecutor] CustodyController::apply_finalized_event(Self[P, C], FinalizedEvent) -> Result[Unit, CustodyStatus]
+pub fn[P : ProviderAdapter, C : SlotCryptoExecutor] CustodyController::close(Self[P, C]) -> Result[Unit, CustodyStatus]
+pub fn[P, C] CustodyController::current_anchor(Self[P, C]) -> AnchorRecord
+pub fn[P : ProviderAdapter, C : SlotCryptoExecutor] CustodyController::open(String, EpochActivation, ProviderPinConfig, P, C) -> Result[Self[P, C], CustodyStatus]
+pub fn[P, C] CustodyController::phase(Self[P, C]) -> CustodyPhase
+pub fn[P : ProviderAdapter, C : SlotCryptoExecutor] CustodyController::provision(String, EpochParams, Bytes32, ProviderPinConfig, P, C) -> Result[(RegistrationRecord, Self[P, C]), CustodyStatus]
+pub fn[P, C] CustodyController::registration(Self[P, C]) -> RegistrationRecord
+pub fn[P : ProviderAdapter, C : SlotCryptoExecutor] CustodyController::retire(Self[P, C]) -> Result[Unit, CustodyStatus]
+pub fn[P : ProviderAdapter, C : SlotCryptoExecutor] CustodyController::sign(Self[P, C], UInt64, Bytes) -> Result[Bytes, CustodyStatus]
+pub fn[P, C] CustodyController::summary(Self[P, C]) -> CustodySnapshotSummary
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CustodyPhase {
+  Inactive
+  Ready
+  Retired
+  Fenced
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CustodySnapshotSummary {
+  phase : CustodyPhase
+  identity : Bytes32
+  ppid : Bytes32
+  epoch : UInt64
+  generation : UInt64
+  anchor_digest : Bytes32
+  snapshot_digest : Bytes32
+  closed_slots : UInt32
+  finalized_history_head : Bytes32
+  local_burn : Bool
+  burn_count : UInt32
+  occupied_bits : UInt32
+  live_count : UInt32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CustodyStatus {
+  Ok
+  Invalid
+  Punctured
+  Limit
+  NotReady
+  Policy
+  Resource
+  Entropy
+  Storage
+  Fenced
+  CryptoFault
+  HashFailure
+}
+pub fn CustodyStatus::to_code(Self) -> Int32
+
+#derive(Eq, @debug.Debug)
+pub(all) struct EpochActivation {
+  params : EpochParams
+  member_id : Bytes32
+  member_index : UInt16
+  roster_digest : Bytes32
+  registration : RegistrationRecord
+  finalized_history : Array[FinalizedEvent]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum EpochMode {
+  MessageMode
+  SlotTagMode
+}
+pub fn EpochMode::from_byte(Byte) -> Self?
+pub fn EpochMode::to_byte(Self) -> Byte
+
+#derive(Eq, @debug.Debug)
+pub struct EpochParams {
+  // private fields
+}
+pub fn EpochParams::beacon(Self) -> Bytes32
+pub fn EpochParams::bitmap_len(Self) -> Int32
+pub fn EpochParams::capacity(Self) -> UInt32
+pub fn EpochParams::ell(Self) -> UInt32
+pub fn EpochParams::encode(Self) -> Bytes
+pub fn EpochParams::epoch(Self) -> UInt64
+pub fn EpochParams::first_slot(Self) -> UInt64
+pub fn EpochParams::k(Self) -> Byte
+pub fn EpochParams::max_occupied(Self) -> UInt32
+pub fn EpochParams::membership_digest(Self) -> Bytes32
+pub fn EpochParams::mode(Self) -> EpochMode
+pub fn EpochParams::network_id(Self) -> Bytes32
+pub fn EpochParams::new(mode~ : EpochMode, network_id~ : Bytes32, epoch~ : UInt64, ell~ : UInt32, k~ : Byte, capacity~ : UInt32, first_slot~ : UInt64, membership_digest~ : Bytes32, beacon~ : Bytes32) -> Result[Self, CustodyStatus]
+pub fn EpochParams::ppid(Self) -> Bytes32
+pub fn EpochParams::salt(Self) -> Bytes32
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FinalizedEvent {
+  seq_index : UInt32
+  slot : UInt64
+  tag : Bytes
+  event_digest : Bytes32
+}
+
+pub struct PosixCustodyStore {
+  // private fields
+}
+pub fn PosixCustodyStore::anchor_path(Self) -> String
+pub fn PosixCustodyStore::append_wal_intent(Self, Bytes) -> BarrierWriteOutcome
+pub fn PosixCustodyStore::close(Self) -> Result[Unit, CustodyStatus]
+pub fn PosixCustodyStore::lock_path(Self) -> String
+pub fn PosixCustodyStore::open_exclusive(String) -> Result[Self, CustodyStatus]
+pub fn PosixCustodyStore::read_anchor_optional(Self) -> Result[Bytes?, CustodyStatus]
+pub fn PosixCustodyStore::read_immutable_snapshot(Self, Bytes32) -> Result[Bytes, CustodyStatus]
+pub fn PosixCustodyStore::read_wal_optional(Self) -> Result[Bytes?, CustodyStatus]
+pub fn PosixCustodyStore::root_dir(Self) -> String
+pub fn PosixCustodyStore::snapshot_path(Self, Bytes32) -> String
+pub fn PosixCustodyStore::snapshots_dir(Self) -> String
+pub fn PosixCustodyStore::truncate_wal(Self, Int32) -> Result[Unit, CustodyStatus]
+pub fn PosixCustodyStore::unlink_snapshot(Self, Bytes32) -> Bool
+pub fn PosixCustodyStore::verify_lock(Self) -> Result[Unit, CustodyStatus]
+pub fn PosixCustodyStore::wal_path(Self) -> String
+pub fn PosixCustodyStore::write_anchor(Self, Bytes) -> BarrierWriteOutcome
+pub fn PosixCustodyStore::write_immutable_snapshot(Self, Bytes32, Bytes) -> BarrierWriteOutcome
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ProductionQualification {
+  provider_id : String
+  pinned_vk : Bytes32
+  attests_persistent_key_destruction : Bool
+  attests_reset_safety : Bool
+  attests_session_loss_fencing : Bool
+  attests_exclusive_ownership : Bool
+  qualification_receipt_digest : Bytes32
+}
+pub fn ProductionQualification::is_qualified(Self) -> Bool
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ProviderError {
+  Unavailable
+  LeaseConflict
+  LeaseLost
+  AmbiguousReply
+  CasMismatch
+  OldKeyDestroyed
+  DuplicateSealIndex
+  GenerationOverflow
+  AuthFailed
+  InvalidRequest
+  RetiredIdentity
+}
+
+pub struct ProviderLease {
+  // private fields
+}
+pub fn ProviderLease::identity(Self) -> Bytes32
+pub fn ProviderLease::issue(UInt64, Bytes32, UInt64) -> Self
+pub fn ProviderLease::lease_id(Self) -> UInt64
+pub fn ProviderLease::session_epoch(Self) -> UInt64
+
+pub struct ProviderPinConfig {
+  // private fields
+}
+pub fn ProviderPinConfig::check_production_gate(Self) -> Result[ProductionQualification, CustodyStatus]
+pub fn ProviderPinConfig::new(ProviderTier, Bytes32) -> Self
+pub fn ProviderPinConfig::pinned_vk(Self) -> Bytes32
+pub fn ProviderPinConfig::tier(Self) -> ProviderTier
+pub fn ProviderPinConfig::with_verifier(ProviderTier, Bytes32, (Bytes32, Bytes, Bytes) -> Bool) -> Self
+
+pub struct ProviderStagingHandle {
+  // private fields
+}
+pub fn ProviderStagingHandle::epoch(Self) -> UInt64
+pub fn ProviderStagingHandle::generation(Self) -> UInt64
+pub fn ProviderStagingHandle::identity(Self) -> Bytes32
+pub fn ProviderStagingHandle::issue(UInt64, UInt64, Bytes32, UInt64, UInt64) -> Self
+pub fn ProviderStagingHandle::lease_id(Self) -> UInt64
+pub fn ProviderStagingHandle::staging_id(Self) -> UInt64
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ProviderTier {
+  Production(ProductionQualification)
+  TestOnly(String)
+}
+pub fn ProviderTier::check_production_gate(Self) -> Result[ProductionQualification, CustodyStatus]
+
+#derive(Eq, @debug.Debug)
+pub struct RegistrationRecord {
+  // private fields
+}
+pub fn RegistrationRecord::from_bytes(Bytes) -> Self?
+pub fn RegistrationRecord::pk_bytes(Self) -> Bytes
+pub fn RegistrationRecord::pop_bytes(Self) -> Bytes
+pub fn RegistrationRecord::to_bytes(Self) -> Bytes
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SealedSlotRecord {
+  index : UInt32
+  ciphertext : Bytes
+  tag : Bytes
+}
+pub fn SealedSlotRecord::new(UInt32, Bytes, Bytes) -> Result[Self, CustodyStatus]
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SealedSnapshot {
+  identity : Bytes32
+  ppid : Bytes32
+  generation : UInt64
+  previous_anchor_digest : Bytes32
+  state : SnapshotState
+  closed_slots : UInt32
+  finalized_history_head : Bytes32
+  local_burn : Bool
+  burn_count : UInt32
+  ell : UInt32
+  bitmap : Bytes
+  live_records : Array[SealedSlotRecord]
+}
+pub fn SealedSnapshot::decode(Bytes) -> Result[Self, CustodyStatus]
+pub fn SealedSnapshot::encode(Self) -> Result[Bytes, CustodyStatus]
+pub fn SealedSnapshot::validate(Self) -> Result[Unit, CustodyStatus]
+
+#derive(Eq, @debug.Debug)
+pub struct SlotArenaHandle {
+  // private fields
+}
+pub fn SlotArenaHandle::arena_id(Self) -> UInt64
+pub fn SlotArenaHandle::ell(Self) -> UInt32
+pub fn SlotArenaHandle::new(UInt64, Bytes32, UInt32) -> Self
+pub fn SlotArenaHandle::ppid(Self) -> Bytes32
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SnapshotState {
+  Inactive
+  Active
+  Retired
+}
+pub fn SnapshotState::from_byte(Byte) -> Self?
+pub fn SnapshotState::to_byte(Self) -> Byte
+
+pub struct VolatileShareBuf {
+  // private fields
+}
+pub fn VolatileShareBuf::alloc() -> Self
+pub fn VolatileShareBuf::byte_at(Self, Int32) -> Byte
+pub fn VolatileShareBuf::length(Self) -> Int32
+pub fn VolatileShareBuf::set_byte(Self, Int32, Byte) -> Unit
+pub fn VolatileShareBuf::wipe_verified(Self) -> Bool
+
+pub struct VolatileSlotBuf {
+  // private fields
+}
+pub fn VolatileSlotBuf::alloc() -> Self
+pub fn VolatileSlotBuf::byte_at(Self, Int32) -> Byte
+pub fn VolatileSlotBuf::length(Self) -> Int32
+pub fn VolatileSlotBuf::set_byte(Self, Int32, Byte) -> Unit
+pub fn VolatileSlotBuf::wipe_verified(Self) -> Bool
+
+#derive(Eq, @debug.Debug)
+pub(all) struct WalIntentRecord {
+  identity : Bytes32
+  epoch : UInt64
+  generation : UInt64
+  previous_anchor_digest : Bytes32
+  snapshot_digest : Bytes32
+}
+pub fn WalIntentRecord::decode_at(Bytes, Int32) -> Result[Self, CustodyStatus]
+pub fn WalIntentRecord::encode(Self) -> Bytes
+
+// Type aliases
+
+// Traits
+pub trait ProviderAdapter {
+  fn tier(Self) -> ProviderTier
+  fn pinned_verification_key(Self) -> Bytes32
+  fn verify_attestation(Self, Bytes32, Bytes, Bytes) -> Bool
+  fn acquire(Self, Bytes32) -> Result[(ProviderLease, AnchorRecord?), ProviderError]
+  fn release(Self, ProviderLease) -> Unit
+  fn stage(Self, ProviderLease, UInt64, UInt64) -> Result[ProviderStagingHandle, ProviderError]
+  fn abort_stage(Self, ProviderLease, ProviderStagingHandle) -> Unit
+  fn seal(Self, ProviderStagingHandle, UInt32, Bytes, VolatileSlotBuf) -> Result[(Bytes, Bytes), ProviderError]
+  fn unseal(Self, ProviderLease, AnchorRecord, UInt32, Bytes, Bytes, Bytes, VolatileSlotBuf) -> Result[Unit, ProviderError]
+  fn commit(Self, ProviderLease, ProviderStagingHandle, Bytes32, Bytes) -> Result[AnchorRecord, ProviderError]
+  fn read(Self, ProviderLease) -> Result[AnchorRecord?, ProviderError]
+  fn retire(Self, ProviderLease, ProviderStagingHandle, Bytes32, Bytes) -> Result[AnchorRecord, ProviderError]
+}
+
+pub trait SlotCryptoExecutor {
+  fn generate_epoch_arena(Self, EpochParams) -> Result[(RegistrationRecord, SlotArenaHandle), CustodyStatus]
+  fn create_recovery_arena(Self, EpochParams) -> Result[SlotArenaHandle, CustodyStatus]
+  fn load_slot_verified(Self, SlotArenaHandle, EpochParams, UInt32, VolatileSlotBuf) -> Result[Unit, CustodyStatus]
+  fn export_slot_for_seal(Self, SlotArenaHandle, UInt32, VolatileSlotBuf) -> Result[Unit, CustodyStatus]
+  fn registration_matches_arena(Self, SlotArenaHandle, EpochParams, RegistrationRecord, Array[UInt32]) -> Bool
+  fn sign_candidate(Self, SlotArenaHandle, EpochParams, Bytes32, UInt16, RegistrationRecord, UInt32, Byte, Bytes, VolatileShareBuf) -> Result[Unit, CustodyStatus]
+  fn self_verify_candidate(Self, EpochParams, Bytes32, UInt16, RegistrationRecord, Bytes, VolatileShareBuf) -> Bool
+  fn wipe_slot(Self, SlotArenaHandle, UInt32) -> Bool
+  fn wipe_arena(Self, SlotArenaHandle) -> Bool
+}

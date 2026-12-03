@@ -1,0 +1,25 @@
+name = "natural"
+defaultTargets = ["Natural"]
+
+[[require]]
+name = "aesop"
+scope = "leanprover-community"
+rev = "master"
+
+[[require]]
+name = "batteries"
+scope = "leanprover-community"
+rev = "main"
+
+[leanOptions]
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "Natural"
+
+[[lean_lib]]
+name = "Natural.Examples"
+srcDir = "examples"
+
+[[lean_lib]]
+name = "PixelProofs"

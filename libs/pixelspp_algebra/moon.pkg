@@ -1,0 +1,28 @@
+pkgtype(kind: "library")
+
+import {
+  "moonbitlang/core/bigint",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/encoding/utf8",
+}
+
+import {
+  "moonbitlang/core/bigint",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/encoding/utf8",
+} for "test"
+
+#cfg(target="native")
+import {
+  "moonbitlang/x/fs" @fs,
+} for "wbtest"
+
+options(
+  targets: {
+    "adt.mbt": [ "native", "wasm", "wasm-gc", "js" ],
+    "cat_validator.mbt": [ "native", "wasm", "wasm-gc", "js" ],
+    "algebra_test.mbt": [ "native", "wasm", "wasm-gc", "js" ],
+    "custody_code_parity_wbtest.mbt": [ "native", "wasm", "wasm-gc", "js" ],
+    "custody_code_parity_native_wbtest.mbt": [ "native" ],
+  },
+)

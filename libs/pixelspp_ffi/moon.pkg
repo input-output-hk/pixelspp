@@ -1,0 +1,17 @@
+import {
+  "moonbitlang/core/encoding/utf8",
+} for "wbtest"
+
+options(
+  "native-stub": [
+    "pixelspp_stub.c",
+  ],
+  "link": {
+    "native": {
+      "stub-cc": "gcc",
+      "stub-cc-flags": "-std=c11 -O2 -fno-lto -fstack-protector-strong -D_FORTIFY_SOURCE=2 -ffunction-sections -fdata-sections -Icsrc -Ivendor_blst/include",
+      "cc-flags": "-O2 -fstack-protector-strong -ffunction-sections -fdata-sections",
+      "cc-link-flags": "vendor_blst/libblst.a -pthread",
+    },
+  },
+)

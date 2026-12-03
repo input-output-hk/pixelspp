@@ -1,0 +1,117 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "hoskinson/pixelspp_mt"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub const PXMT_FIRST_INVALID_NONE : UInt32 = 0xFFFFFFFF
+
+pub const PXMT_MAX_BATCH_SIZE : Int32 = 4096
+
+pub const PXMT_MAX_BODY_LEN : Int32 = 2097152
+
+pub const PXMT_MAX_CERT_LEN : Int32 = 2231
+
+pub const PXMT_MAX_MSG_LEN : Int32 = 1048652
+
+pub const PXMT_MAX_ROSTER_LEN : Int32 = 188418
+
+pub const PXMT_MAX_WORKERS : Int32 = 16
+
+pub const PXMT_PARAMS_LEN : Int32 = 126
+
+pub const PXMT_VERDICT_FAULT : Byte = b'\xfe'
+
+pub const PXMT_VERDICT_INVALID : Byte = b'\x01'
+
+pub const PXMT_VERDICT_VALID : Byte = b'\x00'
+
+pub fn bytes_to_hex(Bytes) -> String
+
+pub fn compute_batch_digest_pure(Bytes) -> (UInt32, Bytes)
+
+pub fn count_open_fds() -> Int32
+
+pub fn encode_utf8_path(String) -> Bytes
+
+pub fn hex_to_bytes(String) -> Bytes
+
+pub fn monotonic_us() -> Int64
+
+pub fn open_pool(String, Bytes, Int32) -> Result[PxmtPool, PxmtError]
+
+pub fn pack_batch_jobs(Array[PxmtJob]) -> Result[Bytes, PxmtError]
+
+pub fn pid_is_alive(Int32) -> Bool
+
+pub fn pxmt_error_from_code(Int32) -> PxmtError
+
+pub fn sha256_bytes(Bytes) -> Bytes
+
+pub fn sha256_file(String) -> Result[Bytes, PxmtError]
+
+pub fn verify_batch_serial(Array[PxmtJob]) -> Result[PxmtBatchResult, PxmtError]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct PxmtBatchResult {
+  verdicts : Bytes
+  first_invalid : UInt32
+  digest : Bytes
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum PxmtError {
+  InvalidArg
+  BadBinPath
+  BadBinHash
+  SigchldPolicy
+  SpawnFailed
+  PoolClosed
+  BadBatchSize
+  BatchIdExhausted
+  BadJobLen
+  Timeout
+  Cancelled
+  WorkerDead
+  ProtocolError
+  IoError
+  OutOfMemory
+  UnsupportedBackend
+  UnknownError(Int32)
+}
+pub impl Show for PxmtError
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PxmtJob {
+  params : Bytes
+  roster : Bytes
+  message : Bytes
+  certificate : Bytes
+}
+
+pub struct PxmtPool {
+  mut handle : Int32
+  worker_count : Int32
+  bin_path : String
+  bin_sha256 : Bytes
+}
+pub fn PxmtPool::bin_path(Self) -> String
+pub fn PxmtPool::bin_sha256(Self) -> Bytes
+pub fn PxmtPool::cancel(Self) -> Result[Unit, PxmtError]
+pub fn PxmtPool::close(Self) -> Unit
+pub fn PxmtPool::closed() -> Self
+pub fn PxmtPool::is_alive(Self) -> Bool
+pub fn PxmtPool::reaped_count(Self) -> Int32
+pub fn PxmtPool::stale_discarded(Self) -> Int64
+pub fn PxmtPool::verify_batch(Self, Array[PxmtJob], Int64) -> Result[PxmtBatchResult, PxmtError]
+pub fn PxmtPool::worker_count(Self) -> Int32
+pub fn PxmtPool::worker_pid(Self, Int32) -> Int32
+
+// Type aliases
+
+// Traits

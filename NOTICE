@@ -1,0 +1,8 @@
+Pixels++
+Copyright 2026 Input Output Global, Inc.
+
+This product includes software licensed under the Apache License, Version 2.0.
+
+Third-Party Dependencies:
+- Supranational blst (v0.3.17), licensed under the Apache License, Version 2.0.
+  See https://github.com/supranational/blst

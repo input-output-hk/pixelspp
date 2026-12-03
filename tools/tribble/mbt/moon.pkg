@@ -1,0 +1,14 @@
+pkgtype(kind: "executable")
+
+supported_targets = "native"
+
+import {
+  "hoskinson/pixelspp_core" @core,
+  "hoskinson/pixelspp_custody" @custody,
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/env",
+}
+
+options(
+  "native-stub": [ "tribble_io_stub.c" ],
+)

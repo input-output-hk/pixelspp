@@ -1,0 +1,27 @@
+import {
+  "moonbitlang/core/encoding/utf8",
+}
+
+options(
+  "native-stub": [ "pxp_custody_posix.c" ],
+  // Test builds enable PXP_TEST_HOOKS for crash-barrier fault injection and
+  // /tmp/pxp-custody-test- scoped helpers. Production C11 object compilation
+  // omits -DPXP_TEST_HOOKS so zero fault hooks or test helpers are emitted.
+  "link": {
+    "native": {
+      "stub-cc-flags": "-std=c11 -O2 -Wall -Wextra -DPXP_TEST_HOOKS",
+    },
+  },
+  targets: {
+    "crypto_primitives.mbt": [ "native", "wasm", "wasm-gc", "js" ],
+    "types.mbt": [ "native", "wasm", "wasm-gc", "js" ],
+    "wire.mbt": [ "native", "wasm", "wasm-gc", "js" ],
+    "provider.mbt": [ "native", "wasm", "wasm-gc", "js" ],
+    "posix_storage.mbt": [ "native" ],
+    "posix_storage_nonnative.mbt": [ "wasm", "wasm-gc", "js" ],
+    "custody_engine.mbt": [ "native", "wasm", "wasm-gc", "js" ],
+    "test_provider_wbtest.mbt": [ "native" ],
+    "custody_crash_wbtest.mbt": [ "native" ],
+    "custody_test.mbt": [ "native", "wasm", "wasm-gc", "js" ],
+  },
+)

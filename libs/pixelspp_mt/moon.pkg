@@ -1,0 +1,28 @@
+pkgtype(kind: "library")
+
+import {
+  "moonbitlang/core/encoding/utf8",
+}
+
+options(
+  "native-stub": [
+    "csrc/pxmt_pool.c",
+    "csrc/pxmt_verify.c",
+    "csrc/pxmt_sha256.c",
+  ],
+  "link": {
+    "native": {
+      "stub-cc-flags": "-std=c11 -O2 -Wall -Wextra -fstack-protector-strong -D_FORTIFY_SOURCE=2 -ffunction-sections -fdata-sections -Icsrc -Icsrc/vendor_blst/include",
+      "cc-flags": "-O2 -fstack-protector-strong -ffunction-sections -fdata-sections",
+      "cc-link-flags": "-Lcsrc/vendor_blst -lblst_pub -Wl,--gc-sections",
+    },
+  },
+  targets: {
+    "types.mbt": [ "native", "wasm", "wasm-gc", "js" ],
+    "wire.mbt": [ "native", "wasm", "wasm-gc", "js" ],
+    "mt_native.mbt": [ "native" ],
+    "mt_portable.mbt": [ "wasm", "wasm-gc", "js" ],
+    "pxmt_portable_wbtest.mbt": [ "native", "wasm", "wasm-gc", "js" ],
+    "pxmt_wbtest.mbt": [ "native" ],
+  },
+)

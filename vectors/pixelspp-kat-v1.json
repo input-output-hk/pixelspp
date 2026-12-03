@@ -1,0 +1,3720 @@
+{
+  "schema": "pixelspp-kat-v1",
+  "fixtureSeed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "tests": [
+    {
+      "tcId": 10101,
+      "fixtureId": 10101,
+      "operation": "h1-xmd",
+      "comment": "Position zero in the bootstrap fixture.",
+      "flags": [
+        "known-answer",
+        "domain-separation"
+      ],
+      "inputs": {
+        "inputHex": "1f1645cc22eada0092db7758850299c5386d8b2989801341e267459ab96b287100000000",
+        "dstAscii": "PXP-V1-H1-BLS12381FR-XMD:SHA-256",
+        "outLen": 48
+      },
+      "expectedStatus": "KAT_OK",
+      "expectedOutputs": [
+        {
+          "name": "expanded",
+          "hex": "4c42839a5051a3ce95d4585af8c5bf1d4087a6c96792823b0a0deecf12420c977e9d2d9e720ab05303a0230c793db3ad"
+        },
+        {
+          "name": "scalar",
+          "hex": "5e172d2db22160ae97de4067bada5247ff6c394f0190c9419d9042d9a8e3bec0"
+        }
+      ],
+      "expectedDigest": "139d340525e0a2b320ce3a4268e62872d3daf427f2353c0bc9cb8766b93eb961"
+    },
+    {
+      "tcId": 10102,
+      "fixtureId": 10101,
+      "operation": "h3-xmd",
+      "comment": "Primitive-only framed message H3 expansion and scalar in bootstrap fixture.",
+      "flags": [
+        "known-answer",
+        "domain-separation"
+      ],
+      "inputs": {
+        "inputHex": "1f1645cc22eada0092db7758850299c5386d8b2989801341e267459ab96b2871ce346371880e0d5486191bfc094528dceaa3e615b82bf7a1c2f9f5699781b16100000000000000000000002021897205d01ab27f4c28b7e4af1c354c08c09a11219d0644aafa294f91abe699",
+        "dstAscii": "PXP-V1-H3-BLS12381FR-XMD:SHA-256",
+        "outLen": 48
+      },
+      "expectedStatus": "KAT_OK",
+      "expectedOutputs": [
+        {
+          "name": "expanded",
+          "hex": "135b68b03dbfdfeca33631079c5327cb6ab1e825c12b04f7bf4de8a4ccb72a988ac686b2fd681657756cb0060ae75545"
+        },
+        {
+          "name": "scalar",
+          "hex": "1469f45a36b1ef3fa4aa7ca642530960827cefe4407822e00f22e7ee6cc8275e"
+        }
+      ],
+      "expectedDigest": "e53b5fcd06d393ffb3ed19da3592a5e9f2be2ef0f5e938dfeb8630b7a966b43a"
+    },
+    {
+      "tcId": 10103,
+      "fixtureId": 10101,
+      "operation": "h2-hash-to-g1",
+      "comment": "Bootstrap H2 128-byte XMD expansion and compressed G1 point.",
+      "flags": [
+        "known-answer",
+        "domain-separation"
+      ],
+      "inputs": {
+        "inputHex": "1f1645cc22eada0092db7758850299c5386d8b2989801341e267459ab96b2871ae9caa0c6617492739cffa66fe83b55205863716458be0c750164dbbedd7209b9c775446f89f90d92fb6722d3404c7211482566ebfac0fb4636498553c45fe893b6996aaf2ed0f63783dca0d7a54aeeb6f298fab786f58f64fec17a1e0433449",
+        "dstAscii": "PXP-V1-H2-BLS12381G1_XMD:SHA-256_SSWU_RO_",
+        "outLen": 128
+      },
+      "expectedStatus": "KAT_OK",
+      "expectedOutputs": [
+        {
+          "name": "expanded",
+          "hex": "327ecd00d23cc44066de1c6373a6590e9e6024563878dce05b1bf395ebea5b74ec6d418b728996d67710a4a37e680e6e7d900a03a873b90860ee4c6dafb9e91aa256e544f072b7d94c5942cc16b7b88fe736c626bed19bd9eca483f7c569973656b9022cca98205fe79a01d3a9280086b37383ff5a69e88b7639d34ca71ada21"
+        },
+        {
+          "name": "point",
+          "hex": "8c8f03450452b8d384dfac28164d2d12d781319fcd30ec4849810f3045c479b81f13ed04d888a5c08812de94aa0b7ffe"
+        }
+      ],
+      "expectedDigest": "6d0aafa7c1302c303287cc3dd1a04888dbefb4dcda22bbf71ece1e5b48ddef50"
+    },
+    {
+      "tcId": 10104,
+      "fixtureId": 10101,
+      "operation": "xmd-sha256",
+      "comment": "RFC 9380 expand_message_xmd with empty input under H1 DST.",
+      "flags": [
+        "known-answer",
+        "edge-case"
+      ],
+      "inputs": {
+        "inputHex": "",
+        "dstAscii": "PXP-V1-H1-BLS12381FR-XMD:SHA-256",
+        "outLen": 48
+      },
+      "expectedStatus": "KAT_OK",
+      "expectedOutputs": [
+        {
+          "name": "expanded",
+          "hex": "e753a5b5d3bc76e5fb2b0d3dada66eff22b8e9e63c9241b159250f7aad5148d99b8104d573af6deb3d3d768ea9a314bb"
+        }
+      ],
+      "expectedDigest": "a90eab350b21fc4601c3deaba08a6d11baf137a71b405fcbba2d6656312ed5fa"
+    },
+    {
+      "tcId": 10105,
+      "fixtureId": 10101,
+      "operation": "xmd-sha256",
+      "comment": "RFC 9380 oversize 256-byte DST hashing rule.",
+      "flags": [
+        "known-answer",
+        "edge-case",
+        "domain-separation"
+      ],
+      "inputs": {
+        "inputHex": "1f1645cc22eada0092db7758850299c5386d8b2989801341e267459ab96b287100000000",
+        "dstHex": "41414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141",
+        "outLen": 48
+      },
+      "expectedStatus": "KAT_OK",
+      "expectedOutputs": [
+        {
+          "name": "expanded",
+          "hex": "21fd531be0752c5793cbfe1143f094ae537f8614527997fc842186bf183b17464c30c9ecb71a99903d481a42ac86e6e7"
+        }
+      ],
+      "expectedDigest": "4a29fef2c5cb1250aec5e9e83c8bf237e613cc9666df6c58950a7cda995d71ab"
+    },
+    {
+      "tcId": 10201,
+      "fixtureId": 10201,
+      "operation": "fr-reduce-48",
+      "comment": "48-byte big-endian scalar reduction mod r for zero.",
+      "flags": [
+        "known-answer",
+        "scalar-arithmetic"
+      ],
+      "inputs": {
+        "inputHex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expectedStatus": "KAT_OK",
+      "expectedOutputs": [
+        {
+          "name": "scalar",
+          "hex": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "expectedDigest": "d7d84d920c23469af1889296275ab2465034eedc8a365bbbe17fa47cd19ac072"
+    },
+    {
+      "tcId": 10202,
+      "fixtureId": 10201,
+      "operation": "fr-reduce-48",
+      "comment": "48-byte big-endian scalar reduction mod r for one.",
+      "flags": [
+        "known-answer",
+        "scalar-arithmetic"
+      ],
+      "inputs": {
+        "inputHex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "expectedStatus": "KAT_OK",
+      "expectedOutputs": [
+        {
+          "name": "scalar",
+          "hex": "0000000000000000000000000000000000000000000000000000000000000001"
+        }
+      ],
+      "expectedDigest": "1c9f661029bda8f50a169b3a73ead1f93b83640d071fed77131223cd44f51fd7"
+    },
+    {
+      "tcId": 10203,
+      "fixtureId": 10201,
+      "operation": "fr-reduce-48",
+      "comment": "48-byte big-endian scalar reduction mod r for r-minus-1.",
+      "flags": [
+        "known-answer",
+        "scalar-arithmetic"
+      ],
+      "inputs": {
+        "inputHex": "0000000000000000000000000000000073eda753299d7d483339d80809a1d80553bda402fffe5bfeffffffff00000000"
+      },
+      "expectedStatus": "KAT_OK",
+      "expectedOutputs": [
+        {
+          "name": "scalar",
+          "hex": "73eda753299d7d483339d80809a1d80553bda402fffe5bfeffffffff00000000"
+        }
+      ],
+      "expectedDigest": "8287f2dc1a24bd911a418779e98c0dbc0fbb3f857f51bb2cc22fa58478e9f4d5"
+    },
+    {
+      "tcId": 10204,
+      "fixtureId": 10201,
+      "operation": "fr-reduce-48",
+      "comment": "48-byte big-endian scalar reduction mod r for r.",
+      "flags": [
+        "known-answer",
+        "scalar-arithmetic"
+      ],
+      "inputs": {
+        "inputHex": "0000000000000000000000000000000073eda753299d7d483339d80809a1d80553bda402fffe5bfeffffffff00000001"
+      },
+      "expectedStatus": "KAT_OK",
+      "expectedOutputs": [
+        {
+          "name": "scalar",
+          "hex": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "expectedDigest": "73c464ec49648b91ab864e5ca9a3f54357005b5130c32f7fda36fe7429f3cdb5"
+    },
+    {
+      "tcId": 10205,
+      "fixtureId": 10201,
+      "operation": "fr-reduce-48",
+      "comment": "48-byte big-endian scalar reduction mod r for r-plus-1.",
+      "flags": [
+        "known-answer",
+        "scalar-arithmetic"
+      ],
+      "inputs": {
+        "inputHex": "0000000000000000000000000000000073eda753299d7d483339d80809a1d80553bda402fffe5bfeffffffff00000002"
+      },
+      "expectedStatus": "KAT_OK",
+      "expectedOutputs": [
+        {
+          "name": "scalar",
+          "hex": "0000000000000000000000000000000000000000000000000000000000000001"
+        }
+      ],
+      "expectedDigest": "d0153a40a9dc5c81710d2928f113dfd339897e957abccdd6e980652726af7cf0"
+    },
+    {
+      "tcId": 10206,
+      "fixtureId": 10201,
+      "operation": "fr-reduce-48",
+      "comment": "48-byte big-endian scalar reduction mod r for all-ones-384.",
+      "flags": [
+        "known-answer",
+        "scalar-arithmetic"
+      ],
+      "inputs": {
+        "inputHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "expectedStatus": "KAT_OK",
+      "expectedOutputs": [
+        {
+          "name": "scalar",
+          "hex": "2dbeaf1fd4843acb7abbe5687369510a9277efb8ac0a600dcf2ab21bf81f712c"
+        }
+      ],
+      "expectedDigest": "310b1fd9311d6d12485d2a1e5016595b10b43d23352b78601d1e7f09a63f3b5e"
+    },
+    {
+      "tcId": 10301,
+      "fixtureId": 10301,
+      "operation": "g1-roundtrip",
+      "comment": "Canonical compressed round-trip for G1 generator.",
+      "flags": [
+        "known-answer",
+        "point-encoding"
+      ],
+      "inputs": {
+        "pointHex": "97f1d3a73197d7942695638c4fa9ac0fc3688c4f9774b905a14e3a3f171bac586c55e83ff97a1aeffb3af00adb22c6bb"
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "point",
+          "hex": "97f1d3a73197d7942695638c4fa9ac0fc3688c4f9774b905a14e3a3f171bac586c55e83ff97a1aeffb3af00adb22c6bb"
+        }
+      ],
+      "expectedDigest": "f027b9d7bf37f7fd525bc6b3e340c95d160a5dbaa43e5fcf81e9e132d1e8869c"
+    },
+    {
+      "tcId": 10302,
+      "fixtureId": 10301,
+      "operation": "g1-roundtrip",
+      "comment": "Canonical compressed round-trip for negative G1 generator.",
+      "flags": [
+        "known-answer",
+        "point-encoding"
+      ],
+      "inputs": {
+        "pointHex": "b7f1d3a73197d7942695638c4fa9ac0fc3688c4f9774b905a14e3a3f171bac586c55e83ff97a1aeffb3af00adb22c6bb"
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "point",
+          "hex": "b7f1d3a73197d7942695638c4fa9ac0fc3688c4f9774b905a14e3a3f171bac586c55e83ff97a1aeffb3af00adb22c6bb"
+        }
+      ],
+      "expectedDigest": "c85e31bd1efd9efd695f77f0ba1c9aba2060c7bbe2e9791d9ef8178986d060f6"
+    },
+    {
+      "tcId": 10303,
+      "fixtureId": 10301,
+      "operation": "g2-roundtrip",
+      "comment": "Canonical compressed round-trip for G2 generator.",
+      "flags": [
+        "known-answer",
+        "point-encoding"
+      ],
+      "inputs": {
+        "pointHex": "93e02b6052719f607dacd3a088274f65596bd0d09920b61ab5da61bbdc7f5049334cf11213945d57e5ac7d055d042b7e024aa2b2f08f0a91260805272dc51051c6e47ad4fa403b02b4510b647ae3d1770bac0326a805bbefd48056c8c121bdb8"
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "point",
+          "hex": "93e02b6052719f607dacd3a088274f65596bd0d09920b61ab5da61bbdc7f5049334cf11213945d57e5ac7d055d042b7e024aa2b2f08f0a91260805272dc51051c6e47ad4fa403b02b4510b647ae3d1770bac0326a805bbefd48056c8c121bdb8"
+        }
+      ],
+      "expectedDigest": "01bb7e2a50aed4875aff66cc16c963921f656f9a68cb75895ff7c207a6e112dd"
+    },
+    {
+      "tcId": 10304,
+      "fixtureId": 10301,
+      "operation": "g2-roundtrip",
+      "comment": "Canonical compressed round-trip for negative G2 generator.",
+      "flags": [
+        "known-answer",
+        "point-encoding"
+      ],
+      "inputs": {
+        "pointHex": "b3e02b6052719f607dacd3a088274f65596bd0d09920b61ab5da61bbdc7f5049334cf11213945d57e5ac7d055d042b7e024aa2b2f08f0a91260805272dc51051c6e47ad4fa403b02b4510b647ae3d1770bac0326a805bbefd48056c8c121bdb8"
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "point",
+          "hex": "b3e02b6052719f607dacd3a088274f65596bd0d09920b61ab5da61bbdc7f5049334cf11213945d57e5ac7d055d042b7e024aa2b2f08f0a91260805272dc51051c6e47ad4fa403b02b4510b647ae3d1770bac0326a805bbefd48056c8c121bdb8"
+        }
+      ],
+      "expectedDigest": "cf52b54c8582aa4491619600a9de64af9bf8e4e94662fe0caa5ae5332b648f6f"
+    },
+    {
+      "tcId": 10401,
+      "fixtureId": 10401,
+      "operation": "g1-admit",
+      "comment": "Reject malformed G1 encoding (compression-flag-clear).",
+      "flags": [
+        "negative-conformance",
+        "point-encoding"
+      ],
+      "inputs": {
+        "pointHex": "17f1d3a73197d7942695638c4fa9ac0fc3688c4f9774b905a14e3a3f171bac586c55e83ff97a1aeffb3af00adb22c6bb"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "97383df5ede0e6898aed07166d24af882fa769e9755d529b9ad762744e8e32a4"
+    },
+    {
+      "tcId": 10402,
+      "fixtureId": 10401,
+      "operation": "g1-admit",
+      "comment": "Reject malformed G1 encoding (uncompressed-96-bytes).",
+      "flags": [
+        "negative-conformance",
+        "point-encoding"
+      ],
+      "inputs": {
+        "pointHex": "17f1d3a73197d7942695638c4fa9ac0fc3688c4f9774b905a14e3a3f171bac586c55e83ff97a1aeffb3af00adb22c6bb000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "8c0030dcb143e03a7fefde693600f53d428a91ca666464da95c807502c9531d8"
+    },
+    {
+      "tcId": 10403,
+      "fixtureId": 10401,
+      "operation": "g1-admit",
+      "comment": "Reject malformed G1 encoding (sign-bit-on-infinity).",
+      "flags": [
+        "negative-conformance",
+        "point-encoding"
+      ],
+      "inputs": {
+        "pointHex": "e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "a21442ce10fecb77fe2aa611e30c7c4a44494ec6a2eb97a4eadd94f8e7365f07"
+    },
+    {
+      "tcId": 10404,
+      "fixtureId": 10401,
+      "operation": "g1-admit",
+      "comment": "Reject malformed G1 encoding (nonzero-infinity-payload).",
+      "flags": [
+        "negative-conformance",
+        "point-encoding"
+      ],
+      "inputs": {
+        "pointHex": "c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "98065ad13e62d7227af382db73c5e91a60449404165dc6d7bb30795e023553c2"
+    },
+    {
+      "tcId": 10405,
+      "fixtureId": 10401,
+      "operation": "g1-admit",
+      "comment": "Reject malformed G1 encoding (x-equals-p).",
+      "flags": [
+        "negative-conformance",
+        "point-encoding"
+      ],
+      "inputs": {
+        "pointHex": "9a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaaab"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "13d2464259c2464bbd4fa154a077dd9202b39670c36eeb517fc511cb96d82ab8"
+    },
+    {
+      "tcId": 10406,
+      "fixtureId": 10401,
+      "operation": "g1-admit",
+      "comment": "Reject malformed G1 encoding (x-equals-p-plus-1).",
+      "flags": [
+        "negative-conformance",
+        "point-encoding"
+      ],
+      "inputs": {
+        "pointHex": "9a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaaac"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "123bd568807c5547b6383d0597e0740abefa22ba4bc263496f7566abb7f21bd0"
+    },
+    {
+      "tcId": 10407,
+      "fixtureId": 10401,
+      "operation": "g1-admit",
+      "comment": "Reject malformed G1 encoding (off-curve-x).",
+      "flags": [
+        "negative-conformance",
+        "point-encoding"
+      ],
+      "inputs": {
+        "pointHex": "800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "4bbef1009db8621caed65f5367f8cda8f8645a4c824cca74c90b6ba7209f645d"
+    },
+    {
+      "tcId": 10408,
+      "fixtureId": 10401,
+      "operation": "g1-admit",
+      "comment": "Reject malformed G1 encoding (trailing-byte).",
+      "flags": [
+        "negative-conformance",
+        "point-encoding"
+      ],
+      "inputs": {
+        "pointHex": "97f1d3a73197d7942695638c4fa9ac0fc3688c4f9774b905a14e3a3f171bac586c55e83ff97a1aeffb3af00adb22c6bb00"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "78a27515fb1b225a16cf8e61ea8b2d513f2a5ff576b799dc8cec45d89641caff"
+    },
+    {
+      "tcId": 10409,
+      "fixtureId": 10401,
+      "operation": "g2-admit",
+      "comment": "Reject malformed G2 encoding (compression-flag-clear).",
+      "flags": [
+        "negative-conformance",
+        "point-encoding"
+      ],
+      "inputs": {
+        "pointHex": "13e02b6052719f607dacd3a088274f65596bd0d09920b61ab5da61bbdc7f5049334cf11213945d57e5ac7d055d042b7e024aa2b2f08f0a91260805272dc51051c6e47ad4fa403b02b4510b647ae3d1770bac0326a805bbefd48056c8c121bdb8"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "1d3a87b0ac022f9e22b4162ea74383ba1a07a1d23440af3180d5eef1511a7237"
+    },
+    {
+      "tcId": 10410,
+      "fixtureId": 10401,
+      "operation": "g2-admit",
+      "comment": "Reject malformed G2 encoding (uncompressed-192-bytes).",
+      "flags": [
+        "negative-conformance",
+        "point-encoding"
+      ],
+      "inputs": {
+        "pointHex": "13e02b6052719f607dacd3a088274f65596bd0d09920b61ab5da61bbdc7f5049334cf11213945d57e5ac7d055d042b7e024aa2b2f08f0a91260805272dc51051c6e47ad4fa403b02b4510b647ae3d1770bac0326a805bbefd48056c8c121bdb8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "42fd1a45f5a71041df1e92249f0d1982407f60911debea807f38a23f2557c308"
+    },
+    {
+      "tcId": 10411,
+      "fixtureId": 10401,
+      "operation": "g2-admit",
+      "comment": "Reject malformed G2 encoding (sign-bit-on-infinity).",
+      "flags": [
+        "negative-conformance",
+        "point-encoding"
+      ],
+      "inputs": {
+        "pointHex": "e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "954993581e4c5fe044a0e90c7807c8376b9e275037352812d01bf4577c88025b"
+    },
+    {
+      "tcId": 10412,
+      "fixtureId": 10401,
+      "operation": "g2-admit",
+      "comment": "Reject malformed G2 encoding (nonzero-infinity-payload).",
+      "flags": [
+        "negative-conformance",
+        "point-encoding"
+      ],
+      "inputs": {
+        "pointHex": "c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "23703ed2b1a5aaa5a1ce826593b4176846a28cdc5b554de56815d1aa94b89eda"
+    },
+    {
+      "tcId": 10413,
+      "fixtureId": 10401,
+      "operation": "g2-admit",
+      "comment": "Reject malformed G2 encoding (x-c1-equals-p).",
+      "flags": [
+        "negative-conformance",
+        "point-encoding"
+      ],
+      "inputs": {
+        "pointHex": "9a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaaab000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "0d26eecc8c71ede6c0c7a189daaab1978fda115220bfee346c1966fbebcbd156"
+    },
+    {
+      "tcId": 10414,
+      "fixtureId": 10401,
+      "operation": "g2-admit",
+      "comment": "Reject malformed G2 encoding (x-c1-equals-p-plus-1).",
+      "flags": [
+        "negative-conformance",
+        "point-encoding"
+      ],
+      "inputs": {
+        "pointHex": "9a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaaac000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "e55c28d954b2013f315bee2c223f80fff2a2b0cb5ada2c5459397e26d0214abc"
+    },
+    {
+      "tcId": 10415,
+      "fixtureId": 10401,
+      "operation": "g2-admit",
+      "comment": "Reject malformed G2 encoding (off-curve-x).",
+      "flags": [
+        "negative-conformance",
+        "point-encoding"
+      ],
+      "inputs": {
+        "pointHex": "800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "444faa5e5c32be54456ae3c6320b0a9812f47e3282c3cdec0869753f92d3fdfc"
+    },
+    {
+      "tcId": 10416,
+      "fixtureId": 10401,
+      "operation": "g2-admit",
+      "comment": "Reject malformed G2 encoding (trailing-byte).",
+      "flags": [
+        "negative-conformance",
+        "point-encoding"
+      ],
+      "inputs": {
+        "pointHex": "93e02b6052719f607dacd3a088274f65596bd0d09920b61ab5da61bbdc7f5049334cf11213945d57e5ac7d055d042b7e024aa2b2f08f0a91260805272dc51051c6e47ad4fa403b02b4510b647ae3d1770bac0326a805bbefd48056c8c121bdb800"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "627021d60cfde9cb424571cb571123790e0c428936bb9f3fcd79b91b496b49c7"
+    },
+    {
+      "tcId": 10501,
+      "fixtureId": 10501,
+      "operation": "g1-admit",
+      "comment": "Reject canonical G1 infinity at protocol admission.",
+      "flags": [
+        "negative-conformance",
+        "subgroup-check"
+      ],
+      "inputs": {
+        "pointHex": "c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "5ffebee46ca8b537f3faf74298f26d2ac66a201c9160514b4ee7ea8508b9a02d"
+    },
+    {
+      "tcId": 10502,
+      "fixtureId": 10501,
+      "operation": "g2-admit",
+      "comment": "Reject canonical G2 infinity at protocol admission.",
+      "flags": [
+        "negative-conformance",
+        "subgroup-check"
+      ],
+      "inputs": {
+        "pointHex": "c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "f423bec8dd8a8608ed9b2e002746039f816b769305f68d4ae9a9f20c8081d586"
+    },
+    {
+      "tcId": 10503,
+      "fixtureId": 10501,
+      "operation": "g1-admit",
+      "comment": "Reject non-subgroup on-curve G1 torsion point x=0 at protocol admission.",
+      "flags": [
+        "negative-conformance",
+        "subgroup-check"
+      ],
+      "inputs": {
+        "pointHex": "800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "ea8b572a1d55c118d2a530431818a8ac0ec2b037118ae4e73601b7978c0d7c98"
+    },
+    {
+      "tcId": 10504,
+      "fixtureId": 10501,
+      "operation": "g2-admit",
+      "comment": "Reject non-subgroup on-curve G2 torsion point x=2+0u at protocol admission.",
+      "flags": [
+        "negative-conformance",
+        "subgroup-check"
+      ],
+      "inputs": {
+        "pointHex": "800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "188316774dfc7c62f8cabb9cd69e009db047dfc5cef328a7e985056d06f335a5"
+    },
+    {
+      "tcId": 10601,
+      "fixtureId": 10101,
+      "operation": "bloom-draw",
+      "comment": "Bootstrap Bloom draw selector 0 attempt 0 -> pos 420.",
+      "flags": [
+        "known-answer",
+        "bloom-filter"
+      ],
+      "inputs": {
+        "saltHex": "4de0210332ade23e62b86e10cb87559795fcfc3339379e763dc345390c3c3bdb",
+        "ell": 480,
+        "selector": 0,
+        "attempt": 0,
+        "tagHex": "1f1645cc22eada0092db7758850299c5386d8b2989801341e267459ab96b2871ce346371880e0d5486191bfc094528dceaa3e615b82bf7a1c2f9f5699781b16100000000000000000000002021897205d01ab27f4c28b7e4af1c354c08c09a11219d0644aafa294f91abe699"
+      },
+      "expectedStatus": "KAT_OK",
+      "expectedOutputs": [
+        {
+          "name": "draw",
+          "hex": "98a9882f52deef36ef4913b5d60c9b61c416b6b19fd355aa0a3ca2377dbce044"
+        },
+        {
+          "name": "position",
+          "hex": "000001a4"
+        }
+      ],
+      "expectedDigest": "cfd7c8c3bf0b0dc1951b3ce7bee093689df7de0ef41caa9f6a91520fc7bd65da"
+    },
+    {
+      "tcId": 10602,
+      "fixtureId": 10101,
+      "operation": "bloom-draw",
+      "comment": "Bootstrap Bloom draw selector 3 attempt 0 -> pos 437.",
+      "flags": [
+        "known-answer",
+        "bloom-filter"
+      ],
+      "inputs": {
+        "saltHex": "4de0210332ade23e62b86e10cb87559795fcfc3339379e763dc345390c3c3bdb",
+        "ell": 480,
+        "selector": 3,
+        "attempt": 0,
+        "tagHex": "1f1645cc22eada0092db7758850299c5386d8b2989801341e267459ab96b2871ce346371880e0d5486191bfc094528dceaa3e615b82bf7a1c2f9f5699781b16100000000000000000000002021897205d01ab27f4c28b7e4af1c354c08c09a11219d0644aafa294f91abe699"
+      },
+      "expectedStatus": "KAT_OK",
+      "expectedOutputs": [
+        {
+          "name": "draw",
+          "hex": "9788ac875f845f4739c73097cf569d922a34107e39db7f0324a5a9437e9582f5"
+        },
+        {
+          "name": "position",
+          "hex": "000001b5"
+        }
+      ],
+      "expectedDigest": "225469374a2456650fc7d8c8564f8c915eda23ef71e270964f63d03edfba9f00"
+    },
+    {
+      "tcId": 10603,
+      "fixtureId": 10101,
+      "operation": "bloom-draw",
+      "comment": "Bootstrap Bloom draw selector 3 attempt 1 framing -> residue 2.",
+      "flags": [
+        "known-answer",
+        "bloom-filter"
+      ],
+      "inputs": {
+        "saltHex": "4de0210332ade23e62b86e10cb87559795fcfc3339379e763dc345390c3c3bdb",
+        "ell": 480,
+        "selector": 3,
+        "attempt": 1,
+        "tagHex": "1f1645cc22eada0092db7758850299c5386d8b2989801341e267459ab96b2871ce346371880e0d5486191bfc094528dceaa3e615b82bf7a1c2f9f5699781b16100000000000000000000002021897205d01ab27f4c28b7e4af1c354c08c09a11219d0644aafa294f91abe699"
+      },
+      "expectedStatus": "KAT_OK",
+      "expectedOutputs": [
+        {
+          "name": "draw",
+          "hex": "9b128664c53baaf16a36a8da50b730037ed23aa8fcb99fec02e037ee762afd02"
+        },
+        {
+          "name": "position",
+          "hex": "00000002"
+        }
+      ],
+      "expectedDigest": "e222d38f93092236ac700edf0f4231d276d924c8bdaf31b905ca60c0ece7c260"
+    },
+    {
+      "tcId": 10604,
+      "fixtureId": 10101,
+      "operation": "bloom-draw",
+      "comment": "Slot-tag u64(1)||u64(7) Bloom draw selector 0 attempt 0.",
+      "flags": [
+        "known-answer",
+        "bloom-filter"
+      ],
+      "inputs": {
+        "saltHex": "4de0210332ade23e62b86e10cb87559795fcfc3339379e763dc345390c3c3bdb",
+        "ell": 480,
+        "selector": 0,
+        "attempt": 0,
+        "tagHex": "00000000000000010000000000000007"
+      },
+      "expectedStatus": "KAT_OK",
+      "expectedOutputs": [
+        {
+          "name": "draw",
+          "hex": "0dd29295c614930905f628683bad8bca36f76bfa204fdee31ef512d47f60cab4"
+        },
+        {
+          "name": "position",
+          "hex": "000001d4"
+        }
+      ],
+      "expectedDigest": "d18cdb22a1e0216db1910e67833254f0b4908e84db9068b23114b580dfed28da"
+    },
+    {
+      "tcId": 10605,
+      "fixtureId": 10101,
+      "operation": "bloom-eval-all",
+      "comment": "k=16 first message ordinal (0) with repeated Bloom positions preserved.",
+      "flags": [
+        "known-answer",
+        "bloom-filter"
+      ],
+      "inputs": {
+        "saltHex": "4de0210332ade23e62b86e10cb87559795fcfc3339379e763dc345390c3c3bdb",
+        "ell": 480,
+        "k": 16,
+        "messageOrdinal": 0,
+        "tagHex": "1f1645cc22eada0092db7758850299c5386d8b2989801341e267459ab96b2871ce346371880e0d5486191bfc094528dceaa3e615b82bf7a1c2f9f5699781b16100000000000000000000002021897205d01ab27f4c28b7e4af1c354c08c09a11219d0644aafa294f91abe699"
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "positions",
+          "hex": "000001a4000000e20000005d000001b50000001d0000005e000000fc000001720000012f000001a30000010100000101000001850000012c000001210000004a"
+        },
+        {
+          "name": "draws-sha256",
+          "hex": "c6044e17bc98ffb5bd7af03e2f8a4b876e12ba45cfecaddbbac97548a5c5407a"
+        }
+      ],
+      "expectedDigest": "f705ef736b79bd6a2e7c76c52f57dcfdbfe71ef24e1584d09d54aed4ee1ca93c"
+    },
+    {
+      "tcId": 10701,
+      "fixtureId": 10701,
+      "operation": "bloom-rejection-draw",
+      "comment": "Bloom rejection threshold (zero-accepted) at ell=480.",
+      "flags": [
+        "known-answer",
+        "bloom-filter"
+      ],
+      "inputs": {
+        "ell": 480,
+        "ceilingHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00",
+        "injectedDrawsHex": [
+          "0000000000000000000000000000000000000000000000000000000000000000"
+        ],
+        "drawCount": 1
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "position",
+          "hex": "00000000"
+        }
+      ],
+      "expectedDigest": "86b36f8fa3e107211bae8df9649cc2a0ca1d11d492d85dae22a3283184771e76"
+    },
+    {
+      "tcId": 10702,
+      "fixtureId": 10701,
+      "operation": "bloom-rejection-draw",
+      "comment": "Bloom rejection threshold (ceiling-minus-1-accepted) at ell=480.",
+      "flags": [
+        "known-answer",
+        "bloom-filter"
+      ],
+      "inputs": {
+        "ell": 480,
+        "ceilingHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00",
+        "injectedDrawsHex": [
+          "fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeff"
+        ],
+        "drawCount": 1
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "position",
+          "hex": "000001df"
+        }
+      ],
+      "expectedDigest": "dc4fdba75fea0c4f6d90094592a6b23fed5b579351d5359940abd2551bf17633"
+    },
+    {
+      "tcId": 10703,
+      "fixtureId": 10701,
+      "operation": "bloom-rejection-draw",
+      "comment": "Bloom rejection threshold (ceiling-rejected-then-zero) at ell=480.",
+      "flags": [
+        "known-answer",
+        "bloom-filter"
+      ],
+      "inputs": {
+        "ell": 480,
+        "ceilingHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00",
+        "injectedDrawsHex": [
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00",
+          "0000000000000000000000000000000000000000000000000000000000000000"
+        ],
+        "drawCount": 2
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "position",
+          "hex": "00000000"
+        }
+      ],
+      "expectedDigest": "e149bfdb1c32c43279f8f2a8f8d158f8f3987b683ec307f10cf7f3e33dccb331"
+    },
+    {
+      "tcId": 10704,
+      "fixtureId": 10701,
+      "operation": "bloom-rejection-draw",
+      "comment": "Bloom rejection threshold (max-u256-rejected-then-ceiling-minus-1) at ell=480.",
+      "flags": [
+        "known-answer",
+        "bloom-filter"
+      ],
+      "inputs": {
+        "ell": 480,
+        "ceilingHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00",
+        "injectedDrawsHex": [
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeff"
+        ],
+        "drawCount": 2
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "position",
+          "hex": "000001df"
+        }
+      ],
+      "expectedDigest": "d1ce5cd78be5877b88d8781d92ae2373b78b09cb2ec4ac4f51b1a533e6ccde11"
+    },
+    {
+      "tcId": 10705,
+      "fixtureId": 10701,
+      "operation": "bloom-rejection-draw",
+      "comment": "Bloom rejection threshold (127-rejects-then-zero) at ell=480.",
+      "flags": [
+        "known-answer",
+        "bloom-filter"
+      ],
+      "inputs": {
+        "ell": 480,
+        "ceilingHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00",
+        "injectedDrawsHex": [
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00"
+        ],
+        "drawCount": 128
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "position",
+          "hex": "00000000"
+        }
+      ],
+      "expectedDigest": "f6a46669a43daab873d508b21c3efed6a0e5cc6b96286ec0da03437fbe63c7ae"
+    },
+    {
+      "tcId": 10706,
+      "fixtureId": 10701,
+      "operation": "bloom-rejection-draw",
+      "comment": "Bloom rejection threshold (128-rejects-hash-failure) at ell=480.",
+      "flags": [
+        "negative-conformance",
+        "bloom-filter"
+      ],
+      "inputs": {
+        "ell": 480,
+        "ceilingHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00",
+        "injectedDrawsHex": [
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00"
+        ],
+        "drawCount": 128
+      },
+      "expectedStatus": "PXP_HASH_FAILURE",
+      "expectedOutputs": [],
+      "expectedDigest": "aaa15b962b4db67754981fdf547ade8ae69a7c654e69f3fad43db1be2b5c4e98"
+    },
+    {
+      "tcId": 10801,
+      "fixtureId": 10801,
+      "operation": "bitmap-encode",
+      "comment": "LSB-first bitmap at ell=14380 with bits 0, 7, 8 set (prefix 8101).",
+      "flags": [
+        "known-answer",
+        "bitmap-encoding"
+      ],
+      "inputs": {
+        "ell": 14380,
+        "setBits": [
+          0,
+          7,
+          8
+        ]
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "prefix",
+          "hex": "8101"
+        },
+        {
+          "name": "bitmap-sha256",
+          "hex": "687e2aa3cb5a2e711813579337af79d4b4b6981741cc03f0e17308b5987f48e4"
+        }
+      ],
+      "expectedDigest": "93ec5d3e28b34790e9ed7233f7d968cf6b96520d48791df1bbdfcb9c558bfbbd"
+    },
+    {
+      "tcId": 10802,
+      "fixtureId": 10801,
+      "operation": "bitmap-encode",
+      "comment": "LSB-first bitmap at ell=14380 with bit 14379 set (final byte 08).",
+      "flags": [
+        "known-answer",
+        "bitmap-encoding"
+      ],
+      "inputs": {
+        "ell": 14380,
+        "setBits": [
+          14379
+        ]
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "last-byte",
+          "hex": "08"
+        },
+        {
+          "name": "bitmap-sha256",
+          "hex": "acfe0b9d928db9c2251314297ecaf7a65406d1e61cbd7e6ae7086da83890b7db"
+        }
+      ],
+      "expectedDigest": "06edab18fd738c6eeff78ab7d038c7cea3eec96dd1c292c680025f982cdd2292"
+    },
+    {
+      "tcId": 10803,
+      "fixtureId": 10801,
+      "operation": "bitmap-validate",
+      "comment": "Reject nonzero reserved padding bit 0x10 at ell=14380.",
+      "flags": [
+        "negative-conformance",
+        "bitmap-encoding"
+      ],
+      "inputs": {
+        "ell": 14380,
+        "bitmapLen": 1798,
+        "finalByteHex": "10"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "a83ef1fce77b82ed8bc68685690001ee4999f9457fd1d96e0825514dd103dfa3"
+    },
+    {
+      "tcId": 10804,
+      "fixtureId": 10801,
+      "operation": "bitmap-validate",
+      "comment": "Reject nonzero reserved padding bit 0x20 at ell=14380.",
+      "flags": [
+        "negative-conformance",
+        "bitmap-encoding"
+      ],
+      "inputs": {
+        "ell": 14380,
+        "bitmapLen": 1798,
+        "finalByteHex": "20"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "91426be4db26f969bc30d7fbe068ff6319ba2fd09df267566b0314973d9ffd15"
+    },
+    {
+      "tcId": 10805,
+      "fixtureId": 10801,
+      "operation": "bitmap-validate",
+      "comment": "Reject nonzero reserved padding bit 0x40 at ell=14380.",
+      "flags": [
+        "negative-conformance",
+        "bitmap-encoding"
+      ],
+      "inputs": {
+        "ell": 14380,
+        "bitmapLen": 1798,
+        "finalByteHex": "40"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "169b4936d25d9e240f0b2fb1aad15679c2ec8d274956d3e9a4b76702905c2912"
+    },
+    {
+      "tcId": 10806,
+      "fixtureId": 10801,
+      "operation": "bitmap-validate",
+      "comment": "Reject nonzero reserved padding bit 0x80 at ell=14380.",
+      "flags": [
+        "negative-conformance",
+        "bitmap-encoding"
+      ],
+      "inputs": {
+        "ell": 14380,
+        "bitmapLen": 1798,
+        "finalByteHex": "80"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "82d80ca3c77f64787f185995c99f61e5a24e43a6cb53a25f70f7dff4e2b1e964"
+    },
+    {
+      "tcId": 10901,
+      "fixtureId": 10101,
+      "operation": "setup-bases",
+      "comment": "Transparently derived G1 bases h, h0, h1, h2 for bootstrap fixture 10101.",
+      "flags": [
+        "known-answer",
+        "transparent-setup"
+      ],
+      "inputs": {
+        "paramsHex": "50585031008cf106e7da36d830e19607bece8e291c0d21413dcc652f54123f13778ad689c90000000000000001000001e004000000040000000000000000ce6224e3dc76a210301219b82f2d787ef47c88fa51bc252bcea9bdcd50163ba012935b91cd593e65ef006176aa501c80c5a0ff40ae7fd908eddac45a9cf5df8d",
+        "ppidHex": "1f1645cc22eada0092db7758850299c5386d8b2989801341e267459ab96b2871"
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "h",
+          "hex": "90114c8a5df5d006e510e3bc63de14d991c5e05b28160e0269b87198d1fdc3598832f880e23f4c54215b2769da5dd1c9"
+        },
+        {
+          "name": "h0",
+          "hex": "a34a2a85ed07e0c320e7a5aaceb40a083598956e7fb84489c5b6fe98aa6145a845ba1938aeb65deb43d6c495eee348f1"
+        },
+        {
+          "name": "h1",
+          "hex": "b34430aaf4df071218a4917e9f5da7376d1b5fb4c72b567cfd8271751a1a2d7d0c9b4a848cd1bd465010531ad258f6e2"
+        },
+        {
+          "name": "h2",
+          "hex": "852555fbec3555e87341e579edada08a9463d5cf87730c59f8bc20437b2a7d15cc9649d26d78e47b614deb3613cd368f"
+        }
+      ],
+      "expectedDigest": "7081a7919c2a1c50257ed12def408777a4c6cfb0a9328439ec9f508e147e551f"
+    },
+    {
+      "tcId": 10902,
+      "fixtureId": 10101,
+      "operation": "setup-base-check",
+      "comment": "Reject identity point injected as setup base h0.",
+      "flags": [
+        "negative-conformance",
+        "transparent-setup"
+      ],
+      "inputs": {
+        "injectedBase": "h0",
+        "pointHex": "c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expectedStatus": "KAT_REJECT",
+      "expectedOutputs": [],
+      "expectedDigest": "83f7246d214d353cff1ace77c92ae63e8a849a03002cb090bdfb4bbf81450c8c"
+    },
+    {
+      "tcId": 10903,
+      "fixtureId": 10101,
+      "operation": "setup-base-check",
+      "comment": "Reject duplicate setup base (h1 == h0).",
+      "flags": [
+        "negative-conformance",
+        "transparent-setup"
+      ],
+      "inputs": {
+        "duplicatePair": [
+          "h0",
+          "h1"
+        ],
+        "pointHex": "a34a2a85ed07e0c320e7a5aaceb40a083598956e7fb84489c5b6fe98aa6145a845ba1938aeb65deb43d6c495eee348f1"
+      },
+      "expectedStatus": "KAT_REJECT",
+      "expectedOutputs": [],
+      "expectedDigest": "96107dfe6d59a78254ea6a18c57c7fba49619677317bd7cdd9f66de8a56a216a"
+    },
+    {
+      "tcId": 11001,
+      "fixtureId": 11001,
+      "operation": "param-validate",
+      "comment": "Reject invalid protocol parameter or frame (mode-2).",
+      "flags": [
+        "negative-conformance",
+        "parameter-admission"
+      ],
+      "inputs": {
+        "mode": 2,
+        "ell": 480,
+        "k": 4,
+        "capacity": 4,
+        "firstSlotHex": "0000000000000000"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "6b39431b1d178cf8d8a249a9b69cfcc55c37e647bd46ee7879f498e6c8772cf7"
+    },
+    {
+      "tcId": 11002,
+      "fixtureId": 11001,
+      "operation": "param-validate",
+      "comment": "Reject invalid protocol parameter or frame (k-zero).",
+      "flags": [
+        "negative-conformance",
+        "parameter-admission"
+      ],
+      "inputs": {
+        "mode": 0,
+        "ell": 480,
+        "k": 0,
+        "capacity": 4,
+        "firstSlotHex": "0000000000000000"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "ce5f3f1c45dfa693f0e018f59ddc32948b861a017571fe1477007eb5ee50aac0"
+    },
+    {
+      "tcId": 11003,
+      "fixtureId": 11001,
+      "operation": "param-validate",
+      "comment": "Reject invalid protocol parameter or frame (k-17).",
+      "flags": [
+        "negative-conformance",
+        "parameter-admission"
+      ],
+      "inputs": {
+        "mode": 0,
+        "ell": 480,
+        "k": 17,
+        "capacity": 4,
+        "firstSlotHex": "0000000000000000"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "2ec9dab2c402a42e7d9e4a2a0fe7777d8307538a913f74a2563ea8d5eb67f052"
+    },
+    {
+      "tcId": 11004,
+      "fixtureId": 11001,
+      "operation": "param-validate",
+      "comment": "Reject invalid protocol parameter or frame (capacity-zero).",
+      "flags": [
+        "negative-conformance",
+        "parameter-admission"
+      ],
+      "inputs": {
+        "mode": 0,
+        "ell": 480,
+        "k": 4,
+        "capacity": 0,
+        "firstSlotHex": "0000000000000000"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "62a470aa86dec9e3f31d4edf0d0b1c584a46825945a8b1cdff6f6bc938bdbc88"
+    },
+    {
+      "tcId": 11005,
+      "fixtureId": 11001,
+      "operation": "param-validate",
+      "comment": "Reject invalid protocol parameter or frame (capacity-above-ceiling).",
+      "flags": [
+        "negative-conformance",
+        "parameter-admission"
+      ],
+      "inputs": {
+        "mode": 0,
+        "ell": 480,
+        "k": 4,
+        "capacity": 61,
+        "firstSlotHex": "0000000000000000"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "d77f24423588f1c5c4b8420e41e29f2d3af7fd245d351fe8565ad243cf27791f"
+    },
+    {
+      "tcId": 11006,
+      "fixtureId": 11001,
+      "operation": "param-validate",
+      "comment": "Reject invalid protocol parameter or frame (mode0-nonzero-first-slot).",
+      "flags": [
+        "negative-conformance",
+        "parameter-admission"
+      ],
+      "inputs": {
+        "mode": 0,
+        "ell": 480,
+        "k": 4,
+        "capacity": 4,
+        "firstSlotHex": "0000000000000001"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "0211b1114c6089c02d042e09b77f584517b7828d706a10dffe45b6aa242a5aa0"
+    },
+    {
+      "tcId": 11007,
+      "fixtureId": 11001,
+      "operation": "param-validate",
+      "comment": "Reject invalid protocol parameter or frame (mode1-u64-slot-overflow).",
+      "flags": [
+        "negative-conformance",
+        "parameter-admission"
+      ],
+      "inputs": {
+        "mode": 1,
+        "ell": 480,
+        "k": 4,
+        "capacity": 10,
+        "firstSlotHex": "fffffffffffffffc"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "ac13fe0e78af5219fbaf352f0517639e7e986d1a3927e0b33db9886f411615c7"
+    },
+    {
+      "tcId": 11008,
+      "fixtureId": 11001,
+      "operation": "param-validate",
+      "comment": "Reject invalid protocol parameter or frame (zero-length-payload).",
+      "flags": [
+        "negative-conformance",
+        "parameter-admission"
+      ],
+      "inputs": {
+        "mode": 0,
+        "payloadLen": 0
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "276282ebaa5897270e4fbd2ce82744c76332da8761f437064aef5b3d3a57d91f"
+    },
+    {
+      "tcId": 11009,
+      "fixtureId": 11001,
+      "operation": "param-validate",
+      "comment": "Reject invalid protocol parameter or frame (oversized-payload).",
+      "flags": [
+        "negative-conformance",
+        "parameter-admission"
+      ],
+      "inputs": {
+        "mode": 0,
+        "payloadLen": 1048577
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "b61e86632b176eb8856cc6716720ba9b6f8f89439ca837be69177384d8e07bd8"
+    },
+    {
+      "tcId": 11010,
+      "fixtureId": 11001,
+      "operation": "param-validate",
+      "comment": "Reject invalid protocol parameter or frame (zero-member-weight).",
+      "flags": [
+        "negative-conformance",
+        "parameter-admission"
+      ],
+      "inputs": {
+        "memberWeightHex": "0000000000000000"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "ba16d0815ad7b531a9d5be537c17a6e10aeab892ea38c5dde4b132691960c05d"
+    },
+    {
+      "tcId": 11011,
+      "fixtureId": 11001,
+      "operation": "param-validate",
+      "comment": "Reject invalid protocol parameter or frame (overflowing-total-weight).",
+      "flags": [
+        "negative-conformance",
+        "parameter-admission"
+      ],
+      "inputs": {
+        "weightsHex": [
+          "ffffffffffffffff",
+          "0000000000000001"
+        ]
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "3c6f5aecd16b6778d2eb836293d790c7298b49dc97c4c03bac3d8625ce9a14b6"
+    },
+    {
+      "tcId": 20101,
+      "fixtureId": 10101,
+      "operation": "committee-keygen-agg",
+      "comment": "1-member bootstrap committee KeyGen, KeyVerify, sk0 digest, and KeyAgg.",
+      "flags": [
+        "known-answer",
+        "keygen",
+        "keyagg"
+      ],
+      "inputs": {
+        "memberCount": 1,
+        "paramsHex": "50585031008cf106e7da36d830e19607bece8e291c0d21413dcc652f54123f13778ad689c90000000000000001000001e004000000040000000000000000ce6224e3dc76a210301219b82f2d787ef47c88fa51bc252bcea9bdcd50163ba012935b91cd593e65ef006176aa501c80c5a0ff40ae7fd908eddac45a9cf5df8d",
+        "rosterHex": "0001886170692e0cebc835a90f149bc536622e60dceffb45523fe0ed938124b4e7780000000000000001ae9caa0c6617492739cffa66fe83b55205863716458be0c750164dbbedd7209b9c775446f89f90d92fb6722d3404c7211482566ebfac0fb4636498553c45fe893b6996aaf2ed0f63783dca0d7a54aeeb6f298fab786f58f64fec17a1e04334498f034c95590f58e5b42dc42961c4ae0e801bbb0b655905b31b18122db87fc71d553400b42c57ca7f9bf746afb3ae0a03"
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "membership-digest",
+          "hex": "ce6224e3dc76a210301219b82f2d787ef47c88fa51bc252bcea9bdcd50163ba0"
+        },
+        {
+          "name": "ppid",
+          "hex": "1f1645cc22eada0092db7758850299c5386d8b2989801341e267459ab96b2871"
+        },
+        {
+          "name": "roster-digest",
+          "hex": "f1433ab10179e26622a53476120718187659622b5d5c051d1533ebedd3cc4757"
+        },
+        {
+          "name": "pk0",
+          "hex": "ae9caa0c6617492739cffa66fe83b55205863716458be0c750164dbbedd7209b9c775446f89f90d92fb6722d3404c7211482566ebfac0fb4636498553c45fe893b6996aaf2ed0f63783dca0d7a54aeeb6f298fab786f58f64fec17a1e0433449"
+        },
+        {
+          "name": "pop0",
+          "hex": "8f034c95590f58e5b42dc42961c4ae0e801bbb0b655905b31b18122db87fc71d553400b42c57ca7f9bf746afb3ae0a03"
+        },
+        {
+          "name": "apk",
+          "hex": "ae9caa0c6617492739cffa66fe83b55205863716458be0c750164dbbedd7209b9c775446f89f90d92fb6722d3404c7211482566ebfac0fb4636498553c45fe893b6996aaf2ed0f63783dca0d7a54aeeb6f298fab786f58f64fec17a1e0433449"
+        },
+        {
+          "name": "sk0-slot0",
+          "hex": "af65047b8556f6dd4de2a5aa332ee41940c8ed435596b9993daf129ea3301d28b1494f3d3aecc034d21f0710026667b009c376fbd030f9474be7d23871a094c9c49d5af08eff5e49bf619513be4500de10dfc00113cdee36f81a4b439ca542bd840468946c60c2a3dc5f56394601b24bbce16d9da801c7a6f2ade9ae6ccea4d40909866d4df6a9c45781e5ab3462e6f68d359fa23b17550dd3a56f7c5dc3b97d0feee22def1d07fe43842aad033571960da2fe174b6643ecb4587f8de3d15eef"
+        },
+        {
+          "name": "sk0-slot-last",
+          "hex": "b36b864addcd2d5dd614ad781220e9aa66dcfc5265a9150724569daa4832e774d86858617b3849439d8d7fda257cf86f15d18db2506ce84cf7aee2d81447143ace09be510c18000e83b5c48f7025e84059ca701cc45d82509f96f8cabeab489787914b56cf5395450400085947f0035a708409fa59b3e0e05718288d741d44ac8c6debc9e703e1638c0c3af8d9d10a3f88d96fa25c441b4cadc1d459470784639115537fa1b30e0d213a0cf6c7fdc31a7c2e642a103a06c2b2d99e3da74efaa2"
+        },
+        {
+          "name": "sk0-sha256",
+          "hex": "2bef567d32166c0ab3b1b062ef484e0f726d9ec63cb0911aef527a1cb26e12b2"
+        }
+      ],
+      "expectedDigest": "d9498f16c2cbe98277ea5eb0d9cc4489e003ebf6be1eef7ea04ea628c71da90c"
+    },
+    {
+      "tcId": 20102,
+      "fixtureId": 20102,
+      "operation": "committee-keygen-agg",
+      "comment": "2-member committee KeyGen, KeyVerify, sk0 digest, and KeyAgg.",
+      "flags": [
+        "known-answer",
+        "keygen",
+        "keyagg"
+      ],
+      "inputs": {
+        "memberCount": 2,
+        "paramsHex": "5058503100b778b40754a75b60104f1c88b1feae97fa5e4caf6378862a7ebd9544e75f4a430000000000000001000001e004000000040000000000000000b277cd8e27cfc6090252d150b0a6da3ec91aa84e42ffa3462082c24ee72c30684271d96b74c2d11b339aab1c1c0f3dfd7913c532ac0ce06184d910783dce4a89",
+        "rosterHex": "00024b46d2b26eaee31c7d9dd7b02cab1622b7b6a4278a41018d440ad6f1230153ab0000000000000002a207375c8fdcbd976eeb7bd0af5332b5f0467cfadb42f5b8b79abf4dd1aedb8d754f26860a4649aafa196ff8a4c72fe011903cda3c3b2e7d48b1f29da6bbd3945209b73ade12db734049c658c20ece6121bb987b5af73907ecce53d6f5abeb43a5a8cdac3a8c198fe7f1d42086f180aae378ca220411f40f616890c4b6007032d949b9d47a833b23f99d39db5b16d891fbf34b590f5bb11c3f59da1cb8a06923f50933d83420fc04af4e97240ee3c3b60000000000000001a25809e4cd061908c195c920381e627080f1a58646e14b3273169a71baa2849d30d96fe2d805a8c3fc8aa4b441bd121e13ceac1c1d5730a8dfbb44ca77723af912c61ae36a8b14f326ee0b68aa55f528016a684c0d38bf51997d9689baf3fce5a801ab463fae0c2cb99f19f1bc80a99841c00ada6d01959fb7c454b807d99bb35ff2d0d78a7ceae5c9cdb63c823494b2"
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "membership-digest",
+          "hex": "b277cd8e27cfc6090252d150b0a6da3ec91aa84e42ffa3462082c24ee72c3068"
+        },
+        {
+          "name": "ppid",
+          "hex": "cf97e8c226532e7e4d8d262e0e439c2f065302fdd1c3b1ce9b17cb019c2809ad"
+        },
+        {
+          "name": "roster-digest",
+          "hex": "ca66f37bc93c00c768bfd15564aa02957d357c1e25c14f8feed77add9bd4ba2f"
+        },
+        {
+          "name": "apk",
+          "hex": "ad3c2b13b12c46016440bd961abb419ec1d2c0bc1f49a6e5c6d3f8b05574c7485532c62d2a79372e953fe880f285a6df143b189503ce1ffd850850d14eed1ab899b211806b31e0d057cbe80636f56a630b24255348195015ba02eb0f35041c74"
+        },
+        {
+          "name": "sk0-slot0",
+          "hex": "8c19097742c10253a389acf68e584cb23300c1a0a2585c0320d03d9b6e40db6ddb93fa2c0a3d2290623ca2bbdb11b6f4094cc6707a29c8441a331b51aa1e39eef367151252eb7d75f6372d82d78a2570ab18796b6566a053e463d001c91c989fa338f7c8f991f7194daa6926e97bbd9076801a30b8c77c64b7a1b4b36eb2f786545f2c2f06b6d4095375202bdc78ae41a8dbc31f1e07715ec1a6d4ea609e05adcf74c41574c9b7ac364a6173ccdf6763d4b17be26f6faf096fd1ce1f636743b7"
+        },
+        {
+          "name": "sk0-slot-last",
+          "hex": "8b88e816b6f421bcd345aff8b56a7a511bf004fee7a1ab5a26385cc157ecafe2633b5f4f1e3da5bd8d7ee20cfdf12f0616e58539d5a77b49ff3009ac5b22466aafdfc3d1e8bf4c851cff1d1a2ca8d005efd5d8eeadad9a7ba2b365bc0d2e4eba8135521dfc7b80be22f5c1f21df9556ef8875c08a47b4d2ca1d6221f71053e7f81ee77b8aecef9689befa58eb72c6dc4b4609726b755c6d071199792605c594e1686a3471b23b6284b7382ca4639b3e5590cb90eb3c46e1e6ba2233002703d73"
+        },
+        {
+          "name": "sk0-sha256",
+          "hex": "1cb72583cf3d0657f1e254bb8a14e685932f271d91f39c461ca53e2127e0067d"
+        }
+      ],
+      "expectedDigest": "f1bc0235bd7890c3ce0ca82c53d2ff9744086d5955a12e49fde77f1c1f841b8c"
+    },
+    {
+      "tcId": 20103,
+      "fixtureId": 20103,
+      "operation": "committee-keygen-agg",
+      "comment": "3-member committee KeyGen, KeyVerify, sk0 digest, and KeyAgg.",
+      "flags": [
+        "known-answer",
+        "keygen",
+        "keyagg"
+      ],
+      "inputs": {
+        "memberCount": 3,
+        "paramsHex": "505850310069ae49ec1690e1f9f976590cce22db4eb9c8a48046bfc20683b51eed77ce89530000000000000001000001e004000000040000000000000000152aa09f3abd8e4cd4dada01e3dcc875ccc4657f3ddc56a6b0084709de5f421d75f69ba86b9a78ae385e73e4b981e73d892f0b288bf0770025e02917dc0b4f24",
+        "rosterHex": "000320f8990fa296b5e3f8f3d7e46abf9400c6a6bdfacaccecdc7de570debd746de2000000000000000285fdd9e02c4b821ede1643fda2b4bd92209e1ecbed2f29cd295fb357f6abc64220bddadd513c85de9294b84c88cb7c5c04c78f5ff3908c576ccd430f073a49823ef7863eb28456b41f5c8f00489cf693608f3485132a709e61fda11032324571a04e7b645233c60358538894c6310761d1f1290d8c6f218acde3023ad2dd0e79e08f132d2a23c3b4e258ce15fb56b93769390976f29071c176edc6a1dcbfc57d6fc847cbda1f859ca4a61b6556174bb90000000000000001b1f8b207ad3d7d49369310950efd909639128fc3be746fa112b466a56bc1dc45f80046bac6dc31c93fdb379e3e69910110f243e24949ee012d4d97e04ff46b0c993b50e5d523adf46028f4280fa45c502a98a59c398aeb7d0b38abab9e496f2ea264fe723d40e97185400e307c3e0d090d847ebad19feace5f834bc7feec4e6630f112b6e4b42d64f442595354e06e7edc4d200fb192fe05da4bd3e6fe511e2212a1c3611fd91411283135cde3379396000000000000000385da3f211d3a000dad806dce2e90c167f258bb26f0b248553a739fbda69b588c1570792a08a157654850fbd4faf383690036051a830ad5de23135c6fa89d1102cb813493e5bb26c2495573bdb0e5dd473620e31fd727771361624d13ffa51bdfa526365ff0540bcaee984e84f48f9922fa9c77b5d18b9561a8d241699755b8f27d0ba3806dfde395511fe5ba56713abd"
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "membership-digest",
+          "hex": "152aa09f3abd8e4cd4dada01e3dcc875ccc4657f3ddc56a6b0084709de5f421d"
+        },
+        {
+          "name": "ppid",
+          "hex": "14cdc2095de0988a1c37af954ac161ccac93b68906e7d7e8b132766749d45cdd"
+        },
+        {
+          "name": "roster-digest",
+          "hex": "2ab0ccd255db107bb1480578172ec23602ad429581b2f92f475202cfba8d6f77"
+        },
+        {
+          "name": "apk",
+          "hex": "a6c7143669a6e2d8feb6a706b7e850f4563feb70a2107b9f12a88004d7739ad9e03c9045c14d01e20db22b531cbb734000e4cb13db790e5e3275358895c13ed19531e0948346bea29e8fa4c6c70735d545985ded0a49d3df15e8108c6b82e5be"
+        },
+        {
+          "name": "sk0-sha256",
+          "hex": "d85456db479e333e9e8dbe0c1fab735217ddc99c15cf0af33da52a99d4a0f9df"
+        }
+      ],
+      "expectedDigest": "2b4ddeda333ca63095db27180753f7abb41eaa874b8ff166a9303ca1eb2ef918"
+    },
+    {
+      "tcId": 20201,
+      "fixtureId": 20201,
+      "operation": "scalar-sample",
+      "comment": "Reject draw 0 then accept 1 without modular reduction.",
+      "flags": [
+        "known-answer",
+        "entropy-rejection"
+      ],
+      "inputs": {
+        "drawsHex": [
+          "0000000000000000000000000000000000000000000000000000000000000000",
+          "0000000000000000000000000000000000000000000000000000000000000001"
+        ]
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "scalar",
+          "hex": "0000000000000000000000000000000000000000000000000000000000000001"
+        },
+        {
+          "name": "draw-count",
+          "hex": "00000002"
+        }
+      ],
+      "expectedDigest": "da5f6bcd10ac51c782061ecc9b93de517f24a2052f5bd8b9f58936896f756946"
+    },
+    {
+      "tcId": 20202,
+      "fixtureId": 20201,
+      "operation": "scalar-sample",
+      "comment": "Reject draw r then accept r-1 without modular reduction.",
+      "flags": [
+        "known-answer",
+        "entropy-rejection"
+      ],
+      "inputs": {
+        "drawsHex": [
+          "73eda753299d7d483339d80809a1d80553bda402fffe5bfeffffffff00000001",
+          "73eda753299d7d483339d80809a1d80553bda402fffe5bfeffffffff00000000"
+        ]
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "scalar",
+          "hex": "73eda753299d7d483339d80809a1d80553bda402fffe5bfeffffffff00000000"
+        },
+        {
+          "name": "draw-count",
+          "hex": "00000002"
+        }
+      ],
+      "expectedDigest": "c9fd985b4571f1cde49b18641a587b8ff20ab3e6ad1718691f88e38466eb5cbc"
+    },
+    {
+      "tcId": 20203,
+      "fixtureId": 20201,
+      "operation": "scalar-sample",
+      "comment": "Fail closed with PXP_ENTROPY after 128 rejected scalar draws.",
+      "flags": [
+        "negative-conformance",
+        "entropy-rejection"
+      ],
+      "inputs": {
+        "drawCount": 128,
+        "repeatedDrawHex": "73eda753299d7d483339d80809a1d80553bda402fffe5bfeffffffff00000001"
+      },
+      "expectedStatus": "PXP_ENTROPY",
+      "expectedOutputs": [],
+      "expectedDigest": "296e3688be6f84aec740c661a44000b47ed275b40bf85f311f5c10a21a6fd249"
+    },
+    {
+      "tcId": 20301,
+      "fixtureId": 10101,
+      "operation": "key-verify",
+      "comment": "KeyVerify rejects g2-infinity-pk.",
+      "flags": [
+        "negative-conformance",
+        "subgroup-check",
+        "key-verify"
+      ],
+      "inputs": {
+        "ppidHex": "1f1645cc22eada0092db7758850299c5386d8b2989801341e267459ab96b2871",
+        "pkHex": "c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "popHex": "8f034c95590f58e5b42dc42961c4ae0e801bbb0b655905b31b18122db87fc71d553400b42c57ca7f9bf746afb3ae0a03"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "69b37626cfa61c016e05cf02aa2d8179c71a7b81767ef38d2c739f733de8a244"
+    },
+    {
+      "tcId": 20302,
+      "fixtureId": 10101,
+      "operation": "key-verify",
+      "comment": "KeyVerify rejects g1-infinity-pop.",
+      "flags": [
+        "negative-conformance",
+        "subgroup-check",
+        "key-verify"
+      ],
+      "inputs": {
+        "ppidHex": "1f1645cc22eada0092db7758850299c5386d8b2989801341e267459ab96b2871",
+        "pkHex": "ae9caa0c6617492739cffa66fe83b55205863716458be0c750164dbbedd7209b9c775446f89f90d92fb6722d3404c7211482566ebfac0fb4636498553c45fe893b6996aaf2ed0f63783dca0d7a54aeeb6f298fab786f58f64fec17a1e0433449",
+        "popHex": "c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "98c1730559ee3e81bbd1687dfe9b90c105a81d82f5e74b8295b430dde53938cd"
+    },
+    {
+      "tcId": 20303,
+      "fixtureId": 10101,
+      "operation": "key-verify",
+      "comment": "KeyVerify rejects g2-non-subgroup-pk.",
+      "flags": [
+        "negative-conformance",
+        "subgroup-check",
+        "key-verify"
+      ],
+      "inputs": {
+        "ppidHex": "1f1645cc22eada0092db7758850299c5386d8b2989801341e267459ab96b2871",
+        "pkHex": "800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002",
+        "popHex": "8f034c95590f58e5b42dc42961c4ae0e801bbb0b655905b31b18122db87fc71d553400b42c57ca7f9bf746afb3ae0a03"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "92b29e67ba7bcc8ca21d333444fdca4398fb05fdecc2f82760abaedc0208c1e7"
+    },
+    {
+      "tcId": 20304,
+      "fixtureId": 10101,
+      "operation": "key-verify",
+      "comment": "KeyVerify rejects g1-non-subgroup-pop.",
+      "flags": [
+        "negative-conformance",
+        "subgroup-check",
+        "key-verify"
+      ],
+      "inputs": {
+        "ppidHex": "1f1645cc22eada0092db7758850299c5386d8b2989801341e267459ab96b2871",
+        "pkHex": "ae9caa0c6617492739cffa66fe83b55205863716458be0c750164dbbedd7209b9c775446f89f90d92fb6722d3404c7211482566ebfac0fb4636498553c45fe893b6996aaf2ed0f63783dca0d7a54aeeb6f298fab786f58f64fec17a1e0433449",
+        "popHex": "800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "e0591cb93c1a531c166758c31fc4e3e368ccd8909d667353e25f53ac11ac3daf"
+    },
+    {
+      "tcId": 20401,
+      "fixtureId": 10101,
+      "operation": "key-verify",
+      "comment": "KeyVerify rejects PoP computed under mutated H2 DST ending in X.",
+      "flags": [
+        "negative-conformance",
+        "domain-separation",
+        "key-verify"
+      ],
+      "inputs": {
+        "ppidHex": "1f1645cc22eada0092db7758850299c5386d8b2989801341e267459ab96b2871",
+        "pkHex": "ae9caa0c6617492739cffa66fe83b55205863716458be0c750164dbbedd7209b9c775446f89f90d92fb6722d3404c7211482566ebfac0fb4636498553c45fe893b6996aaf2ed0f63783dca0d7a54aeeb6f298fab786f58f64fec17a1e0433449",
+        "popHex": "b61a4ff26f4b6dab90fa43ac1f45f1e39a8ca92f1c91ff8ebe99d0c1bcb218e93d9de645f2ba4a109e19bfd839073840"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "56ba5603122520cd613a371f2fac92019b9a10cb20ba605b01026444da987b57"
+    },
+    {
+      "tcId": 20402,
+      "fixtureId": 20102,
+      "operation": "key-verify",
+      "comment": "KeyVerify rejects swapped PoP between member 0 and member 1.",
+      "flags": [
+        "negative-conformance",
+        "key-verify"
+      ],
+      "inputs": {
+        "ppidHex": "cf97e8c226532e7e4d8d262e0e439c2f065302fdd1c3b1ce9b17cb019c2809ad",
+        "pkHex": "a207375c8fdcbd976eeb7bd0af5332b5f0467cfadb42f5b8b79abf4dd1aedb8d754f26860a4649aafa196ff8a4c72fe011903cda3c3b2e7d48b1f29da6bbd3945209b73ade12db734049c658c20ece6121bb987b5af73907ecce53d6f5abeb43",
+        "popHex": "a801ab463fae0c2cb99f19f1bc80a99841c00ada6d01959fb7c454b807d99bb35ff2d0d78a7ceae5c9cdb63c823494b2"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "6848f4387daa6d722c4cfffda1244f7c4b355563e8a7ce4d4796628ffc4c1add"
+    },
+    {
+      "tcId": 20403,
+      "fixtureId": 20102,
+      "operation": "key-verify",
+      "comment": "KeyVerify rejects valid PoP replayed under a different ppid.",
+      "flags": [
+        "negative-conformance",
+        "domain-separation",
+        "key-verify"
+      ],
+      "inputs": {
+        "ppidHex": "cf97e8c226532e7e4d8d262e0e439c2f065302fdd1c3b1ce9b17cb019c2809ad",
+        "pkHex": "ae9caa0c6617492739cffa66fe83b55205863716458be0c750164dbbedd7209b9c775446f89f90d92fb6722d3404c7211482566ebfac0fb4636498553c45fe893b6996aaf2ed0f63783dca0d7a54aeeb6f298fab786f58f64fec17a1e0433449",
+        "popHex": "8f034c95590f58e5b42dc42961c4ae0e801bbb0b655905b31b18122db87fc71d553400b42c57ca7f9bf746afb3ae0a03"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "fd01cdf7334a85a13914c14b2700c001d645022814ff4d6fa044c2be3325f3e3"
+    },
+    {
+      "tcId": 20501,
+      "fixtureId": 20102,
+      "operation": "key-agg",
+      "comment": "KeyAgg rejects empty selection.",
+      "flags": [
+        "negative-conformance",
+        "keyagg"
+      ],
+      "inputs": {
+        "paramsHex": "5058503100b778b40754a75b60104f1c88b1feae97fa5e4caf6378862a7ebd9544e75f4a430000000000000001000001e004000000040000000000000000b277cd8e27cfc6090252d150b0a6da3ec91aa84e42ffa3462082c24ee72c30684271d96b74c2d11b339aab1c1c0f3dfd7913c532ac0ce06184d910783dce4a89",
+        "rosterHex": "00024b46d2b26eaee31c7d9dd7b02cab1622b7b6a4278a41018d440ad6f1230153ab0000000000000002a207375c8fdcbd976eeb7bd0af5332b5f0467cfadb42f5b8b79abf4dd1aedb8d754f26860a4649aafa196ff8a4c72fe011903cda3c3b2e7d48b1f29da6bbd3945209b73ade12db734049c658c20ece6121bb987b5af73907ecce53d6f5abeb43a5a8cdac3a8c198fe7f1d42086f180aae378ca220411f40f616890c4b6007032d949b9d47a833b23f99d39db5b16d891fbf34b590f5bb11c3f59da1cb8a06923f50933d83420fc04af4e97240ee3c3b60000000000000001a25809e4cd061908c195c920381e627080f1a58646e14b3273169a71baa2849d30d96fe2d805a8c3fc8aa4b441bd121e13ceac1c1d5730a8dfbb44ca77723af912c61ae36a8b14f326ee0b68aa55f528016a684c0d38bf51997d9689baf3fce5a801ab463fae0c2cb99f19f1bc80a99841c00ada6d01959fb7c454b807d99bb35ff2d0d78a7ceae5c9cdb63c823494b2",
+        "selectionHex": "0000"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "377ec8119aca7161ec879053e31698492c699c88e32bad40756c25fe1b1b3c02"
+    },
+    {
+      "tcId": 20502,
+      "fixtureId": 20102,
+      "operation": "key-agg-raw",
+      "comment": "KeyAgg rejects non-adjacent duplicate key (pk0, pk1, pk0).",
+      "flags": [
+        "negative-conformance",
+        "keyagg",
+        "duplicate-key"
+      ],
+      "inputs": {
+        "ppidHex": "cf97e8c226532e7e4d8d262e0e439c2f065302fdd1c3b1ce9b17cb019c2809ad",
+        "registrationsHex": [
+          "a207375c8fdcbd976eeb7bd0af5332b5f0467cfadb42f5b8b79abf4dd1aedb8d754f26860a4649aafa196ff8a4c72fe011903cda3c3b2e7d48b1f29da6bbd3945209b73ade12db734049c658c20ece6121bb987b5af73907ecce53d6f5abeb43a5a8cdac3a8c198fe7f1d42086f180aae378ca220411f40f616890c4b6007032d949b9d47a833b23f99d39db5b16d891",
+          "a25809e4cd061908c195c920381e627080f1a58646e14b3273169a71baa2849d30d96fe2d805a8c3fc8aa4b441bd121e13ceac1c1d5730a8dfbb44ca77723af912c61ae36a8b14f326ee0b68aa55f528016a684c0d38bf51997d9689baf3fce5a801ab463fae0c2cb99f19f1bc80a99841c00ada6d01959fb7c454b807d99bb35ff2d0d78a7ceae5c9cdb63c823494b2",
+          "a207375c8fdcbd976eeb7bd0af5332b5f0467cfadb42f5b8b79abf4dd1aedb8d754f26860a4649aafa196ff8a4c72fe011903cda3c3b2e7d48b1f29da6bbd3945209b73ade12db734049c658c20ece6121bb987b5af73907ecce53d6f5abeb43a5a8cdac3a8c198fe7f1d42086f180aae378ca220411f40f616890c4b6007032d949b9d47a833b23f99d39db5b16d891"
+        ]
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "725002474423a729848ab23359f7bddfdd3d9e467dabe641541f3e347ec17f0e"
+    },
+    {
+      "tcId": 20503,
+      "fixtureId": 20102,
+      "operation": "key-agg",
+      "comment": "KeyAgg rejects out-of-roster member index 2 in 2-member roster.",
+      "flags": [
+        "negative-conformance",
+        "keyagg"
+      ],
+      "inputs": {
+        "paramsHex": "5058503100b778b40754a75b60104f1c88b1feae97fa5e4caf6378862a7ebd9544e75f4a430000000000000001000001e004000000040000000000000000b277cd8e27cfc6090252d150b0a6da3ec91aa84e42ffa3462082c24ee72c30684271d96b74c2d11b339aab1c1c0f3dfd7913c532ac0ce06184d910783dce4a89",
+        "rosterHex": "00024b46d2b26eaee31c7d9dd7b02cab1622b7b6a4278a41018d440ad6f1230153ab0000000000000002a207375c8fdcbd976eeb7bd0af5332b5f0467cfadb42f5b8b79abf4dd1aedb8d754f26860a4649aafa196ff8a4c72fe011903cda3c3b2e7d48b1f29da6bbd3945209b73ade12db734049c658c20ece6121bb987b5af73907ecce53d6f5abeb43a5a8cdac3a8c198fe7f1d42086f180aae378ca220411f40f616890c4b6007032d949b9d47a833b23f99d39db5b16d891fbf34b590f5bb11c3f59da1cb8a06923f50933d83420fc04af4e97240ee3c3b60000000000000001a25809e4cd061908c195c920381e627080f1a58646e14b3273169a71baa2849d30d96fe2d805a8c3fc8aa4b441bd121e13ceac1c1d5730a8dfbb44ca77723af912c61ae36a8b14f326ee0b68aa55f528016a684c0d38bf51997d9689baf3fce5a801ab463fae0c2cb99f19f1bc80a99841c00ada6d01959fb7c454b807d99bb35ff2d0d78a7ceae5c9cdb63c823494b2",
+        "selectionHex": "00010002"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "cd1d96a847d838c32535e6c1a07399857cf19ab5ac05b748341d0dbe1cd07d48"
+    },
+    {
+      "tcId": 20601,
+      "fixtureId": 20102,
+      "operation": "key-agg",
+      "comment": "KeyAgg rejects non-increasing wire selection [1, 0].",
+      "flags": [
+        "negative-conformance",
+        "canonical-order"
+      ],
+      "inputs": {
+        "paramsHex": "5058503100b778b40754a75b60104f1c88b1feae97fa5e4caf6378862a7ebd9544e75f4a430000000000000001000001e004000000040000000000000000b277cd8e27cfc6090252d150b0a6da3ec91aa84e42ffa3462082c24ee72c30684271d96b74c2d11b339aab1c1c0f3dfd7913c532ac0ce06184d910783dce4a89",
+        "rosterHex": "00024b46d2b26eaee31c7d9dd7b02cab1622b7b6a4278a41018d440ad6f1230153ab0000000000000002a207375c8fdcbd976eeb7bd0af5332b5f0467cfadb42f5b8b79abf4dd1aedb8d754f26860a4649aafa196ff8a4c72fe011903cda3c3b2e7d48b1f29da6bbd3945209b73ade12db734049c658c20ece6121bb987b5af73907ecce53d6f5abeb43a5a8cdac3a8c198fe7f1d42086f180aae378ca220411f40f616890c4b6007032d949b9d47a833b23f99d39db5b16d891fbf34b590f5bb11c3f59da1cb8a06923f50933d83420fc04af4e97240ee3c3b60000000000000001a25809e4cd061908c195c920381e627080f1a58646e14b3273169a71baa2849d30d96fe2d805a8c3fc8aa4b441bd121e13ceac1c1d5730a8dfbb44ca77723af912c61ae36a8b14f326ee0b68aa55f528016a684c0d38bf51997d9689baf3fce5a801ab463fae0c2cb99f19f1bc80a99841c00ada6d01959fb7c454b807d99bb35ff2d0d78a7ceae5c9cdb63c823494b2",
+        "selectionHex": "000200010000"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "6b5742fe03c3815dd182ad5103e13202de8a59729bad3d856b308b0eddbcd651"
+    },
+    {
+      "tcId": 20701,
+      "fixtureId": 10101,
+      "operation": "key-agg-raw",
+      "comment": "KeyAgg rejects identity aggregate from individually valid cancellation pair (x, r-x).",
+      "flags": [
+        "negative-conformance",
+        "keyagg",
+        "identity-sum"
+      ],
+      "inputs": {
+        "ppidHex": "1f1645cc22eada0092db7758850299c5386d8b2989801341e267459ab96b2871",
+        "registrationsHex": [
+          "ae9caa0c6617492739cffa66fe83b55205863716458be0c750164dbbedd7209b9c775446f89f90d92fb6722d3404c7211482566ebfac0fb4636498553c45fe893b6996aaf2ed0f63783dca0d7a54aeeb6f298fab786f58f64fec17a1e04334498f034c95590f58e5b42dc42961c4ae0e801bbb0b655905b31b18122db87fc71d553400b42c57ca7f9bf746afb3ae0a03",
+          "8e9caa0c6617492739cffa66fe83b55205863716458be0c750164dbbedd7209b9c775446f89f90d92fb6722d3404c7211482566ebfac0fb4636498553c45fe893b6996aaf2ed0f63783dca0d7a54aeeb6f298fab786f58f64fec17a1e0433449a76efb450141de6d1c1fbf238cd2a80de1bcab004ea07cdd335b540268c9e269ad2cbb56d74f9421407f31c53d09f2fb"
+        ]
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "b77b9725ee77378b39ac106143f6e208e8468e52c31f9e88158f31904c23e759"
+    },
+    {
+      "tcId": 30101,
+      "fixtureId": 30101,
+      "operation": "sign-and-agg",
+      "comment": "Mode 0 deterministic signing, share verification, SigAgg, and Verify (msg 0).",
+      "flags": [
+        "known-answer",
+        "mode-message",
+        "signing"
+      ],
+      "inputs": {
+        "paramsHex": "505850310051e5c3ed5d47205aaac5090b85becb564ffae8275d8d4823c189a53c879063600000000000000001000001e004000000040000000000000000cfac15e3a4b54b1c4d0ad8c6cba01e6e8f826de3a77c3c642ecc7dcc33066da89babb0ee16b6fefdfd6e6f5dde67990969085d01199719f94448c9420125dc0a",
+        "rosterHex": "0002190d5035e071722482c20f3505650aa45bb3ec8887c35b1bd2e316e9972daed60000000000000002934a1369b53dd51df3e07ed8a85ac942185182f2840ea6590da9bce6846f69e0f390cfc4348c5c1137ab2ceea0d1d909131a9fe10a344e4ae980494fbc82ff76878774ef3316bec27c0c01b6de687d26fac9713fa7cfe3c7a24c7a725dd7dc578b027f1964420a81f91e5ae28a52c9766c2669f0817aa050aad6b129ca531cedeee6b344f9df96d41881bc8ce3498cf69e2216768414bc24fd9bbef459c3f8efb7c1b845ff544102f747c7eeba15cee60000000000000001ab84127c7daa7c1d806d6ce5a530c0e0f12310c7987488007ac6211e44ecbe8e6fa661db9a3d57017595cdd7025b26f20979f3dafa6cff31a628a33b859bcc99f1911ad08def5554f57d88c712a84160f99d12e3bd4093dc1b9210f126ca1401939fb1e4f6e54e994297a550ec154de0d27b6b82c4bfe034253e4a1252ee271d20c694677304fccbf7c834b3f60ee876",
+        "messageHex": "69a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf3e99cd7c408a909e3af5e90e15f307002788ccdef57bce82285c1267145755e4000000000000000000000020f374c01e03f94a174ffabaa2b67ec6e4ff231b4bcb0d8df9d1b0b3b1d704bb69"
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "chosen-position",
+          "hex": "000000aa"
+        },
+        {
+          "name": "chosen-selector",
+          "hex": "03"
+        },
+        {
+          "name": "point-f",
+          "hex": "838a1757f4f7b6cbdea3e9029e19f0718fb0c177fb074e3608bac33fbca6c99a2815c79e87cee2abade7e4331c300960"
+        },
+        {
+          "name": "share0",
+          "hex": "5058533169a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf0000b66b6e9264647d06f5093a41f0843e8fd324c305e05bce530df1eca5ab14f5c03fa7a131582f29884fb25e951bdabf5cb2cccbc9274a3cad50d59b33a55db1b6544269e882e4468fcc1500c0352df129753af2d5c465db9c853c810a901c5d0b18f20ab14c644536ed5b0f8ff874bdece659db8e92b327edbce12fc1cbd57862f6c45a4397e2c75d2905ee76321a80f803"
+        },
+        {
+          "name": "share1",
+          "hex": "5058533169a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf000192ce5378a4a40ce72811ee37d37a78244a05d67056ac7adceb82bc79206305fbd31879630544daa4de457e31c44ff78eae6a6a6e7a9ae3bd5fbdcf2572ebc20c63647fccbfe242857212f698925a81342e8bda0280217f357d9281b85bc12ccb18ec33852b64e804c3685586d7f8ea0385eab8d3227adade72ac39d7674ccf3a42551e585997fb2c8c9c9bb57188ecd903"
+        },
+        {
+          "name": "certificate",
+          "hex": "5058433169a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf000200000001b3c8056f75456af98bcb2b4e64f9dbd55983672da173ad5caf4dc3dae138404dc45d2ac36c32a663934533d50758796683682ae2e90660166a4972216487dfe786c1a4de86d8f791f23fea08dc4f58f81d4b647d25d1f898b073ad16d4562096087309cf816154665d26b5ba3d6da88703fb412f59a9316d7ec1c52379e1899b5df0e4b1db9be7ba5388d4267c13522303"
+        },
+        {
+          "name": "bitmap-after",
+          "hex": "000000000000000000000000000000000000000000040000000000000000000000000000001000000000000000000000080200000000000000000000"
+        }
+      ],
+      "expectedDigest": "969332dd999121fa1e9ad36d1f1544d5e4c19775d43b715f4110e9474f497684"
+    },
+    {
+      "tcId": 30102,
+      "fixtureId": 30102,
+      "operation": "sign-and-agg",
+      "comment": "Mode 1 PoS slot 7 deterministic signing and verification (payload A).",
+      "flags": [
+        "known-answer",
+        "mode-slot-tag",
+        "signing"
+      ],
+      "inputs": {
+        "paramsHex": "50585031011f8427e314e05c00390b515449033fafeba0158fbc35dd47d523e1736d5cb4ea0000000000000001000001e00400000004000000000000000748b1f64e9d359300088f70009edeeed3ecbc06a50fa288bff3faace2d1f18c159b77e34cdcfb7dd7338df8ecb075383acc6c29f8214e4102009a83ce4ec4ff34",
+        "rosterHex": "00021a3a2354a3ea8d18c51f1bf24461169bbac78f814bd7cd4f603c250eb0132a400000000000000002907236d42562927a9dd976b4fbea241b8d073eba9cf40d4fbbe273119d44330e62bc8db00bee034d6eadc918cb2fb9660f0665f5563d449a5f66112ce189445cc64d67973c6ac24069eb8f2b4aca9184d9c31b679a73cbaf6f544cd3638628de96c8877702cc6a14f0077dae1c082e9e5528ae543b464b32c68a9d4c4dcb7857b8c78982e0c2269216099a004dd81722f2c7b5c7bc1550fd979d06d40b9b4fb8e602b1ed3f2c24756964fa3949490b09000000000000000183f466a6d0f52ffb9c9240875105bc806b9708d7b16b5fedc5163ce1e4fe50ca805d033f403a30b4c1846121d61ed58c06ee0f24510f592539fcf60ac92723610bb257329a0fc80e19bcdaa083a07fd9ea470278e688c3dae0fe0b23eebed8d98c6f70bc0531886c4801b2f95af449d42bb997fdcb80083a31adca28f781250b11eddb6f74b4ba6356b8954c2056f4aa",
+        "slotHex": "0000000000000007",
+        "messageHex": "2fc0a301fb9b5f5f4b89247c4c8c712112bea13a724ec15916691bb3a5cf82c0e1479f1a25fec0dc1079cc2234384437016abaa257ccbd91d4a1f596f13e8a46000000000000000700000020932696f6c43476314a1eb4d244e74802846ac5da686f7a89dee9d9e474c351e3"
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "chosen-position",
+          "hex": "0000006d"
+        },
+        {
+          "name": "chosen-selector",
+          "hex": "02"
+        },
+        {
+          "name": "share0",
+          "hex": "505853312fc0a301fb9b5f5f4b89247c4c8c712112bea13a724ec15916691bb3a5cf82c00000a83dc05c712af256a7962c1b350b163a736a4744f537c711fa77506df70ef2b00a8e9bb5b295234cfa7ad16bac9cdbff8d6292d26093ca1bd9ab0861869de7c36bf95b7556beda52b83a79e9b0a151e1f0500f1965894a99e7f6fe5c0f26212f17653746085880c75141196933072afdc731b73af40e249bb2c11fae336d62cdc39a3d3ecae97f916ee6f1ca0c9928a802"
+        },
+        {
+          "name": "certificate",
+          "hex": "505843312fc0a301fb9b5f5f4b89247c4c8c712112bea13a724ec15916691bb3a5cf82c0000200000001889d728f7c0eb7f6359c0397bbba54c371ea05f20a234693dc35e459e9cd5e4a532a7d6fe10d82e6dbcd7700bc5a0eefa0368ebac5ac844e69a7c32a9a77f156c448f62d7f1d29f0089ba0d2b1e766c0eefe8c969f4d96318b7152e373a2342606d7c7b87f0e977f2239bc926290cccd02b9bd678ae0f6581d5e5e0c6908d98c94f520488cb2c8fd69d940d8fb608a9d02"
+        }
+      ],
+      "expectedDigest": "cae1d961946627f16a14f5ed85e0f073edd85c9eba5ed6965c72d59e92d65523"
+    },
+    {
+      "tcId": 30103,
+      "fixtureId": 30102,
+      "operation": "sign-and-agg",
+      "comment": "Mode 1 PoS slot 7 independent fresh-state payload B (same Bloom positions, distinct H3).",
+      "flags": [
+        "known-answer",
+        "mode-slot-tag",
+        "signing"
+      ],
+      "inputs": {
+        "paramsHex": "50585031011f8427e314e05c00390b515449033fafeba0158fbc35dd47d523e1736d5cb4ea0000000000000001000001e00400000004000000000000000748b1f64e9d359300088f70009edeeed3ecbc06a50fa288bff3faace2d1f18c159b77e34cdcfb7dd7338df8ecb075383acc6c29f8214e4102009a83ce4ec4ff34",
+        "rosterHex": "00021a3a2354a3ea8d18c51f1bf24461169bbac78f814bd7cd4f603c250eb0132a400000000000000002907236d42562927a9dd976b4fbea241b8d073eba9cf40d4fbbe273119d44330e62bc8db00bee034d6eadc918cb2fb9660f0665f5563d449a5f66112ce189445cc64d67973c6ac24069eb8f2b4aca9184d9c31b679a73cbaf6f544cd3638628de96c8877702cc6a14f0077dae1c082e9e5528ae543b464b32c68a9d4c4dcb7857b8c78982e0c2269216099a004dd81722f2c7b5c7bc1550fd979d06d40b9b4fb8e602b1ed3f2c24756964fa3949490b09000000000000000183f466a6d0f52ffb9c9240875105bc806b9708d7b16b5fedc5163ce1e4fe50ca805d033f403a30b4c1846121d61ed58c06ee0f24510f592539fcf60ac92723610bb257329a0fc80e19bcdaa083a07fd9ea470278e688c3dae0fe0b23eebed8d98c6f70bc0531886c4801b2f95af449d42bb997fdcb80083a31adca28f781250b11eddb6f74b4ba6356b8954c2056f4aa",
+        "slotHex": "0000000000000007",
+        "messageHex": "2fc0a301fb9b5f5f4b89247c4c8c712112bea13a724ec15916691bb3a5cf82c0e1479f1a25fec0dc1079cc2234384437016abaa257ccbd91d4a1f596f13e8a460000000000000007000000206ca0dca4f95eea865442817134163c96c00b87d891910df36f12146e9c701d4e"
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "chosen-position",
+          "hex": "0000006d"
+        },
+        {
+          "name": "chosen-selector",
+          "hex": "02"
+        },
+        {
+          "name": "share0",
+          "hex": "505853312fc0a301fb9b5f5f4b89247c4c8c712112bea13a724ec15916691bb3a5cf82c0000093ba84fd8346d375516a0a0813927000e1f3473841a8928ff434af1788fee340d06292185279af25f59020ec766562c18d6292d26093ca1bd9ab0861869de7c36bf95b7556beda52b83a79e9b0a151e1f0500f1965894a99e7f6fe5c0f26212f17653746085880c75141196933072afdc731b73af40e249bb2c11fae336d62cdc39a3d3ecae97f916ee6f1ca0c9928a802"
+        },
+        {
+          "name": "certificate",
+          "hex": "505843312fc0a301fb9b5f5f4b89247c4c8c712112bea13a724ec15916691bb3a5cf82c000020000000183f3350915305da34c16ab02f044d8961fc6881ff77594ab83da4376ad3c23c37302cdf734990df6717e3cfb088f30a5a0368ebac5ac844e69a7c32a9a77f156c448f62d7f1d29f0089ba0d2b1e766c0eefe8c969f4d96318b7152e373a2342606d7c7b87f0e977f2239bc926290cccd02b9bd678ae0f6581d5e5e0c6908d98c94f520488cb2c8fd69d940d8fb608a9d02"
+        }
+      ],
+      "expectedDigest": "b6059eef0b593c3557ff70271810fe9bd653fb78fad540833c2965092c9b8e8f"
+    },
+    {
+      "tcId": 30104,
+      "fixtureId": 30101,
+      "operation": "sign-and-agg",
+      "comment": "Mode 0 second distinct live tag signed after burning msg 0 positions.",
+      "flags": [
+        "known-answer",
+        "mode-message",
+        "signing"
+      ],
+      "inputs": {
+        "paramsHex": "505850310051e5c3ed5d47205aaac5090b85becb564ffae8275d8d4823c189a53c879063600000000000000001000001e004000000040000000000000000cfac15e3a4b54b1c4d0ad8c6cba01e6e8f826de3a77c3c642ecc7dcc33066da89babb0ee16b6fefdfd6e6f5dde67990969085d01199719f94448c9420125dc0a",
+        "rosterHex": "0002190d5035e071722482c20f3505650aa45bb3ec8887c35b1bd2e316e9972daed60000000000000002934a1369b53dd51df3e07ed8a85ac942185182f2840ea6590da9bce6846f69e0f390cfc4348c5c1137ab2ceea0d1d909131a9fe10a344e4ae980494fbc82ff76878774ef3316bec27c0c01b6de687d26fac9713fa7cfe3c7a24c7a725dd7dc578b027f1964420a81f91e5ae28a52c9766c2669f0817aa050aad6b129ca531cedeee6b344f9df96d41881bc8ce3498cf69e2216768414bc24fd9bbef459c3f8efb7c1b845ff544102f747c7eeba15cee60000000000000001ab84127c7daa7c1d806d6ce5a530c0e0f12310c7987488007ac6211e44ecbe8e6fa661db9a3d57017595cdd7025b26f20979f3dafa6cff31a628a33b859bcc99f1911ad08def5554f57d88c712a84160f99d12e3bd4093dc1b9210f126ca1401939fb1e4f6e54e994297a550ec154de0d27b6b82c4bfe034253e4a1252ee271d20c694677304fccbf7c834b3f60ee876",
+        "bitmapBeforeHex": "000000000000000000000000000000000000000000040000000000000000000000000000001000000000000000000000080200000000000000000000",
+        "messageHex": "69a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf3e99cd7c408a909e3af5e90e15f307002788ccdef57bce82285c1267145755e40000000000000000000000208f32e5012ac796e4a349b8ff13e5d5eb4e26facce06ba4c30bcd6ace18c9343b"
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "chosen-position",
+          "hex": "00000119"
+        },
+        {
+          "name": "chosen-selector",
+          "hex": "01"
+        },
+        {
+          "name": "point-f",
+          "hex": "83e84fe159c5d06e10b110aca1401b8b419a3bceb17f4c66f407629c974c6d787de14dd5f2ef8b3c4dad84ffe8f7167a"
+        },
+        {
+          "name": "share0",
+          "hex": "5058533169a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf0000acff50a255ffc96379fedf83b8dda7dbfaa25559e666dcc26d6a81b5e54215b7d3b238539b6546f1cae307ba748983bcb3cdc4600c0dc79f6093ac6e41974d22779eedcb0ea1910ce529437cedde2b3164e01893e0f46ee6856f9838b29683850fe40014a91b2d9850921015f4b2ad5b9448531b65e16286d264f229cad69e850dabf1b2f582741d4c78f5855e68a3e001"
+        },
+        {
+          "name": "certificate",
+          "hex": "5058433169a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf0002000000019723babcbcf74e24fb28d7a50b4bf8dfb10c61128961feb7e86c0ca77d652978482db0f4a2e8132adf192e92b0cf3adfa6f1d05c3283d0a8aa21d2c097a124eb2cb48e59e8bd5eb1c4929ffab275d2c4ef2987534457c187e987aa71b4ab5b31100a5692415bde9182e74f0b71977626169704eda377e1d48e8d174dee323c883c863b19677a3618df827960ddfcae2701"
+        }
+      ],
+      "expectedDigest": "c38f80004036408f8011147d0e9668caf11edbe2d0e92bb2ab5d6b01d037047d"
+    },
+    {
+      "tcId": 30201,
+      "fixtureId": 30201,
+      "operation": "select-min-position",
+      "comment": "Min live (position, selector) selection -> (0, 0).",
+      "flags": [
+        "known-answer",
+        "selector-tie-break"
+      ],
+      "inputs": {
+        "positions": [
+          0
+        ],
+        "burnedPositions": []
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "position",
+          "hex": "00000000"
+        },
+        {
+          "name": "selector",
+          "hex": "00"
+        }
+      ],
+      "expectedDigest": "68777be5b95c67599edb50eb0d48156472603f88c7d746e880b16322459133b4"
+    },
+    {
+      "tcId": 30202,
+      "fixtureId": 30201,
+      "operation": "select-min-position",
+      "comment": "Min live (position, selector) selection -> (16, 15).",
+      "flags": [
+        "known-answer",
+        "selector-tie-break"
+      ],
+      "inputs": {
+        "positions": [
+          31,
+          30,
+          29,
+          28,
+          27,
+          26,
+          25,
+          24,
+          23,
+          22,
+          21,
+          20,
+          19,
+          18,
+          17,
+          16
+        ],
+        "burnedPositions": []
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "position",
+          "hex": "00000010"
+        },
+        {
+          "name": "selector",
+          "hex": "0f"
+        }
+      ],
+      "expectedDigest": "270154af7887ca8951b4d4543ad387b5f362af47b38d7cece23b90aae7f66ed7"
+    },
+    {
+      "tcId": 30203,
+      "fixtureId": 30201,
+      "operation": "select-min-position",
+      "comment": "Min live (position, selector) selection -> (3, 1).",
+      "flags": [
+        "known-answer",
+        "selector-tie-break"
+      ],
+      "inputs": {
+        "positions": [
+          9,
+          3,
+          3,
+          20
+        ],
+        "burnedPositions": []
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "position",
+          "hex": "00000003"
+        },
+        {
+          "name": "selector",
+          "hex": "01"
+        }
+      ],
+      "expectedDigest": "4cc1c8cace1b5ce9897322d75da4548e8fc61501a1b24f42ea4f914d2b845c1b"
+    },
+    {
+      "tcId": 30204,
+      "fixtureId": 30201,
+      "operation": "select-min-position",
+      "comment": "Min live (position, selector) selection -> (9, 0).",
+      "flags": [
+        "known-answer",
+        "selector-tie-break"
+      ],
+      "inputs": {
+        "positions": [
+          9,
+          3,
+          3,
+          20
+        ],
+        "burnedPositions": [
+          3
+        ]
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "position",
+          "hex": "00000009"
+        },
+        {
+          "name": "selector",
+          "hex": "00"
+        }
+      ],
+      "expectedDigest": "bd812ec325f9965be1c493ba1a28f66b8fa32ccad4312c84e807f0da7754de04"
+    },
+    {
+      "tcId": 30205,
+      "fixtureId": 30201,
+      "operation": "select-min-position",
+      "comment": "Min live (position, selector) selection -> (3, 0).",
+      "flags": [
+        "known-answer",
+        "selector-tie-break"
+      ],
+      "inputs": {
+        "positions": [
+          3,
+          9,
+          10,
+          11
+        ],
+        "burnedPositions": []
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "position",
+          "hex": "00000003"
+        },
+        {
+          "name": "selector",
+          "hex": "00"
+        }
+      ],
+      "expectedDigest": "79c444203b0d915dde5211461ff02edb86f87618b16a3da98e2d6ee517cc7fd6"
+    },
+    {
+      "tcId": 30301,
+      "fixtureId": 30101,
+      "operation": "sign-puncture-check",
+      "comment": "Retry already punctured Mode 0 tag -> PXP_PUNCTURED.",
+      "flags": [
+        "negative-conformance",
+        "puncture-safety"
+      ],
+      "inputs": {
+        "bitmapHex": "000000000000000000000000000000000000000000040000000000000000000000000000001000000000000000000000080200000000000000000000",
+        "messageHex": "69a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf3e99cd7c408a909e3af5e90e15f307002788ccdef57bce82285c1267145755e4000000000000000000000020f374c01e03f94a174ffabaa2b67ec6e4ff231b4bcb0d8df9d1b0b3b1d704bb69"
+      },
+      "expectedStatus": "PXP_PUNCTURED",
+      "expectedOutputs": [],
+      "expectedDigest": "1c6b91eb47bfa1a05f0d617a538f9ebc431ab52cf5a4164527cc86e337e79b6d"
+    },
+    {
+      "tcId": 30302,
+      "fixtureId": 10101,
+      "operation": "sign-puncture-check",
+      "comment": "Below-capacity k=1 false-positive collision (ordinal 374 maps to burned pos 420).",
+      "flags": [
+        "negative-conformance",
+        "puncture-safety"
+      ],
+      "inputs": {
+        "k": 1,
+        "burnedPosition": 420,
+        "collidingOrdinal": 374
+      },
+      "expectedStatus": "PXP_PUNCTURED",
+      "expectedOutputs": [],
+      "expectedDigest": "a94e51243b04b6b5d66503f2bd94e44f77433de6a9e8807c9dfbbad82766caf9"
+    },
+    {
+      "tcId": 30303,
+      "fixtureId": 30101,
+      "operation": "sign-puncture-check",
+      "comment": "Live tag rejected at burn capacity ceiling -> PXP_LIMIT.",
+      "flags": [
+        "negative-conformance",
+        "capacity-limit"
+      ],
+      "inputs": {
+        "capacity": 4,
+        "burnCount": 4
+      },
+      "expectedStatus": "PXP_LIMIT",
+      "expectedOutputs": [],
+      "expectedDigest": "2c9bac55772aa69083e87160460a966a76726052ca353b633ac68fc9f2b2ed64"
+    },
+    {
+      "tcId": 30304,
+      "fixtureId": 30102,
+      "operation": "sign-puncture-check",
+      "comment": "Mode 1 second payload while local_burn open -> PXP_NOT_READY.",
+      "flags": [
+        "negative-conformance",
+        "mode-slot-tag"
+      ],
+      "inputs": {
+        "slotHex": "0000000000000007",
+        "localBurn": true,
+        "messageHex": "2fc0a301fb9b5f5f4b89247c4c8c712112bea13a724ec15916691bb3a5cf82c0e1479f1a25fec0dc1079cc2234384437016abaa257ccbd91d4a1f596f13e8a460000000000000007000000206ca0dca4f95eea865442817134163c96c00b87d891910df36f12146e9c701d4e"
+      },
+      "expectedStatus": "PXP_NOT_READY",
+      "expectedOutputs": [],
+      "expectedDigest": "78fd94c247e3690afa44def5f5ef35adc88b741cab7cb4b234cfba98717bf0cf"
+    },
+    {
+      "tcId": 30401,
+      "fixtureId": 30101,
+      "operation": "verify-cert",
+      "comment": "Reject Mode 0 certificate verified under Mode 1 context.",
+      "flags": [
+        "negative-conformance",
+        "domain-separation"
+      ],
+      "inputs": {
+        "paramsHex": "50585031011f8427e314e05c00390b515449033fafeba0158fbc35dd47d523e1736d5cb4ea0000000000000001000001e00400000004000000000000000748b1f64e9d359300088f70009edeeed3ecbc06a50fa288bff3faace2d1f18c159b77e34cdcfb7dd7338df8ecb075383acc6c29f8214e4102009a83ce4ec4ff34",
+        "rosterHex": "00021a3a2354a3ea8d18c51f1bf24461169bbac78f814bd7cd4f603c250eb0132a400000000000000002907236d42562927a9dd976b4fbea241b8d073eba9cf40d4fbbe273119d44330e62bc8db00bee034d6eadc918cb2fb9660f0665f5563d449a5f66112ce189445cc64d67973c6ac24069eb8f2b4aca9184d9c31b679a73cbaf6f544cd3638628de96c8877702cc6a14f0077dae1c082e9e5528ae543b464b32c68a9d4c4dcb7857b8c78982e0c2269216099a004dd81722f2c7b5c7bc1550fd979d06d40b9b4fb8e602b1ed3f2c24756964fa3949490b09000000000000000183f466a6d0f52ffb9c9240875105bc806b9708d7b16b5fedc5163ce1e4fe50ca805d033f403a30b4c1846121d61ed58c06ee0f24510f592539fcf60ac92723610bb257329a0fc80e19bcdaa083a07fd9ea470278e688c3dae0fe0b23eebed8d98c6f70bc0531886c4801b2f95af449d42bb997fdcb80083a31adca28f781250b11eddb6f74b4ba6356b8954c2056f4aa",
+        "messageHex": "69a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf3e99cd7c408a909e3af5e90e15f307002788ccdef57bce82285c1267145755e4000000000000000000000020f374c01e03f94a174ffabaa2b67ec6e4ff231b4bcb0d8df9d1b0b3b1d704bb69",
+        "certificateHex": "5058433169a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf000200000001b3c8056f75456af98bcb2b4e64f9dbd55983672da173ad5caf4dc3dae138404dc45d2ac36c32a663934533d50758796683682ae2e90660166a4972216487dfe786c1a4de86d8f791f23fea08dc4f58f81d4b647d25d1f898b073ad16d4562096087309cf816154665d26b5ba3d6da88703fb412f59a9316d7ec1c52379e1899b5df0e4b1db9be7ba5388d4267c13522303"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "47681377b2fd548186f22b78272b474f570af4cdb7154d5811608125486805ad"
+    },
+    {
+      "tcId": 30402,
+      "fixtureId": 30101,
+      "operation": "verify-cert",
+      "comment": "Reject certificate verified under different network/committee context.",
+      "flags": [
+        "negative-conformance",
+        "domain-separation"
+      ],
+      "inputs": {
+        "paramsHex": "5058503100b778b40754a75b60104f1c88b1feae97fa5e4caf6378862a7ebd9544e75f4a430000000000000001000001e004000000040000000000000000b277cd8e27cfc6090252d150b0a6da3ec91aa84e42ffa3462082c24ee72c30684271d96b74c2d11b339aab1c1c0f3dfd7913c532ac0ce06184d910783dce4a89",
+        "rosterHex": "00024b46d2b26eaee31c7d9dd7b02cab1622b7b6a4278a41018d440ad6f1230153ab0000000000000002a207375c8fdcbd976eeb7bd0af5332b5f0467cfadb42f5b8b79abf4dd1aedb8d754f26860a4649aafa196ff8a4c72fe011903cda3c3b2e7d48b1f29da6bbd3945209b73ade12db734049c658c20ece6121bb987b5af73907ecce53d6f5abeb43a5a8cdac3a8c198fe7f1d42086f180aae378ca220411f40f616890c4b6007032d949b9d47a833b23f99d39db5b16d891fbf34b590f5bb11c3f59da1cb8a06923f50933d83420fc04af4e97240ee3c3b60000000000000001a25809e4cd061908c195c920381e627080f1a58646e14b3273169a71baa2849d30d96fe2d805a8c3fc8aa4b441bd121e13ceac1c1d5730a8dfbb44ca77723af912c61ae36a8b14f326ee0b68aa55f528016a684c0d38bf51997d9689baf3fce5a801ab463fae0c2cb99f19f1bc80a99841c00ada6d01959fb7c454b807d99bb35ff2d0d78a7ceae5c9cdb63c823494b2",
+        "messageHex": "69a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf3e99cd7c408a909e3af5e90e15f307002788ccdef57bce82285c1267145755e4000000000000000000000020f374c01e03f94a174ffabaa2b67ec6e4ff231b4bcb0d8df9d1b0b3b1d704bb69",
+        "certificateHex": "5058433169a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf000200000001b3c8056f75456af98bcb2b4e64f9dbd55983672da173ad5caf4dc3dae138404dc45d2ac36c32a663934533d50758796683682ae2e90660166a4972216487dfe786c1a4de86d8f791f23fea08dc4f58f81d4b647d25d1f898b073ad16d4562096087309cf816154665d26b5ba3d6da88703fb412f59a9316d7ec1c52379e1899b5df0e4b1db9be7ba5388d4267c13522303"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "c8fb4ee18f18519bef00f3716380d9853e37c78456403706ebe5cf95d87b5444"
+    },
+    {
+      "tcId": 30403,
+      "fixtureId": 30101,
+      "operation": "verify-cert",
+      "comment": "Reject certificate replayed with changed payload.",
+      "flags": [
+        "negative-conformance",
+        "binding"
+      ],
+      "inputs": {
+        "paramsHex": "505850310051e5c3ed5d47205aaac5090b85becb564ffae8275d8d4823c189a53c879063600000000000000001000001e004000000040000000000000000cfac15e3a4b54b1c4d0ad8c6cba01e6e8f826de3a77c3c642ecc7dcc33066da89babb0ee16b6fefdfd6e6f5dde67990969085d01199719f94448c9420125dc0a",
+        "rosterHex": "0002190d5035e071722482c20f3505650aa45bb3ec8887c35b1bd2e316e9972daed60000000000000002934a1369b53dd51df3e07ed8a85ac942185182f2840ea6590da9bce6846f69e0f390cfc4348c5c1137ab2ceea0d1d909131a9fe10a344e4ae980494fbc82ff76878774ef3316bec27c0c01b6de687d26fac9713fa7cfe3c7a24c7a725dd7dc578b027f1964420a81f91e5ae28a52c9766c2669f0817aa050aad6b129ca531cedeee6b344f9df96d41881bc8ce3498cf69e2216768414bc24fd9bbef459c3f8efb7c1b845ff544102f747c7eeba15cee60000000000000001ab84127c7daa7c1d806d6ce5a530c0e0f12310c7987488007ac6211e44ecbe8e6fa661db9a3d57017595cdd7025b26f20979f3dafa6cff31a628a33b859bcc99f1911ad08def5554f57d88c712a84160f99d12e3bd4093dc1b9210f126ca1401939fb1e4f6e54e994297a550ec154de0d27b6b82c4bfe034253e4a1252ee271d20c694677304fccbf7c834b3f60ee876",
+        "messageHex": "69a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf3e99cd7c408a909e3af5e90e15f307002788ccdef57bce82285c1267145755e40000000000000000000000208f32e5012ac796e4a349b8ff13e5d5eb4e26facce06ba4c30bcd6ace18c9343b",
+        "certificateHex": "5058433169a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf000200000001b3c8056f75456af98bcb2b4e64f9dbd55983672da173ad5caf4dc3dae138404dc45d2ac36c32a663934533d50758796683682ae2e90660166a4972216487dfe786c1a4de86d8f791f23fea08dc4f58f81d4b647d25d1f898b073ad16d4562096087309cf816154665d26b5ba3d6da88703fb412f59a9316d7ec1c52379e1899b5df0e4b1db9be7ba5388d4267c13522303"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "d245e684ddc1a2f92a192a342af7000097eca20d34a766444fbef3bfce0a4e78"
+    },
+    {
+      "tcId": 30501,
+      "fixtureId": 30101,
+      "operation": "verify-cert",
+      "comment": "Reject malformed PXC1 certificate (bad-magic-byte0).",
+      "flags": [
+        "negative-conformance",
+        "wire-codec"
+      ],
+      "inputs": {
+        "paramsHex": "505850310051e5c3ed5d47205aaac5090b85becb564ffae8275d8d4823c189a53c879063600000000000000001000001e004000000040000000000000000cfac15e3a4b54b1c4d0ad8c6cba01e6e8f826de3a77c3c642ecc7dcc33066da89babb0ee16b6fefdfd6e6f5dde67990969085d01199719f94448c9420125dc0a",
+        "rosterHex": "0002190d5035e071722482c20f3505650aa45bb3ec8887c35b1bd2e316e9972daed60000000000000002934a1369b53dd51df3e07ed8a85ac942185182f2840ea6590da9bce6846f69e0f390cfc4348c5c1137ab2ceea0d1d909131a9fe10a344e4ae980494fbc82ff76878774ef3316bec27c0c01b6de687d26fac9713fa7cfe3c7a24c7a725dd7dc578b027f1964420a81f91e5ae28a52c9766c2669f0817aa050aad6b129ca531cedeee6b344f9df96d41881bc8ce3498cf69e2216768414bc24fd9bbef459c3f8efb7c1b845ff544102f747c7eeba15cee60000000000000001ab84127c7daa7c1d806d6ce5a530c0e0f12310c7987488007ac6211e44ecbe8e6fa661db9a3d57017595cdd7025b26f20979f3dafa6cff31a628a33b859bcc99f1911ad08def5554f57d88c712a84160f99d12e3bd4093dc1b9210f126ca1401939fb1e4f6e54e994297a550ec154de0d27b6b82c4bfe034253e4a1252ee271d20c694677304fccbf7c834b3f60ee876",
+        "messageHex": "69a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf3e99cd7c408a909e3af5e90e15f307002788ccdef57bce82285c1267145755e4000000000000000000000020f374c01e03f94a174ffabaa2b67ec6e4ff231b4bcb0d8df9d1b0b3b1d704bb69",
+        "certificateHex": "0058433169a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf000200000001b3c8056f75456af98bcb2b4e64f9dbd55983672da173ad5caf4dc3dae138404dc45d2ac36c32a663934533d50758796683682ae2e90660166a4972216487dfe786c1a4de86d8f791f23fea08dc4f58f81d4b647d25d1f898b073ad16d4562096087309cf816154665d26b5ba3d6da88703fb412f59a9316d7ec1c52379e1899b5df0e4b1db9be7ba5388d4267c13522303"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "81d98499096e6fb1ae23e88cc1bfdf29fc3abc07252c9399cfd16215c61ba217"
+    },
+    {
+      "tcId": 30502,
+      "fixtureId": 30101,
+      "operation": "verify-cert",
+      "comment": "Reject malformed PXC1 certificate (bad-version-digit-2).",
+      "flags": [
+        "negative-conformance",
+        "wire-codec"
+      ],
+      "inputs": {
+        "paramsHex": "505850310051e5c3ed5d47205aaac5090b85becb564ffae8275d8d4823c189a53c879063600000000000000001000001e004000000040000000000000000cfac15e3a4b54b1c4d0ad8c6cba01e6e8f826de3a77c3c642ecc7dcc33066da89babb0ee16b6fefdfd6e6f5dde67990969085d01199719f94448c9420125dc0a",
+        "rosterHex": "0002190d5035e071722482c20f3505650aa45bb3ec8887c35b1bd2e316e9972daed60000000000000002934a1369b53dd51df3e07ed8a85ac942185182f2840ea6590da9bce6846f69e0f390cfc4348c5c1137ab2ceea0d1d909131a9fe10a344e4ae980494fbc82ff76878774ef3316bec27c0c01b6de687d26fac9713fa7cfe3c7a24c7a725dd7dc578b027f1964420a81f91e5ae28a52c9766c2669f0817aa050aad6b129ca531cedeee6b344f9df96d41881bc8ce3498cf69e2216768414bc24fd9bbef459c3f8efb7c1b845ff544102f747c7eeba15cee60000000000000001ab84127c7daa7c1d806d6ce5a530c0e0f12310c7987488007ac6211e44ecbe8e6fa661db9a3d57017595cdd7025b26f20979f3dafa6cff31a628a33b859bcc99f1911ad08def5554f57d88c712a84160f99d12e3bd4093dc1b9210f126ca1401939fb1e4f6e54e994297a550ec154de0d27b6b82c4bfe034253e4a1252ee271d20c694677304fccbf7c834b3f60ee876",
+        "messageHex": "69a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf3e99cd7c408a909e3af5e90e15f307002788ccdef57bce82285c1267145755e4000000000000000000000020f374c01e03f94a174ffabaa2b67ec6e4ff231b4bcb0d8df9d1b0b3b1d704bb69",
+        "certificateHex": "5058433269a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf000200000001b3c8056f75456af98bcb2b4e64f9dbd55983672da173ad5caf4dc3dae138404dc45d2ac36c32a663934533d50758796683682ae2e90660166a4972216487dfe786c1a4de86d8f791f23fea08dc4f58f81d4b647d25d1f898b073ad16d4562096087309cf816154665d26b5ba3d6da88703fb412f59a9316d7ec1c52379e1899b5df0e4b1db9be7ba5388d4267c13522303"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "be537552cfec95f0f3fd19afc6196b9d60305fe26209551f25c587e1bd675295"
+    },
+    {
+      "tcId": 30503,
+      "fixtureId": 30101,
+      "operation": "verify-cert",
+      "comment": "Reject malformed PXC1 certificate (trailing-zero-byte).",
+      "flags": [
+        "negative-conformance",
+        "wire-codec"
+      ],
+      "inputs": {
+        "paramsHex": "505850310051e5c3ed5d47205aaac5090b85becb564ffae8275d8d4823c189a53c879063600000000000000001000001e004000000040000000000000000cfac15e3a4b54b1c4d0ad8c6cba01e6e8f826de3a77c3c642ecc7dcc33066da89babb0ee16b6fefdfd6e6f5dde67990969085d01199719f94448c9420125dc0a",
+        "rosterHex": "0002190d5035e071722482c20f3505650aa45bb3ec8887c35b1bd2e316e9972daed60000000000000002934a1369b53dd51df3e07ed8a85ac942185182f2840ea6590da9bce6846f69e0f390cfc4348c5c1137ab2ceea0d1d909131a9fe10a344e4ae980494fbc82ff76878774ef3316bec27c0c01b6de687d26fac9713fa7cfe3c7a24c7a725dd7dc578b027f1964420a81f91e5ae28a52c9766c2669f0817aa050aad6b129ca531cedeee6b344f9df96d41881bc8ce3498cf69e2216768414bc24fd9bbef459c3f8efb7c1b845ff544102f747c7eeba15cee60000000000000001ab84127c7daa7c1d806d6ce5a530c0e0f12310c7987488007ac6211e44ecbe8e6fa661db9a3d57017595cdd7025b26f20979f3dafa6cff31a628a33b859bcc99f1911ad08def5554f57d88c712a84160f99d12e3bd4093dc1b9210f126ca1401939fb1e4f6e54e994297a550ec154de0d27b6b82c4bfe034253e4a1252ee271d20c694677304fccbf7c834b3f60ee876",
+        "messageHex": "69a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf3e99cd7c408a909e3af5e90e15f307002788ccdef57bce82285c1267145755e4000000000000000000000020f374c01e03f94a174ffabaa2b67ec6e4ff231b4bcb0d8df9d1b0b3b1d704bb69",
+        "certificateHex": "5058433169a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf000200000001b3c8056f75456af98bcb2b4e64f9dbd55983672da173ad5caf4dc3dae138404dc45d2ac36c32a663934533d50758796683682ae2e90660166a4972216487dfe786c1a4de86d8f791f23fea08dc4f58f81d4b647d25d1f898b073ad16d4562096087309cf816154665d26b5ba3d6da88703fb412f59a9316d7ec1c52379e1899b5df0e4b1db9be7ba5388d4267c1352230300"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "e650e76291b53a1dbeca1935fece41c428345d7266a694239dcbbc424492a211"
+    },
+    {
+      "tcId": 30504,
+      "fixtureId": 30101,
+      "operation": "verify-cert",
+      "comment": "Reject malformed PXC1 certificate (truncated-35-bytes).",
+      "flags": [
+        "negative-conformance",
+        "wire-codec"
+      ],
+      "inputs": {
+        "paramsHex": "505850310051e5c3ed5d47205aaac5090b85becb564ffae8275d8d4823c189a53c879063600000000000000001000001e004000000040000000000000000cfac15e3a4b54b1c4d0ad8c6cba01e6e8f826de3a77c3c642ecc7dcc33066da89babb0ee16b6fefdfd6e6f5dde67990969085d01199719f94448c9420125dc0a",
+        "rosterHex": "0002190d5035e071722482c20f3505650aa45bb3ec8887c35b1bd2e316e9972daed60000000000000002934a1369b53dd51df3e07ed8a85ac942185182f2840ea6590da9bce6846f69e0f390cfc4348c5c1137ab2ceea0d1d909131a9fe10a344e4ae980494fbc82ff76878774ef3316bec27c0c01b6de687d26fac9713fa7cfe3c7a24c7a725dd7dc578b027f1964420a81f91e5ae28a52c9766c2669f0817aa050aad6b129ca531cedeee6b344f9df96d41881bc8ce3498cf69e2216768414bc24fd9bbef459c3f8efb7c1b845ff544102f747c7eeba15cee60000000000000001ab84127c7daa7c1d806d6ce5a530c0e0f12310c7987488007ac6211e44ecbe8e6fa661db9a3d57017595cdd7025b26f20979f3dafa6cff31a628a33b859bcc99f1911ad08def5554f57d88c712a84160f99d12e3bd4093dc1b9210f126ca1401939fb1e4f6e54e994297a550ec154de0d27b6b82c4bfe034253e4a1252ee271d20c694677304fccbf7c834b3f60ee876",
+        "messageHex": "69a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf3e99cd7c408a909e3af5e90e15f307002788ccdef57bce82285c1267145755e4000000000000000000000020f374c01e03f94a174ffabaa2b67ec6e4ff231b4bcb0d8df9d1b0b3b1d704bb69",
+        "certificateHex": "5058433169a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "93efdac25feac2bf3f8bffd98f549998478b1548b474521515b0b1d6f1385fb8"
+    },
+    {
+      "tcId": 30505,
+      "fixtureId": 30101,
+      "operation": "verify-cert",
+      "comment": "Reject malformed PXC1 certificate (missing-selector-byte).",
+      "flags": [
+        "negative-conformance",
+        "wire-codec"
+      ],
+      "inputs": {
+        "paramsHex": "505850310051e5c3ed5d47205aaac5090b85becb564ffae8275d8d4823c189a53c879063600000000000000001000001e004000000040000000000000000cfac15e3a4b54b1c4d0ad8c6cba01e6e8f826de3a77c3c642ecc7dcc33066da89babb0ee16b6fefdfd6e6f5dde67990969085d01199719f94448c9420125dc0a",
+        "rosterHex": "0002190d5035e071722482c20f3505650aa45bb3ec8887c35b1bd2e316e9972daed60000000000000002934a1369b53dd51df3e07ed8a85ac942185182f2840ea6590da9bce6846f69e0f390cfc4348c5c1137ab2ceea0d1d909131a9fe10a344e4ae980494fbc82ff76878774ef3316bec27c0c01b6de687d26fac9713fa7cfe3c7a24c7a725dd7dc578b027f1964420a81f91e5ae28a52c9766c2669f0817aa050aad6b129ca531cedeee6b344f9df96d41881bc8ce3498cf69e2216768414bc24fd9bbef459c3f8efb7c1b845ff544102f747c7eeba15cee60000000000000001ab84127c7daa7c1d806d6ce5a530c0e0f12310c7987488007ac6211e44ecbe8e6fa661db9a3d57017595cdd7025b26f20979f3dafa6cff31a628a33b859bcc99f1911ad08def5554f57d88c712a84160f99d12e3bd4093dc1b9210f126ca1401939fb1e4f6e54e994297a550ec154de0d27b6b82c4bfe034253e4a1252ee271d20c694677304fccbf7c834b3f60ee876",
+        "messageHex": "69a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf3e99cd7c408a909e3af5e90e15f307002788ccdef57bce82285c1267145755e4000000000000000000000020f374c01e03f94a174ffabaa2b67ec6e4ff231b4bcb0d8df9d1b0b3b1d704bb69",
+        "certificateHex": "5058433169a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf000200000001b3c8056f75456af98bcb2b4e64f9dbd55983672da173ad5caf4dc3dae138404dc45d2ac36c32a663934533d50758796683682ae2e90660166a4972216487dfe786c1a4de86d8f791f23fea08dc4f58f81d4b647d25d1f898b073ad16d4562096087309cf816154665d26b5ba3d6da88703fb412f59a9316d7ec1c52379e1899b5df0e4b1db9be7ba5388d4267c135223"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "1b7b88caadc41bee7bc59ba4a36d22be4a948203193cc86483a69c08b7f3023f"
+    },
+    {
+      "tcId": 30506,
+      "fixtureId": 30101,
+      "operation": "verify-cert",
+      "comment": "Reject malformed PXC1 certificate (selector-equals-k).",
+      "flags": [
+        "negative-conformance",
+        "wire-codec"
+      ],
+      "inputs": {
+        "paramsHex": "505850310051e5c3ed5d47205aaac5090b85becb564ffae8275d8d4823c189a53c879063600000000000000001000001e004000000040000000000000000cfac15e3a4b54b1c4d0ad8c6cba01e6e8f826de3a77c3c642ecc7dcc33066da89babb0ee16b6fefdfd6e6f5dde67990969085d01199719f94448c9420125dc0a",
+        "rosterHex": "0002190d5035e071722482c20f3505650aa45bb3ec8887c35b1bd2e316e9972daed60000000000000002934a1369b53dd51df3e07ed8a85ac942185182f2840ea6590da9bce6846f69e0f390cfc4348c5c1137ab2ceea0d1d909131a9fe10a344e4ae980494fbc82ff76878774ef3316bec27c0c01b6de687d26fac9713fa7cfe3c7a24c7a725dd7dc578b027f1964420a81f91e5ae28a52c9766c2669f0817aa050aad6b129ca531cedeee6b344f9df96d41881bc8ce3498cf69e2216768414bc24fd9bbef459c3f8efb7c1b845ff544102f747c7eeba15cee60000000000000001ab84127c7daa7c1d806d6ce5a530c0e0f12310c7987488007ac6211e44ecbe8e6fa661db9a3d57017595cdd7025b26f20979f3dafa6cff31a628a33b859bcc99f1911ad08def5554f57d88c712a84160f99d12e3bd4093dc1b9210f126ca1401939fb1e4f6e54e994297a550ec154de0d27b6b82c4bfe034253e4a1252ee271d20c694677304fccbf7c834b3f60ee876",
+        "messageHex": "69a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf3e99cd7c408a909e3af5e90e15f307002788ccdef57bce82285c1267145755e4000000000000000000000020f374c01e03f94a174ffabaa2b67ec6e4ff231b4bcb0d8df9d1b0b3b1d704bb69",
+        "certificateHex": "5058433169a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf000200000001b3c8056f75456af98bcb2b4e64f9dbd55983672da173ad5caf4dc3dae138404dc45d2ac36c32a663934533d50758796683682ae2e90660166a4972216487dfe786c1a4de86d8f791f23fea08dc4f58f81d4b647d25d1f898b073ad16d4562096087309cf816154665d26b5ba3d6da88703fb412f59a9316d7ec1c52379e1899b5df0e4b1db9be7ba5388d4267c13522304"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "9fb75b76cd8010d30a9e992a74126cbf22b94a4fbd3cecca6a31a137bab54e4a"
+    },
+    {
+      "tcId": 30507,
+      "fixtureId": 30101,
+      "operation": "verify-cert",
+      "comment": "Reject malformed PXC1 certificate (selector-255).",
+      "flags": [
+        "negative-conformance",
+        "wire-codec"
+      ],
+      "inputs": {
+        "paramsHex": "505850310051e5c3ed5d47205aaac5090b85becb564ffae8275d8d4823c189a53c879063600000000000000001000001e004000000040000000000000000cfac15e3a4b54b1c4d0ad8c6cba01e6e8f826de3a77c3c642ecc7dcc33066da89babb0ee16b6fefdfd6e6f5dde67990969085d01199719f94448c9420125dc0a",
+        "rosterHex": "0002190d5035e071722482c20f3505650aa45bb3ec8887c35b1bd2e316e9972daed60000000000000002934a1369b53dd51df3e07ed8a85ac942185182f2840ea6590da9bce6846f69e0f390cfc4348c5c1137ab2ceea0d1d909131a9fe10a344e4ae980494fbc82ff76878774ef3316bec27c0c01b6de687d26fac9713fa7cfe3c7a24c7a725dd7dc578b027f1964420a81f91e5ae28a52c9766c2669f0817aa050aad6b129ca531cedeee6b344f9df96d41881bc8ce3498cf69e2216768414bc24fd9bbef459c3f8efb7c1b845ff544102f747c7eeba15cee60000000000000001ab84127c7daa7c1d806d6ce5a530c0e0f12310c7987488007ac6211e44ecbe8e6fa661db9a3d57017595cdd7025b26f20979f3dafa6cff31a628a33b859bcc99f1911ad08def5554f57d88c712a84160f99d12e3bd4093dc1b9210f126ca1401939fb1e4f6e54e994297a550ec154de0d27b6b82c4bfe034253e4a1252ee271d20c694677304fccbf7c834b3f60ee876",
+        "messageHex": "69a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf3e99cd7c408a909e3af5e90e15f307002788ccdef57bce82285c1267145755e4000000000000000000000020f374c01e03f94a174ffabaa2b67ec6e4ff231b4bcb0d8df9d1b0b3b1d704bb69",
+        "certificateHex": "5058433169a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf000200000001b3c8056f75456af98bcb2b4e64f9dbd55983672da173ad5caf4dc3dae138404dc45d2ac36c32a663934533d50758796683682ae2e90660166a4972216487dfe786c1a4de86d8f791f23fea08dc4f58f81d4b647d25d1f898b073ad16d4562096087309cf816154665d26b5ba3d6da88703fb412f59a9316d7ec1c52379e1899b5df0e4b1db9be7ba5388d4267c135223ff"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "220a65ada680897c6216cdadb73d6e2a05406ba72f861b49439d96c27821f8a4"
+    },
+    {
+      "tcId": 30601,
+      "fixtureId": 30101,
+      "operation": "verify-cert",
+      "comment": "Reject PXC1 structural violation (count-zero).",
+      "flags": [
+        "negative-conformance",
+        "wire-codec"
+      ],
+      "inputs": {
+        "paramsHex": "505850310051e5c3ed5d47205aaac5090b85becb564ffae8275d8d4823c189a53c879063600000000000000001000001e004000000040000000000000000cfac15e3a4b54b1c4d0ad8c6cba01e6e8f826de3a77c3c642ecc7dcc33066da89babb0ee16b6fefdfd6e6f5dde67990969085d01199719f94448c9420125dc0a",
+        "rosterHex": "0002190d5035e071722482c20f3505650aa45bb3ec8887c35b1bd2e316e9972daed60000000000000002934a1369b53dd51df3e07ed8a85ac942185182f2840ea6590da9bce6846f69e0f390cfc4348c5c1137ab2ceea0d1d909131a9fe10a344e4ae980494fbc82ff76878774ef3316bec27c0c01b6de687d26fac9713fa7cfe3c7a24c7a725dd7dc578b027f1964420a81f91e5ae28a52c9766c2669f0817aa050aad6b129ca531cedeee6b344f9df96d41881bc8ce3498cf69e2216768414bc24fd9bbef459c3f8efb7c1b845ff544102f747c7eeba15cee60000000000000001ab84127c7daa7c1d806d6ce5a530c0e0f12310c7987488007ac6211e44ecbe8e6fa661db9a3d57017595cdd7025b26f20979f3dafa6cff31a628a33b859bcc99f1911ad08def5554f57d88c712a84160f99d12e3bd4093dc1b9210f126ca1401939fb1e4f6e54e994297a550ec154de0d27b6b82c4bfe034253e4a1252ee271d20c694677304fccbf7c834b3f60ee876",
+        "messageHex": "69a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf3e99cd7c408a909e3af5e90e15f307002788ccdef57bce82285c1267145755e4000000000000000000000020f374c01e03f94a174ffabaa2b67ec6e4ff231b4bcb0d8df9d1b0b3b1d704bb69",
+        "certificateHex": "5058433169a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf0000b3c8056f75456af98bcb2b4e64f9dbd55983672da173ad5caf4dc3dae138404dc45d2ac36c32a663934533d50758796683682ae2e90660166a4972216487dfe786c1a4de86d8f791f23fea08dc4f58f81d4b647d25d1f898b073ad16d4562096087309cf816154665d26b5ba3d6da88703fb412f59a9316d7ec1c52379e1899b5df0e4b1db9be7ba5388d4267c13522303"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "ec36839b80a84c2aa605382f951c312c1a3679d4e12c934d44b715040e874504"
+    },
+    {
+      "tcId": 30602,
+      "fixtureId": 30101,
+      "operation": "verify-cert",
+      "comment": "Reject PXC1 structural violation (count-1025).",
+      "flags": [
+        "negative-conformance",
+        "wire-codec"
+      ],
+      "inputs": {
+        "paramsHex": "505850310051e5c3ed5d47205aaac5090b85becb564ffae8275d8d4823c189a53c879063600000000000000001000001e004000000040000000000000000cfac15e3a4b54b1c4d0ad8c6cba01e6e8f826de3a77c3c642ecc7dcc33066da89babb0ee16b6fefdfd6e6f5dde67990969085d01199719f94448c9420125dc0a",
+        "rosterHex": "0002190d5035e071722482c20f3505650aa45bb3ec8887c35b1bd2e316e9972daed60000000000000002934a1369b53dd51df3e07ed8a85ac942185182f2840ea6590da9bce6846f69e0f390cfc4348c5c1137ab2ceea0d1d909131a9fe10a344e4ae980494fbc82ff76878774ef3316bec27c0c01b6de687d26fac9713fa7cfe3c7a24c7a725dd7dc578b027f1964420a81f91e5ae28a52c9766c2669f0817aa050aad6b129ca531cedeee6b344f9df96d41881bc8ce3498cf69e2216768414bc24fd9bbef459c3f8efb7c1b845ff544102f747c7eeba15cee60000000000000001ab84127c7daa7c1d806d6ce5a530c0e0f12310c7987488007ac6211e44ecbe8e6fa661db9a3d57017595cdd7025b26f20979f3dafa6cff31a628a33b859bcc99f1911ad08def5554f57d88c712a84160f99d12e3bd4093dc1b9210f126ca1401939fb1e4f6e54e994297a550ec154de0d27b6b82c4bfe034253e4a1252ee271d20c694677304fccbf7c834b3f60ee876",
+        "messageHex": "69a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf3e99cd7c408a909e3af5e90e15f307002788ccdef57bce82285c1267145755e4000000000000000000000020f374c01e03f94a174ffabaa2b67ec6e4ff231b4bcb0d8df9d1b0b3b1d704bb69",
+        "certificateHex": "5058433169a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf040100000001b3c8056f75456af98bcb2b4e64f9dbd55983672da173ad5caf4dc3dae138404dc45d2ac36c32a663934533d50758796683682ae2e90660166a4972216487dfe786c1a4de86d8f791f23fea08dc4f58f81d4b647d25d1f898b073ad16d4562096087309cf816154665d26b5ba3d6da88703fb412f59a9316d7ec1c52379e1899b5df0e4b1db9be7ba5388d4267c13522303"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "2f4d8683b4d86877377b7e5ae5c6e271b4ecf3238ca33c13a7f152d899d37592"
+    },
+    {
+      "tcId": 30603,
+      "fixtureId": 30101,
+      "operation": "verify-cert",
+      "comment": "Reject PXC1 structural violation (out-of-roster-index).",
+      "flags": [
+        "negative-conformance",
+        "wire-codec"
+      ],
+      "inputs": {
+        "paramsHex": "505850310051e5c3ed5d47205aaac5090b85becb564ffae8275d8d4823c189a53c879063600000000000000001000001e004000000040000000000000000cfac15e3a4b54b1c4d0ad8c6cba01e6e8f826de3a77c3c642ecc7dcc33066da89babb0ee16b6fefdfd6e6f5dde67990969085d01199719f94448c9420125dc0a",
+        "rosterHex": "0002190d5035e071722482c20f3505650aa45bb3ec8887c35b1bd2e316e9972daed60000000000000002934a1369b53dd51df3e07ed8a85ac942185182f2840ea6590da9bce6846f69e0f390cfc4348c5c1137ab2ceea0d1d909131a9fe10a344e4ae980494fbc82ff76878774ef3316bec27c0c01b6de687d26fac9713fa7cfe3c7a24c7a725dd7dc578b027f1964420a81f91e5ae28a52c9766c2669f0817aa050aad6b129ca531cedeee6b344f9df96d41881bc8ce3498cf69e2216768414bc24fd9bbef459c3f8efb7c1b845ff544102f747c7eeba15cee60000000000000001ab84127c7daa7c1d806d6ce5a530c0e0f12310c7987488007ac6211e44ecbe8e6fa661db9a3d57017595cdd7025b26f20979f3dafa6cff31a628a33b859bcc99f1911ad08def5554f57d88c712a84160f99d12e3bd4093dc1b9210f126ca1401939fb1e4f6e54e994297a550ec154de0d27b6b82c4bfe034253e4a1252ee271d20c694677304fccbf7c834b3f60ee876",
+        "messageHex": "69a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf3e99cd7c408a909e3af5e90e15f307002788ccdef57bce82285c1267145755e4000000000000000000000020f374c01e03f94a174ffabaa2b67ec6e4ff231b4bcb0d8df9d1b0b3b1d704bb69",
+        "certificateHex": "5058433169a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf000200000002b3c8056f75456af98bcb2b4e64f9dbd55983672da173ad5caf4dc3dae138404dc45d2ac36c32a663934533d50758796683682ae2e90660166a4972216487dfe786c1a4de86d8f791f23fea08dc4f58f81d4b647d25d1f898b073ad16d4562096087309cf816154665d26b5ba3d6da88703fb412f59a9316d7ec1c52379e1899b5df0e4b1db9be7ba5388d4267c13522303"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "07389f3bdff5eff3acb2c7fa64a121c256c54295c90bb380f72c299e338fad74"
+    },
+    {
+      "tcId": 30604,
+      "fixtureId": 30101,
+      "operation": "verify-cert",
+      "comment": "Reject PXC1 structural violation (non-increasing-indices).",
+      "flags": [
+        "negative-conformance",
+        "wire-codec"
+      ],
+      "inputs": {
+        "paramsHex": "505850310051e5c3ed5d47205aaac5090b85becb564ffae8275d8d4823c189a53c879063600000000000000001000001e004000000040000000000000000cfac15e3a4b54b1c4d0ad8c6cba01e6e8f826de3a77c3c642ecc7dcc33066da89babb0ee16b6fefdfd6e6f5dde67990969085d01199719f94448c9420125dc0a",
+        "rosterHex": "0002190d5035e071722482c20f3505650aa45bb3ec8887c35b1bd2e316e9972daed60000000000000002934a1369b53dd51df3e07ed8a85ac942185182f2840ea6590da9bce6846f69e0f390cfc4348c5c1137ab2ceea0d1d909131a9fe10a344e4ae980494fbc82ff76878774ef3316bec27c0c01b6de687d26fac9713fa7cfe3c7a24c7a725dd7dc578b027f1964420a81f91e5ae28a52c9766c2669f0817aa050aad6b129ca531cedeee6b344f9df96d41881bc8ce3498cf69e2216768414bc24fd9bbef459c3f8efb7c1b845ff544102f747c7eeba15cee60000000000000001ab84127c7daa7c1d806d6ce5a530c0e0f12310c7987488007ac6211e44ecbe8e6fa661db9a3d57017595cdd7025b26f20979f3dafa6cff31a628a33b859bcc99f1911ad08def5554f57d88c712a84160f99d12e3bd4093dc1b9210f126ca1401939fb1e4f6e54e994297a550ec154de0d27b6b82c4bfe034253e4a1252ee271d20c694677304fccbf7c834b3f60ee876",
+        "messageHex": "69a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf3e99cd7c408a909e3af5e90e15f307002788ccdef57bce82285c1267145755e4000000000000000000000020f374c01e03f94a174ffabaa2b67ec6e4ff231b4bcb0d8df9d1b0b3b1d704bb69",
+        "certificateHex": "5058433169a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf000200010000b3c8056f75456af98bcb2b4e64f9dbd55983672da173ad5caf4dc3dae138404dc45d2ac36c32a663934533d50758796683682ae2e90660166a4972216487dfe786c1a4de86d8f791f23fea08dc4f58f81d4b647d25d1f898b073ad16d4562096087309cf816154665d26b5ba3d6da88703fb412f59a9316d7ec1c52379e1899b5df0e4b1db9be7ba5388d4267c13522303"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "422c0f793946c244fa68432574e9b028257ca3aa8d97341fb77fb677088688d2"
+    },
+    {
+      "tcId": 30701,
+      "fixtureId": 30101,
+      "operation": "sig-agg",
+      "comment": "SigAgg rejects duplicate member index in share bundle.",
+      "flags": [
+        "negative-conformance",
+        "sig-agg"
+      ],
+      "inputs": {
+        "paramsHex": "505850310051e5c3ed5d47205aaac5090b85becb564ffae8275d8d4823c189a53c879063600000000000000001000001e004000000040000000000000000cfac15e3a4b54b1c4d0ad8c6cba01e6e8f826de3a77c3c642ecc7dcc33066da89babb0ee16b6fefdfd6e6f5dde67990969085d01199719f94448c9420125dc0a",
+        "rosterHex": "0002190d5035e071722482c20f3505650aa45bb3ec8887c35b1bd2e316e9972daed60000000000000002934a1369b53dd51df3e07ed8a85ac942185182f2840ea6590da9bce6846f69e0f390cfc4348c5c1137ab2ceea0d1d909131a9fe10a344e4ae980494fbc82ff76878774ef3316bec27c0c01b6de687d26fac9713fa7cfe3c7a24c7a725dd7dc578b027f1964420a81f91e5ae28a52c9766c2669f0817aa050aad6b129ca531cedeee6b344f9df96d41881bc8ce3498cf69e2216768414bc24fd9bbef459c3f8efb7c1b845ff544102f747c7eeba15cee60000000000000001ab84127c7daa7c1d806d6ce5a530c0e0f12310c7987488007ac6211e44ecbe8e6fa661db9a3d57017595cdd7025b26f20979f3dafa6cff31a628a33b859bcc99f1911ad08def5554f57d88c712a84160f99d12e3bd4093dc1b9210f126ca1401939fb1e4f6e54e994297a550ec154de0d27b6b82c4bfe034253e4a1252ee271d20c694677304fccbf7c834b3f60ee876",
+        "messageHex": "69a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf3e99cd7c408a909e3af5e90e15f307002788ccdef57bce82285c1267145755e4000000000000000000000020f374c01e03f94a174ffabaa2b67ec6e4ff231b4bcb0d8df9d1b0b3b1d704bb69",
+        "sharesHex": "00025058533169a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf0000b66b6e9264647d06f5093a41f0843e8fd324c305e05bce530df1eca5ab14f5c03fa7a131582f29884fb25e951bdabf5cb2cccbc9274a3cad50d59b33a55db1b6544269e882e4468fcc1500c0352df129753af2d5c465db9c853c810a901c5d0b18f20ab14c644536ed5b0f8ff874bdece659db8e92b327edbce12fc1cbd57862f6c45a4397e2c75d2905ee76321a80f8035058533169a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf0000b66b6e9264647d06f5093a41f0843e8fd324c305e05bce530df1eca5ab14f5c03fa7a131582f29884fb25e951bdabf5cb2cccbc9274a3cad50d59b33a55db1b6544269e882e4468fcc1500c0352df129753af2d5c465db9c853c810a901c5d0b18f20ab14c644536ed5b0f8ff874bdece659db8e92b327edbce12fc1cbd57862f6c45a4397e2c75d2905ee76321a80f803"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "ef011ec4384b5d7ddff6e2504835a1eb1634c1ff9e57e85c29551c1431f4cadc"
+    },
+    {
+      "tcId": 40101,
+      "fixtureId": 30101,
+      "operation": "verify-cert",
+      "comment": "Accepted valid PXC1 certificate passes independent pairing check.",
+      "flags": [
+        "known-answer",
+        "pairing"
+      ],
+      "inputs": {
+        "paramsHex": "505850310051e5c3ed5d47205aaac5090b85becb564ffae8275d8d4823c189a53c879063600000000000000001000001e004000000040000000000000000cfac15e3a4b54b1c4d0ad8c6cba01e6e8f826de3a77c3c642ecc7dcc33066da89babb0ee16b6fefdfd6e6f5dde67990969085d01199719f94448c9420125dc0a",
+        "rosterHex": "0002190d5035e071722482c20f3505650aa45bb3ec8887c35b1bd2e316e9972daed60000000000000002934a1369b53dd51df3e07ed8a85ac942185182f2840ea6590da9bce6846f69e0f390cfc4348c5c1137ab2ceea0d1d909131a9fe10a344e4ae980494fbc82ff76878774ef3316bec27c0c01b6de687d26fac9713fa7cfe3c7a24c7a725dd7dc578b027f1964420a81f91e5ae28a52c9766c2669f0817aa050aad6b129ca531cedeee6b344f9df96d41881bc8ce3498cf69e2216768414bc24fd9bbef459c3f8efb7c1b845ff544102f747c7eeba15cee60000000000000001ab84127c7daa7c1d806d6ce5a530c0e0f12310c7987488007ac6211e44ecbe8e6fa661db9a3d57017595cdd7025b26f20979f3dafa6cff31a628a33b859bcc99f1911ad08def5554f57d88c712a84160f99d12e3bd4093dc1b9210f126ca1401939fb1e4f6e54e994297a550ec154de0d27b6b82c4bfe034253e4a1252ee271d20c694677304fccbf7c834b3f60ee876",
+        "messageHex": "69a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf3e99cd7c408a909e3af5e90e15f307002788ccdef57bce82285c1267145755e4000000000000000000000020f374c01e03f94a174ffabaa2b67ec6e4ff231b4bcb0d8df9d1b0b3b1d704bb69",
+        "certificateHex": "5058433169a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf000200000001b3c8056f75456af98bcb2b4e64f9dbd55983672da173ad5caf4dc3dae138404dc45d2ac36c32a663934533d50758796683682ae2e90660166a4972216487dfe786c1a4de86d8f791f23fea08dc4f58f81d4b647d25d1f898b073ad16d4562096087309cf816154665d26b5ba3d6da88703fb412f59a9316d7ec1c52379e1899b5df0e4b1db9be7ba5388d4267c13522303"
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [],
+      "expectedDigest": "2c54aa6a42d0d7e045c99988aacc56334b18f7db2cb23a99e28b5a713868839f"
+    },
+    {
+      "tcId": 40102,
+      "fixtureId": 30101,
+      "operation": "verify-cert",
+      "comment": "Single-bit flip (s1-bit-flip) rejected by verification.",
+      "flags": [
+        "negative-conformance",
+        "pairing"
+      ],
+      "inputs": {
+        "paramsHex": "505850310051e5c3ed5d47205aaac5090b85becb564ffae8275d8d4823c189a53c879063600000000000000001000001e004000000040000000000000000cfac15e3a4b54b1c4d0ad8c6cba01e6e8f826de3a77c3c642ecc7dcc33066da89babb0ee16b6fefdfd6e6f5dde67990969085d01199719f94448c9420125dc0a",
+        "rosterHex": "0002190d5035e071722482c20f3505650aa45bb3ec8887c35b1bd2e316e9972daed60000000000000002934a1369b53dd51df3e07ed8a85ac942185182f2840ea6590da9bce6846f69e0f390cfc4348c5c1137ab2ceea0d1d909131a9fe10a344e4ae980494fbc82ff76878774ef3316bec27c0c01b6de687d26fac9713fa7cfe3c7a24c7a725dd7dc578b027f1964420a81f91e5ae28a52c9766c2669f0817aa050aad6b129ca531cedeee6b344f9df96d41881bc8ce3498cf69e2216768414bc24fd9bbef459c3f8efb7c1b845ff544102f747c7eeba15cee60000000000000001ab84127c7daa7c1d806d6ce5a530c0e0f12310c7987488007ac6211e44ecbe8e6fa661db9a3d57017595cdd7025b26f20979f3dafa6cff31a628a33b859bcc99f1911ad08def5554f57d88c712a84160f99d12e3bd4093dc1b9210f126ca1401939fb1e4f6e54e994297a550ec154de0d27b6b82c4bfe034253e4a1252ee271d20c694677304fccbf7c834b3f60ee876",
+        "messageHex": "69a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf3e99cd7c408a909e3af5e90e15f307002788ccdef57bce82285c1267145755e4000000000000000000000020f374c01e03f94a174ffabaa2b67ec6e4ff231b4bcb0d8df9d1b0b3b1d704bb69",
+        "certificateHex": "5058433169a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf000200000001b3c8056e75456af98bcb2b4e64f9dbd55983672da173ad5caf4dc3dae138404dc45d2ac36c32a663934533d50758796683682ae2e90660166a4972216487dfe786c1a4de86d8f791f23fea08dc4f58f81d4b647d25d1f898b073ad16d4562096087309cf816154665d26b5ba3d6da88703fb412f59a9316d7ec1c52379e1899b5df0e4b1db9be7ba5388d4267c13522303"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "5fe8692f927f3ba4500be9e5a8ee60688660a5345d22652569077084d084e0e3"
+    },
+    {
+      "tcId": 40103,
+      "fixtureId": 30101,
+      "operation": "verify-cert",
+      "comment": "Single-bit flip (s2-bit-flip) rejected by verification.",
+      "flags": [
+        "negative-conformance",
+        "pairing"
+      ],
+      "inputs": {
+        "paramsHex": "505850310051e5c3ed5d47205aaac5090b85becb564ffae8275d8d4823c189a53c879063600000000000000001000001e004000000040000000000000000cfac15e3a4b54b1c4d0ad8c6cba01e6e8f826de3a77c3c642ecc7dcc33066da89babb0ee16b6fefdfd6e6f5dde67990969085d01199719f94448c9420125dc0a",
+        "rosterHex": "0002190d5035e071722482c20f3505650aa45bb3ec8887c35b1bd2e316e9972daed60000000000000002934a1369b53dd51df3e07ed8a85ac942185182f2840ea6590da9bce6846f69e0f390cfc4348c5c1137ab2ceea0d1d909131a9fe10a344e4ae980494fbc82ff76878774ef3316bec27c0c01b6de687d26fac9713fa7cfe3c7a24c7a725dd7dc578b027f1964420a81f91e5ae28a52c9766c2669f0817aa050aad6b129ca531cedeee6b344f9df96d41881bc8ce3498cf69e2216768414bc24fd9bbef459c3f8efb7c1b845ff544102f747c7eeba15cee60000000000000001ab84127c7daa7c1d806d6ce5a530c0e0f12310c7987488007ac6211e44ecbe8e6fa661db9a3d57017595cdd7025b26f20979f3dafa6cff31a628a33b859bcc99f1911ad08def5554f57d88c712a84160f99d12e3bd4093dc1b9210f126ca1401939fb1e4f6e54e994297a550ec154de0d27b6b82c4bfe034253e4a1252ee271d20c694677304fccbf7c834b3f60ee876",
+        "messageHex": "69a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf3e99cd7c408a909e3af5e90e15f307002788ccdef57bce82285c1267145755e4000000000000000000000020f374c01e03f94a174ffabaa2b67ec6e4ff231b4bcb0d8df9d1b0b3b1d704bb69",
+        "certificateHex": "5058433169a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf000200000001b3c8056f75456af98bcb2b4e64f9dbd55983672da173ad5caf4dc3dae138404dc45d2ac36c32a663934533d50758796683682ae2e90760166a4972216487dfe786c1a4de86d8f791f23fea08dc4f58f81d4b647d25d1f898b073ad16d4562096087309cf816154665d26b5ba3d6da88703fb412f59a9316d7ec1c52379e1899b5df0e4b1db9be7ba5388d4267c13522303"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "73369bc2ccece85632b0a005243092b6ecf077416883433a3fe61006815d020f"
+    },
+    {
+      "tcId": 40104,
+      "fixtureId": 30101,
+      "operation": "verify-cert",
+      "comment": "Single-bit flip (selector-bit-flip) rejected by verification.",
+      "flags": [
+        "negative-conformance",
+        "pairing"
+      ],
+      "inputs": {
+        "paramsHex": "505850310051e5c3ed5d47205aaac5090b85becb564ffae8275d8d4823c189a53c879063600000000000000001000001e004000000040000000000000000cfac15e3a4b54b1c4d0ad8c6cba01e6e8f826de3a77c3c642ecc7dcc33066da89babb0ee16b6fefdfd6e6f5dde67990969085d01199719f94448c9420125dc0a",
+        "rosterHex": "0002190d5035e071722482c20f3505650aa45bb3ec8887c35b1bd2e316e9972daed60000000000000002934a1369b53dd51df3e07ed8a85ac942185182f2840ea6590da9bce6846f69e0f390cfc4348c5c1137ab2ceea0d1d909131a9fe10a344e4ae980494fbc82ff76878774ef3316bec27c0c01b6de687d26fac9713fa7cfe3c7a24c7a725dd7dc578b027f1964420a81f91e5ae28a52c9766c2669f0817aa050aad6b129ca531cedeee6b344f9df96d41881bc8ce3498cf69e2216768414bc24fd9bbef459c3f8efb7c1b845ff544102f747c7eeba15cee60000000000000001ab84127c7daa7c1d806d6ce5a530c0e0f12310c7987488007ac6211e44ecbe8e6fa661db9a3d57017595cdd7025b26f20979f3dafa6cff31a628a33b859bcc99f1911ad08def5554f57d88c712a84160f99d12e3bd4093dc1b9210f126ca1401939fb1e4f6e54e994297a550ec154de0d27b6b82c4bfe034253e4a1252ee271d20c694677304fccbf7c834b3f60ee876",
+        "messageHex": "69a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf3e99cd7c408a909e3af5e90e15f307002788ccdef57bce82285c1267145755e4000000000000000000000020f374c01e03f94a174ffabaa2b67ec6e4ff231b4bcb0d8df9d1b0b3b1d704bb69",
+        "certificateHex": "5058433169a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf000200000001b3c8056f75456af98bcb2b4e64f9dbd55983672da173ad5caf4dc3dae138404dc45d2ac36c32a663934533d50758796683682ae2e90660166a4972216487dfe786c1a4de86d8f791f23fea08dc4f58f81d4b647d25d1f898b073ad16d4562096087309cf816154665d26b5ba3d6da88703fb412f59a9316d7ec1c52379e1899b5df0e4b1db9be7ba5388d4267c13522302"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "cbd5e24df79cb2145a5b3e73418ca0f8db6604f738d215d0417a4145475d33ba"
+    },
+    {
+      "tcId": 40201,
+      "fixtureId": 30101,
+      "operation": "verify-cert",
+      "comment": "Admitted subgroup points with false pairing (valid-subgroup-s1-replacement) rejected.",
+      "flags": [
+        "negative-conformance",
+        "pairing"
+      ],
+      "inputs": {
+        "paramsHex": "505850310051e5c3ed5d47205aaac5090b85becb564ffae8275d8d4823c189a53c879063600000000000000001000001e004000000040000000000000000cfac15e3a4b54b1c4d0ad8c6cba01e6e8f826de3a77c3c642ecc7dcc33066da89babb0ee16b6fefdfd6e6f5dde67990969085d01199719f94448c9420125dc0a",
+        "rosterHex": "0002190d5035e071722482c20f3505650aa45bb3ec8887c35b1bd2e316e9972daed60000000000000002934a1369b53dd51df3e07ed8a85ac942185182f2840ea6590da9bce6846f69e0f390cfc4348c5c1137ab2ceea0d1d909131a9fe10a344e4ae980494fbc82ff76878774ef3316bec27c0c01b6de687d26fac9713fa7cfe3c7a24c7a725dd7dc578b027f1964420a81f91e5ae28a52c9766c2669f0817aa050aad6b129ca531cedeee6b344f9df96d41881bc8ce3498cf69e2216768414bc24fd9bbef459c3f8efb7c1b845ff544102f747c7eeba15cee60000000000000001ab84127c7daa7c1d806d6ce5a530c0e0f12310c7987488007ac6211e44ecbe8e6fa661db9a3d57017595cdd7025b26f20979f3dafa6cff31a628a33b859bcc99f1911ad08def5554f57d88c712a84160f99d12e3bd4093dc1b9210f126ca1401939fb1e4f6e54e994297a550ec154de0d27b6b82c4bfe034253e4a1252ee271d20c694677304fccbf7c834b3f60ee876",
+        "messageHex": "69a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf3e99cd7c408a909e3af5e90e15f307002788ccdef57bce82285c1267145755e4000000000000000000000020f374c01e03f94a174ffabaa2b67ec6e4ff231b4bcb0d8df9d1b0b3b1d704bb69",
+        "certificateHex": "5058433169a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf000200000001a665f2f3f5dadfb56c37a278b11903d1a15f494443939e60c16e5edacbe79342f03cf886c7fbab604ea4bf2111f6aff583682ae2e90660166a4972216487dfe786c1a4de86d8f791f23fea08dc4f58f81d4b647d25d1f898b073ad16d4562096087309cf816154665d26b5ba3d6da88703fb412f59a9316d7ec1c52379e1899b5df0e4b1db9be7ba5388d4267c13522303"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "fc04ae282ddf218f1386df4d69941517dcbc4b349c76ae92416621f0140d16d0"
+    },
+    {
+      "tcId": 40202,
+      "fixtureId": 30101,
+      "operation": "verify-cert",
+      "comment": "Admitted subgroup points with false pairing (valid-subgroup-s2-replacement) rejected.",
+      "flags": [
+        "negative-conformance",
+        "pairing"
+      ],
+      "inputs": {
+        "paramsHex": "505850310051e5c3ed5d47205aaac5090b85becb564ffae8275d8d4823c189a53c879063600000000000000001000001e004000000040000000000000000cfac15e3a4b54b1c4d0ad8c6cba01e6e8f826de3a77c3c642ecc7dcc33066da89babb0ee16b6fefdfd6e6f5dde67990969085d01199719f94448c9420125dc0a",
+        "rosterHex": "0002190d5035e071722482c20f3505650aa45bb3ec8887c35b1bd2e316e9972daed60000000000000002934a1369b53dd51df3e07ed8a85ac942185182f2840ea6590da9bce6846f69e0f390cfc4348c5c1137ab2ceea0d1d909131a9fe10a344e4ae980494fbc82ff76878774ef3316bec27c0c01b6de687d26fac9713fa7cfe3c7a24c7a725dd7dc578b027f1964420a81f91e5ae28a52c9766c2669f0817aa050aad6b129ca531cedeee6b344f9df96d41881bc8ce3498cf69e2216768414bc24fd9bbef459c3f8efb7c1b845ff544102f747c7eeba15cee60000000000000001ab84127c7daa7c1d806d6ce5a530c0e0f12310c7987488007ac6211e44ecbe8e6fa661db9a3d57017595cdd7025b26f20979f3dafa6cff31a628a33b859bcc99f1911ad08def5554f57d88c712a84160f99d12e3bd4093dc1b9210f126ca1401939fb1e4f6e54e994297a550ec154de0d27b6b82c4bfe034253e4a1252ee271d20c694677304fccbf7c834b3f60ee876",
+        "messageHex": "69a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf3e99cd7c408a909e3af5e90e15f307002788ccdef57bce82285c1267145755e4000000000000000000000020f374c01e03f94a174ffabaa2b67ec6e4ff231b4bcb0d8df9d1b0b3b1d704bb69",
+        "certificateHex": "5058433169a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf000200000001b3c8056f75456af98bcb2b4e64f9dbd55983672da173ad5caf4dc3dae138404dc45d2ac36c32a663934533d507587966a614500cd5d4cbd775382c54c480b93c22540a667722215a21a9554e1cbacc62e249df3f48d4f140919bdf2436961394043210f3c1cdd9d5a3c2b0450793abba0422b943f74fa3c6e18b05d3502960b98087e12ed9ff881ec194c9325cadd1fd03"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "dd7f4caa2884d46ccec2f940cb6c9c039d5db24328e79f4efb110a7fb93e13f3"
+    },
+    {
+      "tcId": 40203,
+      "fixtureId": 30101,
+      "operation": "verify-cert",
+      "comment": "Admitted subgroup points with false pairing (in-range-wrong-selector) rejected.",
+      "flags": [
+        "negative-conformance",
+        "pairing"
+      ],
+      "inputs": {
+        "paramsHex": "505850310051e5c3ed5d47205aaac5090b85becb564ffae8275d8d4823c189a53c879063600000000000000001000001e004000000040000000000000000cfac15e3a4b54b1c4d0ad8c6cba01e6e8f826de3a77c3c642ecc7dcc33066da89babb0ee16b6fefdfd6e6f5dde67990969085d01199719f94448c9420125dc0a",
+        "rosterHex": "0002190d5035e071722482c20f3505650aa45bb3ec8887c35b1bd2e316e9972daed60000000000000002934a1369b53dd51df3e07ed8a85ac942185182f2840ea6590da9bce6846f69e0f390cfc4348c5c1137ab2ceea0d1d909131a9fe10a344e4ae980494fbc82ff76878774ef3316bec27c0c01b6de687d26fac9713fa7cfe3c7a24c7a725dd7dc578b027f1964420a81f91e5ae28a52c9766c2669f0817aa050aad6b129ca531cedeee6b344f9df96d41881bc8ce3498cf69e2216768414bc24fd9bbef459c3f8efb7c1b845ff544102f747c7eeba15cee60000000000000001ab84127c7daa7c1d806d6ce5a530c0e0f12310c7987488007ac6211e44ecbe8e6fa661db9a3d57017595cdd7025b26f20979f3dafa6cff31a628a33b859bcc99f1911ad08def5554f57d88c712a84160f99d12e3bd4093dc1b9210f126ca1401939fb1e4f6e54e994297a550ec154de0d27b6b82c4bfe034253e4a1252ee271d20c694677304fccbf7c834b3f60ee876",
+        "messageHex": "69a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf3e99cd7c408a909e3af5e90e15f307002788ccdef57bce82285c1267145755e4000000000000000000000020f374c01e03f94a174ffabaa2b67ec6e4ff231b4bcb0d8df9d1b0b3b1d704bb69",
+        "certificateHex": "5058433169a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf000200000001b3c8056f75456af98bcb2b4e64f9dbd55983672da173ad5caf4dc3dae138404dc45d2ac36c32a663934533d50758796683682ae2e90660166a4972216487dfe786c1a4de86d8f791f23fea08dc4f58f81d4b647d25d1f898b073ad16d4562096087309cf816154665d26b5ba3d6da88703fb412f59a9316d7ec1c52379e1899b5df0e4b1db9be7ba5388d4267c13522300"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "fd6ac6a799f1b7c27cd56c883f3362da3bc3e878fefb7f544a994beb6e78aa0f"
+    },
+    {
+      "tcId": 40301,
+      "fixtureId": 30101,
+      "operation": "verify-batch",
+      "comment": "Complementary cancellation control [bad_A, bad_B] -> independent verdicts [01, 01].",
+      "flags": [
+        "negative-control",
+        "cancellation-resistance",
+        "pairing"
+      ],
+      "inputs": {
+        "paramsHex": "505850310051e5c3ed5d47205aaac5090b85becb564ffae8275d8d4823c189a53c879063600000000000000001000001e004000000040000000000000000cfac15e3a4b54b1c4d0ad8c6cba01e6e8f826de3a77c3c642ecc7dcc33066da89babb0ee16b6fefdfd6e6f5dde67990969085d01199719f94448c9420125dc0a",
+        "rosterHex": "0002190d5035e071722482c20f3505650aa45bb3ec8887c35b1bd2e316e9972daed60000000000000002934a1369b53dd51df3e07ed8a85ac942185182f2840ea6590da9bce6846f69e0f390cfc4348c5c1137ab2ceea0d1d909131a9fe10a344e4ae980494fbc82ff76878774ef3316bec27c0c01b6de687d26fac9713fa7cfe3c7a24c7a725dd7dc578b027f1964420a81f91e5ae28a52c9766c2669f0817aa050aad6b129ca531cedeee6b344f9df96d41881bc8ce3498cf69e2216768414bc24fd9bbef459c3f8efb7c1b845ff544102f747c7eeba15cee60000000000000001ab84127c7daa7c1d806d6ce5a530c0e0f12310c7987488007ac6211e44ecbe8e6fa661db9a3d57017595cdd7025b26f20979f3dafa6cff31a628a33b859bcc99f1911ad08def5554f57d88c712a84160f99d12e3bd4093dc1b9210f126ca1401939fb1e4f6e54e994297a550ec154de0d27b6b82c4bfe034253e4a1252ee271d20c694677304fccbf7c834b3f60ee876",
+        "items": [
+          {
+            "messageHex": "69a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf3e99cd7c408a909e3af5e90e15f307002788ccdef57bce82285c1267145755e4000000000000000000000020f374c01e03f94a174ffabaa2b67ec6e4ff231b4bcb0d8df9d1b0b3b1d704bb69",
+            "certificateHex": "5058433169a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf000200000001a665f2f3f5dadfb56c37a278b11903d1a15f494443939e60c16e5edacbe79342f03cf886c7fbab604ea4bf2111f6aff583682ae2e90660166a4972216487dfe786c1a4de86d8f791f23fea08dc4f58f81d4b647d25d1f898b073ad16d4562096087309cf816154665d26b5ba3d6da88703fb412f59a9316d7ec1c52379e1899b5df0e4b1db9be7ba5388d4267c13522303"
+          },
+          {
+            "messageHex": "69a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf3e99cd7c408a909e3af5e90e15f307002788ccdef57bce82285c1267145755e4000000000000000000000020f374c01e03f94a174ffabaa2b67ec6e4ff231b4bcb0d8df9d1b0b3b1d704bb69",
+            "certificateHex": "5058433169a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf000200000001b2003bca9fb42cd26ceb56377a955a183c73e86dd7eec55430bce3c1437f4d4cc7c1a8703707c1a60aeff50ce1cdfd4683682ae2e90660166a4972216487dfe786c1a4de86d8f791f23fea08dc4f58f81d4b647d25d1f898b073ad16d4562096087309cf816154665d26b5ba3d6da88703fb412f59a9316d7ec1c52379e1899b5df0e4b1db9be7ba5388d4267c13522303"
+          }
+        ]
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "verdicts",
+          "hex": "0101"
+        },
+        {
+          "name": "first-invalid",
+          "hex": "00000000"
+        },
+        {
+          "name": "batch-digest",
+          "hex": "0ca2546e8bfe0b7878f500adebe69025787c6c93b2028b95ebe402e00816962a"
+        }
+      ],
+      "expectedDigest": "8df9b1215e5c6d59447393f953b49e57b6ddc4883a1051d246d1321e6556f515"
+    },
+    {
+      "tcId": 40302,
+      "fixtureId": 30101,
+      "operation": "verify-batch",
+      "comment": "Complementary cancellation control with middle valid cert [bad_A, ok, bad_B] -> [01, 00, 01].",
+      "flags": [
+        "negative-control",
+        "cancellation-resistance",
+        "pairing"
+      ],
+      "inputs": {
+        "paramsHex": "505850310051e5c3ed5d47205aaac5090b85becb564ffae8275d8d4823c189a53c879063600000000000000001000001e004000000040000000000000000cfac15e3a4b54b1c4d0ad8c6cba01e6e8f826de3a77c3c642ecc7dcc33066da89babb0ee16b6fefdfd6e6f5dde67990969085d01199719f94448c9420125dc0a",
+        "rosterHex": "0002190d5035e071722482c20f3505650aa45bb3ec8887c35b1bd2e316e9972daed60000000000000002934a1369b53dd51df3e07ed8a85ac942185182f2840ea6590da9bce6846f69e0f390cfc4348c5c1137ab2ceea0d1d909131a9fe10a344e4ae980494fbc82ff76878774ef3316bec27c0c01b6de687d26fac9713fa7cfe3c7a24c7a725dd7dc578b027f1964420a81f91e5ae28a52c9766c2669f0817aa050aad6b129ca531cedeee6b344f9df96d41881bc8ce3498cf69e2216768414bc24fd9bbef459c3f8efb7c1b845ff544102f747c7eeba15cee60000000000000001ab84127c7daa7c1d806d6ce5a530c0e0f12310c7987488007ac6211e44ecbe8e6fa661db9a3d57017595cdd7025b26f20979f3dafa6cff31a628a33b859bcc99f1911ad08def5554f57d88c712a84160f99d12e3bd4093dc1b9210f126ca1401939fb1e4f6e54e994297a550ec154de0d27b6b82c4bfe034253e4a1252ee271d20c694677304fccbf7c834b3f60ee876",
+        "items": [
+          {
+            "messageHex": "69a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf3e99cd7c408a909e3af5e90e15f307002788ccdef57bce82285c1267145755e4000000000000000000000020f374c01e03f94a174ffabaa2b67ec6e4ff231b4bcb0d8df9d1b0b3b1d704bb69",
+            "certificateHex": "5058433169a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf000200000001a665f2f3f5dadfb56c37a278b11903d1a15f494443939e60c16e5edacbe79342f03cf886c7fbab604ea4bf2111f6aff583682ae2e90660166a4972216487dfe786c1a4de86d8f791f23fea08dc4f58f81d4b647d25d1f898b073ad16d4562096087309cf816154665d26b5ba3d6da88703fb412f59a9316d7ec1c52379e1899b5df0e4b1db9be7ba5388d4267c13522303"
+          },
+          {
+            "messageHex": "69a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf3e99cd7c408a909e3af5e90e15f307002788ccdef57bce82285c1267145755e4000000000000000000000020f374c01e03f94a174ffabaa2b67ec6e4ff231b4bcb0d8df9d1b0b3b1d704bb69",
+            "certificateHex": "5058433169a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf000200000001b3c8056f75456af98bcb2b4e64f9dbd55983672da173ad5caf4dc3dae138404dc45d2ac36c32a663934533d50758796683682ae2e90660166a4972216487dfe786c1a4de86d8f791f23fea08dc4f58f81d4b647d25d1f898b073ad16d4562096087309cf816154665d26b5ba3d6da88703fb412f59a9316d7ec1c52379e1899b5df0e4b1db9be7ba5388d4267c13522303"
+          },
+          {
+            "messageHex": "69a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf3e99cd7c408a909e3af5e90e15f307002788ccdef57bce82285c1267145755e4000000000000000000000020f374c01e03f94a174ffabaa2b67ec6e4ff231b4bcb0d8df9d1b0b3b1d704bb69",
+            "certificateHex": "5058433169a3c9bd94fa3e78de92f70fb1a3422a498b35fa079b790d001edac76f9482cf000200000001b2003bca9fb42cd26ceb56377a955a183c73e86dd7eec55430bce3c1437f4d4cc7c1a8703707c1a60aeff50ce1cdfd4683682ae2e90660166a4972216487dfe786c1a4de86d8f791f23fea08dc4f58f81d4b647d25d1f898b073ad16d4562096087309cf816154665d26b5ba3d6da88703fb412f59a9316d7ec1c52379e1899b5df0e4b1db9be7ba5388d4267c13522303"
+          }
+        ]
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "verdicts",
+          "hex": "010001"
+        },
+        {
+          "name": "first-invalid",
+          "hex": "00000000"
+        },
+        {
+          "name": "batch-digest",
+          "hex": "618a69758edfb53be28c909f0ea8bbdac155cfc236119b812db481920cb19ca5"
+        }
+      ],
+      "expectedDigest": "64b7dd9896da8bacbbdb0b7a2677a71caf8972d88aa655858d5d3baddd5da495"
+    },
+    {
+      "tcId": 40401,
+      "fixtureId": 30101,
+      "operation": "verify-batch-randomized",
+      "comment": "Randomized screen with mixed complementary batch falls back to exact independent verdicts.",
+      "flags": [
+        "known-answer",
+        "randomized-batch",
+        "cancellation-resistance"
+      ],
+      "inputs": {
+        "paramsHex": "505850310051e5c3ed5d47205aaac5090b85becb564ffae8275d8d4823c189a53c879063600000000000000001000001e004000000040000000000000000cfac15e3a4b54b1c4d0ad8c6cba01e6e8f826de3a77c3c642ecc7dcc33066da89babb0ee16b6fefdfd6e6f5dde67990969085d01199719f94448c9420125dc0a",
+        "rosterHex": "0002190d5035e071722482c20f3505650aa45bb3ec8887c35b1bd2e316e9972daed60000000000000002934a1369b53dd51df3e07ed8a85ac942185182f2840ea6590da9bce6846f69e0f390cfc4348c5c1137ab2ceea0d1d909131a9fe10a344e4ae980494fbc82ff76878774ef3316bec27c0c01b6de687d26fac9713fa7cfe3c7a24c7a725dd7dc578b027f1964420a81f91e5ae28a52c9766c2669f0817aa050aad6b129ca531cedeee6b344f9df96d41881bc8ce3498cf69e2216768414bc24fd9bbef459c3f8efb7c1b845ff544102f747c7eeba15cee60000000000000001ab84127c7daa7c1d806d6ce5a530c0e0f12310c7987488007ac6211e44ecbe8e6fa661db9a3d57017595cdd7025b26f20979f3dafa6cff31a628a33b859bcc99f1911ad08def5554f57d88c712a84160f99d12e3bd4093dc1b9210f126ca1401939fb1e4f6e54e994297a550ec154de0d27b6b82c4bfe034253e4a1252ee271d20c694677304fccbf7c834b3f60ee876",
+        "batchSize": 4
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "verdicts",
+          "hex": "00010100"
+        },
+        {
+          "name": "first-invalid",
+          "hex": "00000001"
+        },
+        {
+          "name": "batch-digest",
+          "hex": "270b10cd65f2ea51640fa4097e070feb4efa83ebc7006df253fe857048e7dbdb"
+        }
+      ],
+      "expectedDigest": "af2594b88b39738f1b93f5f6e11f8f13baefd56b41053cc9616d2cf54a60cc5f"
+    },
+    {
+      "tcId": 40501,
+      "fixtureId": 30101,
+      "operation": "batch-digest",
+      "comment": "Batch verdict transcript [00] with firstInvalid=0xffffffff.",
+      "flags": [
+        "known-answer",
+        "batch-digest"
+      ],
+      "inputs": {
+        "batchSize": 1,
+        "verdictsHex": "00",
+        "firstInvalid": 4294967295
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "verdicts",
+          "hex": "00"
+        },
+        {
+          "name": "first-invalid",
+          "hex": "ffffffff"
+        },
+        {
+          "name": "batch-digest",
+          "hex": "d064d791d062c42e7f9b3369d8c8bfefe4c3beff7ae9ff5165c90c6c155821db"
+        }
+      ],
+      "expectedDigest": "99d235fb231d4aa6405499c1dd4a79e60c3bce7c0c26d7213bd7286f15ee23bd"
+    },
+    {
+      "tcId": 40502,
+      "fixtureId": 30101,
+      "operation": "batch-digest",
+      "comment": "Batch verdict transcript [00, 01, 01, 00] with firstInvalid=1.",
+      "flags": [
+        "known-answer",
+        "batch-digest"
+      ],
+      "inputs": {
+        "batchSize": 4,
+        "verdictsHex": "00010100",
+        "firstInvalid": 1
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "verdicts",
+          "hex": "00010100"
+        },
+        {
+          "name": "first-invalid",
+          "hex": "00000001"
+        },
+        {
+          "name": "batch-digest",
+          "hex": "270b10cd65f2ea51640fa4097e070feb4efa83ebc7006df253fe857048e7dbdb"
+        }
+      ],
+      "expectedDigest": "613492c576a2355bed0768d59e039bec5d354e7d3cc0afef6dae5f8bb656130d"
+    },
+    {
+      "tcId": 40503,
+      "fixtureId": 30101,
+      "operation": "batch-digest",
+      "comment": "Batch verdict transcript [01] with firstInvalid=0.",
+      "flags": [
+        "known-answer",
+        "batch-digest"
+      ],
+      "inputs": {
+        "batchSize": 1,
+        "verdictsHex": "01",
+        "firstInvalid": 0
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "verdicts",
+          "hex": "01"
+        },
+        {
+          "name": "first-invalid",
+          "hex": "00000000"
+        },
+        {
+          "name": "batch-digest",
+          "hex": "9bd4c18a85d4c6ad004a9e74935ac61223a7dd480666f484fc5bd2739015bb6c"
+        }
+      ],
+      "expectedDigest": "1de390a3959211b2ee4efe3ecccfc617bbc0eb2c65e07984f5eb97402416a8c5"
+    },
+    {
+      "tcId": 40504,
+      "fixtureId": 30101,
+      "operation": "batch-digest",
+      "comment": "4096-job pressure batch verdict transcript (invalid iff i mod 257 == 3, firstInvalid=3).",
+      "flags": [
+        "known-answer",
+        "batch-digest",
+        "worker-parity"
+      ],
+      "inputs": {
+        "batchSize": 4096,
+        "invalidMod": 257,
+        "invalidRem": 3,
+        "firstInvalid": 3
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "verdicts-sha256",
+          "hex": "c48377e341196435b3c5dd59e4f273790e1700e34ab815b70d276561e8bbc134"
+        },
+        {
+          "name": "first-invalid",
+          "hex": "00000003"
+        },
+        {
+          "name": "batch-digest",
+          "hex": "152e4e6120fe53a789e3bd64c6efa2cc115289d4d7a2410906174c11722b2bfe"
+        }
+      ],
+      "expectedDigest": "5303e16a28291e9d07e75ec8bde5ee4863cdb7a40c2acddf3af9f6e7ce65ecc9"
+    },
+    {
+      "tcId": 40701,
+      "fixtureId": 40701,
+      "operation": "worker-ipc-reply",
+      "comment": "Canonical 17-byte PXMS reply frame (batchId=1, slot=0, verdict=valid).",
+      "flags": [
+        "known-answer",
+        "worker-ipc"
+      ],
+      "inputs": {
+        "batchIdHex": "0000000000000001",
+        "slotIndex": 0,
+        "verdict": 0
+      },
+      "expectedStatus": "PXMT_OK",
+      "expectedOutputs": [
+        {
+          "name": "frame",
+          "hex": "50584d5300000000000000010000000000"
+        }
+      ],
+      "expectedDigest": "a6f56ca330bb7aed76268c257da444a3b1c2e2b3ade5e9df3431ae456f16dd39"
+    },
+    {
+      "tcId": 40702,
+      "fixtureId": 40701,
+      "operation": "worker-ipc-reply",
+      "comment": "Reject PXMS reply with corrupted magic header.",
+      "flags": [
+        "negative-conformance",
+        "worker-ipc"
+      ],
+      "inputs": {
+        "frameHex": "4241444d00000000000000010000000000"
+      },
+      "expectedStatus": "PXMT_ERR_PROTOCOL",
+      "expectedOutputs": [],
+      "expectedDigest": "8cab735b794c3c81977c88954800e895df2b44ea4f3caa2e23b895b6a55c89cb"
+    },
+    {
+      "tcId": 40703,
+      "fixtureId": 40701,
+      "operation": "worker-ipc-reply",
+      "comment": "Reject PXMS reply with invalid verdict byte 0x02.",
+      "flags": [
+        "negative-conformance",
+        "worker-ipc"
+      ],
+      "inputs": {
+        "frameHex": "50584d5300000000000000010000000002"
+      },
+      "expectedStatus": "PXMT_ERR_PROTOCOL",
+      "expectedOutputs": [],
+      "expectedDigest": "95fe1b407e415fb4b28a3b919e47009706723868ad5f02890d568475eddbb822"
+    },
+    {
+      "tcId": 40704,
+      "fixtureId": 40701,
+      "operation": "worker-ipc-reply",
+      "comment": "Classify truncated PXMS reply followed by EOF as worker death.",
+      "flags": [
+        "negative-conformance",
+        "worker-ipc"
+      ],
+      "inputs": {
+        "frameHex": "50584d530000000000",
+        "eofAfterFrame": true
+      },
+      "expectedStatus": "PXMT_ERR_WORKER_DEAD",
+      "expectedOutputs": [],
+      "expectedDigest": "dc9ed520c5aec8bf6b09409cd0875047af3205471fe4f9a7c9848487f9dec91e"
+    },
+    {
+      "tcId": 40801,
+      "fixtureId": 40801,
+      "operation": "pool-admit",
+      "comment": "Worker pool rejects batch-size-zero before dispatch.",
+      "flags": [
+        "negative-conformance",
+        "worker-admission"
+      ],
+      "inputs": {
+        "batchSize": 0,
+        "workers": 4
+      },
+      "expectedStatus": "PXMT_ERR_BAD_BATCH_SIZE",
+      "expectedOutputs": [],
+      "expectedDigest": "76079d42b62576c403474aa22eee695c8ee1415b91337124a3da46e317fb8f06"
+    },
+    {
+      "tcId": 40802,
+      "fixtureId": 40801,
+      "operation": "pool-admit",
+      "comment": "Worker pool rejects batch-size-4097 before dispatch.",
+      "flags": [
+        "negative-conformance",
+        "worker-admission"
+      ],
+      "inputs": {
+        "batchSize": 4097,
+        "workers": 4
+      },
+      "expectedStatus": "PXMT_ERR_BAD_BATCH_SIZE",
+      "expectedOutputs": [],
+      "expectedDigest": "4a6c44bb6a7f10d57c7b62b0998ce26da9a9e5251eb68f6a69810b2669fd6eb1"
+    },
+    {
+      "tcId": 40803,
+      "fixtureId": 40801,
+      "operation": "pool-admit",
+      "comment": "Worker pool rejects workers-zero before dispatch.",
+      "flags": [
+        "negative-conformance",
+        "worker-admission"
+      ],
+      "inputs": {
+        "batchSize": 4,
+        "workers": 0
+      },
+      "expectedStatus": "PXMT_ERR_INVALID_ARG",
+      "expectedOutputs": [],
+      "expectedDigest": "8c7776c0b45a2400b5ae06965e273f621116c2bdf9bace28295d44a05c9ae557"
+    },
+    {
+      "tcId": 40804,
+      "fixtureId": 40801,
+      "operation": "pool-admit",
+      "comment": "Worker pool rejects workers-17 before dispatch.",
+      "flags": [
+        "negative-conformance",
+        "worker-admission"
+      ],
+      "inputs": {
+        "batchSize": 4,
+        "workers": 17
+      },
+      "expectedStatus": "PXMT_ERR_INVALID_ARG",
+      "expectedOutputs": [],
+      "expectedDigest": "8eada733ac236e1b7913e20dbd45553561d3643239063396aebb7be18adf62a6"
+    },
+    {
+      "tcId": 40805,
+      "fixtureId": 40801,
+      "operation": "pool-admit",
+      "comment": "Worker pool rejects worker-binary-hash-mismatch before dispatch.",
+      "flags": [
+        "negative-conformance",
+        "worker-admission"
+      ],
+      "inputs": {
+        "workers": 4,
+        "expectedHashHex": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "actualHashHex": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "expectedStatus": "PXMT_ERR_BAD_BIN_HASH",
+      "expectedOutputs": [],
+      "expectedDigest": "125876b6939d0b40d33911954cc95f1a08936473485260a290a5506324911fab"
+    },
+    {
+      "tcId": 50101,
+      "fixtureId": 50101,
+      "operation": "aes256-gcm-siv-seal",
+      "comment": "Official RFC 8452 Appendix C.2 AES-256-GCM-SIV primitive vector (1B AAD, 12B PT).",
+      "flags": [
+        "known-answer",
+        "rfc8452"
+      ],
+      "inputs": {
+        "keyHex": "0100000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "030000000000000000000000",
+        "aadHex": "01",
+        "plaintextHex": "020000000000000000000000"
+      },
+      "expectedStatus": "KAT_OK",
+      "expectedOutputs": [
+        {
+          "name": "ciphertext",
+          "hex": "163d6f9cc1b346cd453a2e4c"
+        },
+        {
+          "name": "tag",
+          "hex": "c1a4a19ae800941ccdc57cc8413c277f"
+        }
+      ],
+      "expectedDigest": "e19564fad958db7e169cf45f56c59358966a38a7cb17e5fbe40c94d357331eab"
+    },
+    {
+      "tcId": 50102,
+      "fixtureId": 50101,
+      "operation": "custody-slot-seal",
+      "comment": "Seeded 192-byte Pixels++ slot triple sealed with deterministic stage key (gen=1, index=0).",
+      "flags": [
+        "known-answer",
+        "custody-storage",
+        "rfc8452"
+      ],
+      "inputs": {
+        "stageKeyHex": "6f860256f6a2575441f0152fd6227c641a9eb062e30b2f97a1d1f94a3319d77a",
+        "nonceHex": "000000000000000000000000",
+        "aadHex": "5058502d534c4f542d5345414c2d763189d8f7bbce6907d49b56de927ed4586b101de777cc072b6683b59e18b96e41a21f1645cc22eada0092db7758850299c5386d8b2989801341e267459ab96b28710000000000000001000000000000000000000000000000000000000000000000000000000000000000000000",
+        "plaintextHex": "af65047b8556f6dd4de2a5aa332ee41940c8ed435596b9993daf129ea3301d28b1494f3d3aecc034d21f0710026667b009c376fbd030f9474be7d23871a094c9c49d5af08eff5e49bf619513be4500de10dfc00113cdee36f81a4b439ca542bd840468946c60c2a3dc5f56394601b24bbce16d9da801c7a6f2ade9ae6ccea4d40909866d4df6a9c45781e5ab3462e6f68d359fa23b17550dd3a56f7c5dc3b97d0feee22def1d07fe43842aad033571960da2fe174b6643ecb4587f8de3d15eef"
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "ciphertext",
+          "hex": "fea28f65f16009f8cc5bc9c4a3b888e509365f5a34c18b95efd03664a5d45e4da7b742bf16fa89162e1141f8e103f19b7c801fc7ca43ca74d9b72544a83199df339a6b6179e18db2f8cb2e71438e7f9cdbad8d6464bd0f752f106fc9bc0a8a5cb6c12370d30e1db8e0037d667c3bd4b92f8de0cfc898d57fbc9da56b00f63ca7663ae868b58b9c76ed3c8f56ed3f06a221fbf3fa923127deb65d1185ef7804b60fae21f21fb5b9fbf8bc387f7e205b20e5e414aa61aecfd3e85ec8d6ef344378"
+        },
+        {
+          "name": "tag",
+          "hex": "c41ee7f7e963d5a83f7824ed10026c7a"
+        }
+      ],
+      "expectedDigest": "9b81293f6db2dcbb55745f6d72056d9d9e9764071eb7c26f8881455f61693516"
+    },
+    {
+      "tcId": 50103,
+      "fixtureId": 50101,
+      "operation": "custody-slot-unseal",
+      "comment": "Reject sealed slot with 1-bit tampered AAD (zero plaintext emitted).",
+      "flags": [
+        "negative-conformance",
+        "custody-storage",
+        "rfc8452"
+      ],
+      "inputs": {
+        "stageKeyHex": "6f860256f6a2575441f0152fd6227c641a9eb062e30b2f97a1d1f94a3319d77a",
+        "nonceHex": "000000000000000000000000",
+        "aadHex": "5058502d534c4f542d5345414c2d763189d8f7bbce6907d49b56de927ed4586b101de777cc072b6683b59e18b96e41a21f1645cc22eada0092db7758850299c5386d8b2989801341e267459ab96b28710000000000000001000000000000000000000000000000000000000000000000000000000000000000000001",
+        "ciphertextHex": "fea28f65f16009f8cc5bc9c4a3b888e509365f5a34c18b95efd03664a5d45e4da7b742bf16fa89162e1141f8e103f19b7c801fc7ca43ca74d9b72544a83199df339a6b6179e18db2f8cb2e71438e7f9cdbad8d6464bd0f752f106fc9bc0a8a5cb6c12370d30e1db8e0037d667c3bd4b92f8de0cfc898d57fbc9da56b00f63ca7663ae868b58b9c76ed3c8f56ed3f06a221fbf3fa923127deb65d1185ef7804b60fae21f21fb5b9fbf8bc387f7e205b20e5e414aa61aecfd3e85ec8d6ef344378",
+        "tagHex": "c41ee7f7e963d5a83f7824ed10026c7a"
+      },
+      "expectedStatus": "KAT_REJECT",
+      "expectedOutputs": [],
+      "expectedDigest": "90d42770c2fc8767e9af0f64eb7208648429728c839a17eadcabf7895167d30e"
+    },
+    {
+      "tcId": 50104,
+      "fixtureId": 50101,
+      "operation": "custody-slot-unseal",
+      "comment": "Reject sealed slot with 1-bit tampered ciphertext.",
+      "flags": [
+        "negative-conformance",
+        "custody-storage",
+        "rfc8452"
+      ],
+      "inputs": {
+        "stageKeyHex": "6f860256f6a2575441f0152fd6227c641a9eb062e30b2f97a1d1f94a3319d77a",
+        "nonceHex": "000000000000000000000000",
+        "aadHex": "5058502d534c4f542d5345414c2d763189d8f7bbce6907d49b56de927ed4586b101de777cc072b6683b59e18b96e41a21f1645cc22eada0092db7758850299c5386d8b2989801341e267459ab96b28710000000000000001000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ciphertextHex": "fea28f65f16009f8cc5bc9c4a3b888e509365f5a34c18b95efd03664a5d45e4da7b742bf16fa89162e1141f8e103f19b7c801fc7ca43ca74d9b72544a83199df339a6b6179e18db2f8cb2e71438e7f9cdbad8d6464bd0f752f106fc9bc0a8a5cb6c12370d30e1db8e0037d667c3bd4b92f8de0cfc898d57fbc9da56b00f63ca7663ae868b58b9c76ed3c8f56ed3f06a221fbf3fa923127deb65d1185ef7804b60fae21f21fb5b9fbf8bc387f7e205b20e5e414aa61aecfd3e85ec8d6ef344379",
+        "tagHex": "c41ee7f7e963d5a83f7824ed10026c7a"
+      },
+      "expectedStatus": "KAT_REJECT",
+      "expectedOutputs": [],
+      "expectedDigest": "fc6bd5ed8a561c3070e4a9d48b6f19cb7ec4d49c19f398a7c410262ff776eb5f"
+    },
+    {
+      "tcId": 50105,
+      "fixtureId": 50101,
+      "operation": "custody-slot-unseal",
+      "comment": "Reject sealed slot with 1-bit tampered 16-byte tag.",
+      "flags": [
+        "negative-conformance",
+        "custody-storage",
+        "rfc8452"
+      ],
+      "inputs": {
+        "stageKeyHex": "6f860256f6a2575441f0152fd6227c641a9eb062e30b2f97a1d1f94a3319d77a",
+        "nonceHex": "000000000000000000000000",
+        "aadHex": "5058502d534c4f542d5345414c2d763189d8f7bbce6907d49b56de927ed4586b101de777cc072b6683b59e18b96e41a21f1645cc22eada0092db7758850299c5386d8b2989801341e267459ab96b28710000000000000001000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ciphertextHex": "fea28f65f16009f8cc5bc9c4a3b888e509365f5a34c18b95efd03664a5d45e4da7b742bf16fa89162e1141f8e103f19b7c801fc7ca43ca74d9b72544a83199df339a6b6179e18db2f8cb2e71438e7f9cdbad8d6464bd0f752f106fc9bc0a8a5cb6c12370d30e1db8e0037d667c3bd4b92f8de0cfc898d57fbc9da56b00f63ca7663ae868b58b9c76ed3c8f56ed3f06a221fbf3fa923127deb65d1185ef7804b60fae21f21fb5b9fbf8bc387f7e205b20e5e414aa61aecfd3e85ec8d6ef344378",
+        "tagHex": "c41ee7f7e963d5a83f7824ed10026c7b"
+      },
+      "expectedStatus": "KAT_REJECT",
+      "expectedOutputs": [],
+      "expectedDigest": "5d66f086ec079ddb01240f669ee857513b5fa93a76db555d11c27e0f7b377a1e"
+    },
+    {
+      "tcId": 50106,
+      "fixtureId": 50101,
+      "operation": "custody-slot-unseal",
+      "comment": "Reject sealed gen=1 slot unsealed under gen=2 key (old-key destruction).",
+      "flags": [
+        "negative-conformance",
+        "custody-storage",
+        "no-resurrection"
+      ],
+      "inputs": {
+        "stageKeyHex": "30fc066fce644531589761806362a9c94ca08b1fc3083d9da9664a4413ad0fd3",
+        "nonceHex": "000000000000000000000000",
+        "aadHex": "5058502d534c4f542d5345414c2d763189d8f7bbce6907d49b56de927ed4586b101de777cc072b6683b59e18b96e41a21f1645cc22eada0092db7758850299c5386d8b2989801341e267459ab96b28710000000000000001000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ciphertextHex": "fea28f65f16009f8cc5bc9c4a3b888e509365f5a34c18b95efd03664a5d45e4da7b742bf16fa89162e1141f8e103f19b7c801fc7ca43ca74d9b72544a83199df339a6b6179e18db2f8cb2e71438e7f9cdbad8d6464bd0f752f106fc9bc0a8a5cb6c12370d30e1db8e0037d667c3bd4b92f8de0cfc898d57fbc9da56b00f63ca7663ae868b58b9c76ed3c8f56ed3f06a221fbf3fa923127deb65d1185ef7804b60fae21f21fb5b9fbf8bc387f7e205b20e5e414aa61aecfd3e85ec8d6ef344378",
+        "tagHex": "c41ee7f7e963d5a83f7824ed10026c7a"
+      },
+      "expectedStatus": "KAT_REJECT",
+      "expectedOutputs": [],
+      "expectedDigest": "4a79965732db4c587d0638b2b672e3020c68e4479b13fa34b77fb07751044258"
+    },
+    {
+      "tcId": 50107,
+      "fixtureId": 50101,
+      "operation": "custody-wire-roundtrip",
+      "comment": "Canonical PXPS v3 (retired), PXPW v3 (120B), and PXPA v3 (120B prefix + attestation) codecs.",
+      "flags": [
+        "known-answer",
+        "custody-wire"
+      ],
+      "inputs": {
+        "identityHex": "89d8f7bbce6907d49b56de927ed4586b101de777cc072b6683b59e18b96e41a2",
+        "ppidHex": "1f1645cc22eada0092db7758850299c5386d8b2989801341e267459ab96b2871",
+        "generationHex": "0000000000000002"
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "pxps-snapshot",
+          "hex": "505850530000000389d8f7bbce6907d49b56de927ed4586b101de777cc072b6683b59e18b96e41a21f1645cc22eada0092db7758850299c5386d8b2989801341e267459ab96b287100000000000000020000000000000000000000000000000000000000000000000000000000000000020000000079ae36e2062c67e23629aa96a6baaafbb8e8abb8825c6b6b28b3e1e5a312325d0000000000000001e0ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000"
+        },
+        {
+          "name": "pxps-digest",
+          "hex": "15595d1a035ee34b836a3ec630e595aa6f88384a785434faaf56a28ed95d0058"
+        },
+        {
+          "name": "pxpw-record",
+          "hex": "505850570000000389d8f7bbce6907d49b56de927ed4586b101de777cc072b6683b59e18b96e41a200000000000000010000000000000002000000000000000000000000000000000000000000000000000000000000000015595d1a035ee34b836a3ec630e595aa6f88384a785434faaf56a28ed95d0058"
+        },
+        {
+          "name": "pxpa-record",
+          "hex": "505850410000000389d8f7bbce6907d49b56de927ed4586b101de777cc072b6683b59e18b96e41a200000000000000010000000000000002000000000000000000000000000000000000000000000000000000000000000015595d1a035ee34b836a3ec630e595aa6f88384a785434faaf56a28ed95d0058000000204b8e54bcb4a6736f73a51470acbf9fb6c74ef81c2cdd8193536c03db45212512"
+        },
+        {
+          "name": "pxpa-digest",
+          "hex": "f05b9bb6bcbea1b8084cfc61fa15c960f76aa54548a0d3d705524117aa141096"
+        }
+      ],
+      "expectedDigest": "2154baf9ea9049e8b226ff746f5a56d529fda2d521a5d52762ab7ef4851850a6"
+    },
+    {
+      "tcId": 50108,
+      "fixtureId": 50101,
+      "operation": "custody-wire-decode",
+      "comment": "Reject retired PXPS v3 snapshot containing a live slot record.",
+      "flags": [
+        "negative-conformance",
+        "custody-wire"
+      ],
+      "inputs": {
+        "snapshotHex": "505850530000000389d8f7bbce6907d49b56de927ed4586b101de777cc072b6683b59e18b96e41a21f1645cc22eada0092db7758850299c5386d8b2989801341e267459ab96b287100000000000000020000000000000000000000000000000000000000000000000000000000000000020000000079ae36e2062c67e23629aa96a6baaafbb8e8abb8825c6b6b28b3e1e5a312325d0000000000000001e0feffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0000000100000000fea28f65f16009f8cc5bc9c4a3b888e509365f5a34c18b95efd03664a5d45e4da7b742bf16fa89162e1141f8e103f19b7c801fc7ca43ca74d9b72544a83199df339a6b6179e18db2f8cb2e71438e7f9cdbad8d6464bd0f752f106fc9bc0a8a5cb6c12370d30e1db8e0037d667c3bd4b92f8de0cfc898d57fbc9da56b00f63ca7663ae868b58b9c76ed3c8f56ed3f06a221fbf3fa923127deb65d1185ef7804b60fae21f21fb5b9fbf8bc387f7e205b20e5e414aa61aecfd3e85ec8d6ef344378c41ee7f7e963d5a83f7824ed10026c7a"
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [],
+      "expectedDigest": "95c52afe66c0af168358401a0b5fa49530ffbc7104f9aaa13dbc0f8dfb8e6d4d"
+    },
+    {
+      "tcId": 50201,
+      "fixtureId": 50201,
+      "operation": "custody-crash-barrier",
+      "comment": "Pre-commit crash before snapshot write retains gen=2 with zero publication.",
+      "flags": [
+        "crash-barrier",
+        "pre-commit"
+      ],
+      "inputs": {
+        "barrier": "before-snapshot-write",
+        "priorGeneration": 2
+      },
+      "expectedStatus": "PXP_STORAGE",
+      "expectedOutputs": [
+        {
+          "name": "recovered-generation",
+          "hex": "0000000000000002"
+        },
+        {
+          "name": "published",
+          "hex": "00"
+        }
+      ],
+      "expectedDigest": "219efebb877a3fe250c0788f3962304eddf4d88b091d2b115a4da8a99a8de86f"
+    },
+    {
+      "tcId": 50202,
+      "fixtureId": 50201,
+      "operation": "custody-crash-barrier",
+      "comment": "Torn WAL tail truncated cleanly to 0 bytes on open while preserving provider gen=2 (M-08).",
+      "flags": [
+        "crash-barrier",
+        "wal-truncation"
+      ],
+      "inputs": {
+        "barrier": "wal-torn-tail",
+        "tornBytes": 37,
+        "priorGeneration": 2
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "recovered-generation",
+          "hex": "0000000000000002"
+        },
+        {
+          "name": "wal-size-after-open",
+          "hex": "00000000"
+        }
+      ],
+      "expectedDigest": "5401abdc004db636300ba13ab32455bfc6beecf64d400f2c8c7c645229e1f3d3"
+    },
+    {
+      "tcId": 50203,
+      "fixtureId": 50201,
+      "operation": "custody-crash-barrier",
+      "comment": "Crash after durable WAL intent before provider commit disregards intent and unlinks orphan snapshot.",
+      "flags": [
+        "crash-barrier",
+        "pre-commit"
+      ],
+      "inputs": {
+        "barrier": "after-wal-before-commit",
+        "priorGeneration": 2
+      },
+      "expectedStatus": "PXP_FENCED",
+      "expectedOutputs": [
+        {
+          "name": "recovered-generation",
+          "hex": "0000000000000002"
+        },
+        {
+          "name": "published",
+          "hex": "00"
+        }
+      ],
+      "expectedDigest": "5e15ed7621a6b47526fc791ff651500e222148b679c50b8ea44b4ec0c1078263"
+    },
+    {
+      "tcId": 50301,
+      "fixtureId": 50301,
+      "operation": "custody-crash-barrier",
+      "comment": "Crash after provider commit before .anchor write preserves gen=3 burn and repairs stale .anchor.",
+      "flags": [
+        "crash-barrier",
+        "post-commit",
+        "no-resurrection"
+      ],
+      "inputs": {
+        "barrier": "after-commit-before-anchor",
+        "committedGeneration": 3
+      },
+      "expectedStatus": "PXP_FENCED",
+      "expectedOutputs": [
+        {
+          "name": "recovered-generation",
+          "hex": "0000000000000003"
+        },
+        {
+          "name": "local-burn",
+          "hex": "01"
+        },
+        {
+          "name": "published",
+          "hex": "00"
+        }
+      ],
+      "expectedDigest": "955af737d29a5b4fdb2fa2cfc9febcb65e942b7064bb6d8d6cd2f599d5d7f1b2"
+    },
+    {
+      "tcId": 50302,
+      "fixtureId": 50301,
+      "operation": "custody-crash-barrier",
+      "comment": "POSIX explicit_bzero volatile wipe verification failure at Step 4b withholds share and fences.",
+      "flags": [
+        "crash-barrier",
+        "post-commit",
+        "zeroization"
+      ],
+      "inputs": {
+        "barrier": "wipe-verify-fail",
+        "committedGeneration": 3
+      },
+      "expectedStatus": "PXP_FENCED",
+      "expectedOutputs": [
+        {
+          "name": "recovered-generation",
+          "hex": "0000000000000003"
+        },
+        {
+          "name": "local-burn",
+          "hex": "01"
+        },
+        {
+          "name": "published",
+          "hex": "00"
+        }
+      ],
+      "expectedDigest": "ec6a65f0609f01a5b929797867cf4561ef104606e7bc6959284cafef6bfbbc47"
+    },
+    {
+      "tcId": 50401,
+      "fixtureId": 50401,
+      "operation": "custody-ambiguous-reply",
+      "comment": "Ambiguous provider commit reply resolved via authoritative read as committed.",
+      "flags": [
+        "crash-barrier",
+        "ambiguous-reply"
+      ],
+      "inputs": {
+        "providerCommitted": true,
+        "targetGeneration": 3
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "generation",
+          "hex": "0000000000000003"
+        },
+        {
+          "name": "published",
+          "hex": "01"
+        }
+      ],
+      "expectedDigest": "04495fa9203ada0c02a978d80a69eaa00db9974d0532e0bc04536969382e77ef"
+    },
+    {
+      "tcId": 50402,
+      "fixtureId": 50401,
+      "operation": "custody-ambiguous-reply",
+      "comment": "Ambiguous provider commit reply not committed fences controller and withholds candidate.",
+      "flags": [
+        "crash-barrier",
+        "ambiguous-reply"
+      ],
+      "inputs": {
+        "providerCommitted": false,
+        "priorGeneration": 2
+      },
+      "expectedStatus": "PXP_FENCED",
+      "expectedOutputs": [
+        {
+          "name": "recovered-generation",
+          "hex": "0000000000000002"
+        },
+        {
+          "name": "published",
+          "hex": "00"
+        }
+      ],
+      "expectedDigest": "105492179a2256b8ab8e91c45da602713996bb0c4b35ebc60fca026e4b9b0546"
+    },
+    {
+      "tcId": 50501,
+      "fixtureId": 50501,
+      "operation": "custody-recovery-fence",
+      "comment": "Restored older volume missing current gen=3 snapshot stays fenced (no resurrection).",
+      "flags": [
+        "negative-conformance",
+        "anti-rollback",
+        "no-resurrection"
+      ],
+      "inputs": {
+        "localGeneration": 2,
+        "providerGeneration": 3,
+        "currentSnapshotPresent": false
+      },
+      "expectedStatus": "PXP_FENCED",
+      "expectedOutputs": [],
+      "expectedDigest": "c4cba515564701bacf8d5be744dfcace7ee7a4e695ec94a11f561588a7e10e12"
+    },
+    {
+      "tcId": 50502,
+      "fixtureId": 50501,
+      "operation": "custody-recovery-fence",
+      "comment": "Provider rollback below authentic local .anchor (local=3 > provider=2) fences immediately.",
+      "flags": [
+        "negative-conformance",
+        "anti-rollback"
+      ],
+      "inputs": {
+        "localGeneration": 3,
+        "providerGeneration": 2
+      },
+      "expectedStatus": "PXP_FENCED",
+      "expectedOutputs": [],
+      "expectedDigest": "2022a99cbd3bcce589b869abb243672b23e79b770d7687eb1310bfa50ae20a23"
+    },
+    {
+      "tcId": 50503,
+      "fixtureId": 50501,
+      "operation": "custody-recovery-fence",
+      "comment": "Equal-generation different-digest authentic local vs provider anchor forces immediate Fenced (H-03).",
+      "flags": [
+        "negative-conformance",
+        "anti-rollback",
+        "fork-detection"
+      ],
+      "inputs": {
+        "localGeneration": 2,
+        "providerGeneration": 2,
+        "localAnchorDigestHex": "f05b9bb6bcbea1b8084cfc61fa15c960f76aa54548a0d3d705524117aa141096",
+        "providerAnchorDigestHex": "4c7dd8b6c015304e1672b8dcb686f595e0f890fe55d7190650879a02b49625ee"
+      },
+      "expectedStatus": "PXP_FENCED",
+      "expectedOutputs": [],
+      "expectedDigest": "4ffd61d7dbab25905c416156fb088cc96722b2fa57f51bab0b9b11781945f0e1"
+    },
+    {
+      "tcId": 50601,
+      "fixtureId": 50601,
+      "operation": "custody-history-fence",
+      "comment": "Conflicting finalized closure on already anchored history prefix fences controller.",
+      "flags": [
+        "negative-conformance",
+        "history-reconciliation"
+      ],
+      "inputs": {
+        "anchoredClosedSlots": 1,
+        "conflictingSeqIndex": 0
+      },
+      "expectedStatus": "PXP_FENCED",
+      "expectedOutputs": [],
+      "expectedDigest": "3839cd419b809e1528760abc4244cd77d554ad4b7af42dd83c8b21e0c85f4137"
+    },
+    {
+      "tcId": 50701,
+      "fixtureId": 50701,
+      "operation": "custody-retire",
+      "comment": "Post-retirement signing attempt refused with PXP_NOT_READY and 0 live slots.",
+      "flags": [
+        "negative-conformance",
+        "epoch-retirement"
+      ],
+      "inputs": {
+        "phase": "retired",
+        "liveSlots": 0
+      },
+      "expectedStatus": "PXP_NOT_READY",
+      "expectedOutputs": [],
+      "expectedDigest": "cda11537be8e48fa826e008bf75f6d7818e65ee368cabbbe2cae0872ef7ce195"
+    },
+    {
+      "tcId": 50801,
+      "fixtureId": 50801,
+      "operation": "memlock-geometry",
+      "comment": "Memlock budget geometry for ell=480 (B=1335296 bytes).",
+      "flags": [
+        "known-answer",
+        "memlock-budget"
+      ],
+      "inputs": {
+        "ell": 480,
+        "pageSize": 4096,
+        "scratchBytes": 8192,
+        "stackBytes": 1048576,
+        "priorLockedBytes": 0
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "slot-bytes-raw",
+          "hex": "0000000000043800"
+        },
+        {
+          "name": "slot-bytes-rounded",
+          "hex": "0000000000044000"
+        },
+        {
+          "name": "baseline-b",
+          "hex": "0000000000146000"
+        }
+      ],
+      "expectedDigest": "cab99f85ee886e4b4459c0c03e188fcecc89c41b00215131d21691b650bf30fd"
+    },
+    {
+      "tcId": 50802,
+      "fixtureId": 50801,
+      "operation": "memlock-geometry",
+      "comment": "Memlock budget geometry for ell=4096 (B=3416064 bytes).",
+      "flags": [
+        "layout-only",
+        "memlock-budget"
+      ],
+      "inputs": {
+        "ell": 4096,
+        "pageSize": 4096,
+        "scratchBytes": 8192,
+        "stackBytes": 1048576,
+        "priorLockedBytes": 0
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [
+        {
+          "name": "slot-bytes-raw",
+          "hex": "0000000000240000"
+        },
+        {
+          "name": "slot-bytes-rounded",
+          "hex": "0000000000240000"
+        },
+        {
+          "name": "baseline-b",
+          "hex": "0000000000342000"
+        }
+      ],
+      "expectedDigest": "48b61022238a4936713a9c9187ef78992715b905022d7dea34767ef9fec8c1e6"
+    },
+    {
+      "tcId": 50803,
+      "fixtureId": 50801,
+      "operation": "memlock-geometry",
+      "comment": "Memlock budget geometry for ell=11982 (B=7958528 bytes).",
+      "flags": [
+        "layout-only",
+        "memlock-budget"
+      ],
+      "inputs": {
+        "ell": 11982,
+        "pageSize": 4096,
+        "scratchBytes": 8192,
+        "stackBytes": 1048576,
+        "priorLockedBytes": 0
+      },
+      "expectedStatus": "PXP_INVALID",
+      "expectedOutputs": [
+        {
+          "name": "slot-bytes-raw",
+          "hex": "0000000000694f80"
+        },
+        {
+          "name": "slot-bytes-rounded",
+          "hex": "0000000000695000"
+        },
+        {
+          "name": "baseline-b",
+          "hex": "0000000000797000"
+        }
+      ],
+      "expectedDigest": "ce05c7a9ed594b3a5631108965534eb67d1976d3f537e9562c5d6115fa13ebcc"
+    },
+    {
+      "tcId": 50804,
+      "fixtureId": 50801,
+      "operation": "memlock-geometry",
+      "comment": "Memlock budget geometry for ell=14380 (B=9342976 bytes).",
+      "flags": [
+        "known-answer",
+        "memlock-budget"
+      ],
+      "inputs": {
+        "ell": 14380,
+        "pageSize": 4096,
+        "scratchBytes": 8192,
+        "stackBytes": 1048576,
+        "priorLockedBytes": 0
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "slot-bytes-raw",
+          "hex": "00000000007e6300"
+        },
+        {
+          "name": "slot-bytes-rounded",
+          "hex": "00000000007e7000"
+        },
+        {
+          "name": "baseline-b",
+          "hex": "00000000008e9000"
+        }
+      ],
+      "expectedDigest": "bf152f4b5ded8d03e37a433cbf7b594e2b9e9f0f354f44f68222d69cadc953cd"
+    },
+    {
+      "tcId": 50805,
+      "fixtureId": 50801,
+      "operation": "memlock-geometry",
+      "comment": "Memlock budget geometry for ell=76704 (B=45240320 bytes).",
+      "flags": [
+        "known-answer",
+        "memlock-budget"
+      ],
+      "inputs": {
+        "ell": 76704,
+        "pageSize": 4096,
+        "scratchBytes": 8192,
+        "stackBytes": 1048576,
+        "priorLockedBytes": 0
+      },
+      "expectedStatus": "PXP_OK",
+      "expectedOutputs": [
+        {
+          "name": "slot-bytes-raw",
+          "hex": "0000000002a22800"
+        },
+        {
+          "name": "slot-bytes-rounded",
+          "hex": "0000000002a23000"
+        },
+        {
+          "name": "baseline-b",
+          "hex": "0000000002b25000"
+        }
+      ],
+      "expectedDigest": "76ce903f3d06cccb1af438e27752e14c866921efc6b273901ef23e085c895992"
+    },
+    {
+      "tcId": 51101,
+      "fixtureId": 51101,
+      "operation": "custody-self-verify",
+      "comment": "Corrupted signing candidate caught by PXP-030 self-verification before commit -> PXP_CRYPTO_FAULT.",
+      "flags": [
+        "negative-conformance",
+        "self-verify"
+      ],
+      "inputs": {
+        "corruptCandidate": true
+      },
+      "expectedStatus": "PXP_CRYPTO_FAULT",
+      "expectedOutputs": [],
+      "expectedDigest": "7fcb8f17d82e7e64e1cb30f28bea49ac1c46073c579511a306c53c8981f2ed6c"
+    },
+    {
+      "tcId": 51102,
+      "fixtureId": 51101,
+      "operation": "custody-pin-gate",
+      "comment": "Caller-pinned verification key mismatch against provider rejected fail-closed -> PXP_POLICY (M-06).",
+      "flags": [
+        "negative-conformance",
+        "provider-pin"
+      ],
+      "inputs": {
+        "callerPinnedVkHex": "f3637dc2c93bfe9e6e6f97229658d17ab08691b9206cfb5e0631b9af672f247f",
+        "providerVkHex": "49041fe4969dadc378b96a470a8d7c4bb4d09992e8efdc330e66e1f621391787"
+      },
+      "expectedStatus": "PXP_POLICY",
+      "expectedOutputs": [],
+      "expectedDigest": "8d01f03b5078a1779adcf8d4d4efc1ec361b8ea36f0f21c930b31115e056355c"
+    }
+  ]
+}
